@@ -14,6 +14,8 @@ if base['revision'] != extra['revision']:
     raise SystemExit('Mechanics source revisions differ')
 for key in ('nodes', 'edges'):
     base[key].extend(extra[key])
+for key in ('excerpts', 'definitions', 'excerptLicense'):
+    base[key] = extra[key]
 data = json.dumps(base, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 style_tag = '<link rel="stylesheet" href="./style.css">'
 script_tag = '<script type="module" src="./app.mjs"></script>'

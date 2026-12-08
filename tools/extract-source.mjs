@@ -171,11 +171,46 @@ for (const [name, id, label, path, number] of selectedConsumers) {
   node(id, label, 'Gameplay consumer', `Game code uses ${name} here.`, []);
   edge(formulaId(name), id, match, compact(file.text.split(/\r?\n/)[number - 1]));
 }
-const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), nodes, edges };
-createGraph({ ...base, nodes: [...base.nodes, ...nodes], edges: [...base.edges, ...edges] });
+const allEdges = [...base.edges, ...edges];
+const excerpts = {};
+const definitions = {};
+const sourceLines = new Map();
+function includeExcerpt(reference) {
+  if (Object.hasOwn(excerpts, reference)) return;
+  const [, path, start, end = start] = /^([\w/-]+\.ts)#L(\d+)(?:-L(\d+))?$/.exec(reference);
+  if (!sourceLines.has(path)) {
+    sourceLines.set(path, (sources.get(path)?.text ?? git('show', `${base.revision}:src/${path}`)).split(/\r?\n/));
+  }
+  const lines = sourceLines.get(path);
+  if (+start < 1 || +end < +start || +end > lines.length) throw new Error(`Invalid source range: ${reference}`);
+  excerpts[reference] = lines.slice(+start - 1, +end).join('\n').trimEnd();
+  if (!excerpts[reference].trim()) throw new Error(`Empty source range: ${reference}`);
+}
+const shopEffects = new Map(declarations.get('shopUpgrades').properties.flatMap(entry => {
+  if (!entry.name || !entry.initializer || !ts.isObjectLiteralExpression(entry.initializer)) return [];
+  const effect = entry.initializer.properties.find(property => property.name?.getText() === 'effects');
+  return effect ? [[entry.name.getText(), anchor(effect)]] : [];
+}));
+for (const relationship of allEdges) {
+  includeExcerpt(relationship.source);
+  if (relationship.formulaSource) includeExcerpt(relationship.formulaSource);
+  const input = known.get(relationship.from);
+  const matches = [...new Set([...excerpts[relationship.source].matchAll(/\bgetShopUpgradeEffects\(\s*(['"])(\w+)\1/g)]
+    .filter(([call, , upgrade]) => input.aliases.some(alias => alias.startsWith(call)
+      || (input.group === 'Quark Shop' && alias === upgrade)))
+    .map(([, , upgrade]) => upgrade))];
+  if (matches.length === 1 && shopEffects.has(matches[0])) {
+    const reference = shopEffects.get(matches[0]);
+    includeExcerpt(reference);
+    definitions[`${relationship.from}:${relationship.to}`] = reference;
+  }
+}
+const excerptLicense = git('show', `${base.revision}:LICENSE`).replaceAll('\r\n', '\n').trimEnd();
+const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), nodes, edges, excerpts, definitions, excerptLicense };
+createGraph({ ...base, nodes: [...base.nodes, ...nodes], edges: allEdges, excerpts, definitions });
 const target = new URL('../docs/source-mechanics.json', import.meta.url);
 const output = JSON.stringify(extra, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   if (readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== output) throw new Error('Generated source graph is stale');
 } else writeFileSync(target, output);
-console.log(`${Object.keys(extra.sections).length} sections, ${nodes.length} source nodes, ${edges.length} source relationships`);
+console.log(`${Object.keys(extra.sections).length} sections, ${nodes.length} source nodes, ${edges.length} source relationships, ${Object.keys(excerpts).length} excerpts`);

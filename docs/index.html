@@ -32,7 +32,12 @@
         <div class="focus">
           <p class="meta" id="group"></p>
           <h2 id="title" tabindex="-1"></h2>
-          <p id="summary"></p>
+          <dl class="node-details">
+            <dt>What it is</dt>
+            <dd id="summary"></dd>
+            <dt id="effects-label">What it affects</dt>
+            <dd id="effect-summary"></dd>
+          </dl>
           <nav class="quicklinks" aria-label="Power and progress">
             <div class="quicklink-group">
               <h3>Speed</h3>
@@ -76,12 +81,15 @@
           <h3 id="relationships-title">Direct relationships</h3>
           <div class="edge-columns">
             <div><h4>What feeds it</h4><ul id="incoming"></ul></div>
-            <div><h4>What it affects</h4><ul id="outgoing"></ul></div>
+            <div><h4 id="outgoing-title">What it affects</h4><ul id="outgoing"></ul></div>
           </div>
         </section>
       </article>
     </div>
   </main>
-  <footer class="wrap">Unofficial source map · Ascension, corruption, cube rewards, production, and the ant economy.</footer>
+  <footer class="wrap">
+    <p>Unofficial source map · Ascension, corruption, cube rewards, production, and the ant economy.</p>
+    <details id="excerpt-license" hidden><summary>Game source excerpt license</summary><p id="excerpt-license-text"></p></details>
+  </footer>
 </body>
 </html>

@@ -26,7 +26,16 @@ h1{font-size:1.25rem;line-height:1.25}
 .result:hover,.result[aria-current]{background:#2e3c31;color:var(--accent)}
 .focus{padding:0 0 16px}
 .focus h2{font-size:clamp(1.65rem,3.3vw,2.6rem);line-height:1.15;margin:4px 0 9px;overflow-wrap:anywhere}
-#summary{max-width:72ch}
+.node-details{max-width:76ch;margin:0;overflow-wrap:anywhere}
+.node-details dt{font-weight:700}
+.node-details dd{margin:0 0 8px}
+.node-details dd:last-child{margin-bottom:0}
+.effect-preview{list-style:none;padding:0;margin:4px 0 0}
+.effect-preview li{padding:5px 0;border-top:1px solid var(--line)}
+.effect-preview p,.relationship-code,.effect-remainder{font-size:.9rem}
+.relationship-code summary,.effect-remainder summary{cursor:pointer}
+.relationship-code pre{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem}
+#excerpt-license-text{white-space:pre-wrap;max-width:76ch}
 .quicklinks{display:grid;gap:5px;margin-top:14px;font-size:.9rem}
 .quicklink-group{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
 .quicklink-group h3{min-width:6.2rem;font-size:inherit}

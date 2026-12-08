@@ -24,7 +24,7 @@ async function loadData() {
     return response.json();
   }));
   if (base.revision !== source.revision) throw new Error('Mechanics source revisions differ');
-  return { ...base, nodes: [...base.nodes, ...source.nodes], edges: [...base.edges, ...source.edges] };
+  return { ...base, nodes: [...base.nodes, ...source.nodes], edges: [...base.edges, ...source.edges], excerpts: source.excerpts, definitions: source.definitions, excerptLicense: source.excerptLicense };
 }
 
 async function start() {
@@ -90,19 +90,64 @@ async function start() {
     return matches;
   }
 
-  function edgeList(target, edges, otherKey) {
-    const items = edges.map(edge => {
-      const item = make('li');
-      item.append(link(graph.byId.get(edge[otherKey]), 'edge-link'), make('span', kinds[edge.kind], `tag ${edge.kind}`), make('p', edge.note));
-      const source = make('a', edge.source.replace('#', ' · '), 'source');
-      source.href = sourceURL(data.revision, edge.source);
+  function relationshipSource(reference) {
+      const source = make('a', reference.replace('#', ' · '), 'source');
+      source.href = sourceURL(data.revision, reference);
       source.target = '_blank';
       source.rel = 'noopener noreferrer';
-      source.setAttribute('aria-label', `Source for ${graph.byId.get(edge.from).label} → ${graph.byId.get(edge.to).label} (opens in a new tab)`);
-      item.append(source);
-      return item;
-    });
-    target.replaceChildren(...(items.length ? items : [make('li', 'None mapped.', 'empty')]));
+      return source;
+  }
+
+  function edgeItem(edge, otherKey) {
+    const { figures, excerpt, formulaSource, formulaExcerpt } = graph.calculation(edge);
+    const item = make('li');
+    item.append(link(graph.byId.get(edge[otherKey]), 'edge-link'), make('span', kinds[edge.kind], `tag ${edge.kind}`), make('p', edge.note));
+    if (figures) item.append(make('p', figures, 'figures'));
+    const details = make('details', '', 'relationship-code');
+    details.append(make('summary', formulaExcerpt ? 'Source calculation and usage' : 'Source excerpt'));
+    for (const [reference, text] of [[formulaSource, formulaExcerpt], [edge.source, excerpt]]) {
+      if (!reference) continue;
+      details.append(relationshipSource(reference));
+      if (text) {
+        const block = make('pre');
+        block.append(make('code', text.trimStart()));
+        details.append(block);
+      }
+    }
+    item.append(details);
+    return item;
+  }
+
+  function edgeList(target, edges, otherKey) {
+    const items = edges.map(edge => edgeItem(edge, otherKey));
+    target.replaceChildren(...(items.length ? items : [make('li', 'None mapped in this graph.', 'empty')]));
+  }
+
+  function showDetails(id) {
+    const { description, effects, sourceMapped } = graph.describe(id);
+    $('summary').textContent = description;
+    const label = sourceMapped ? 'Where the source uses it' : 'What it affects';
+    $('effects-label').textContent = label;
+    $('outgoing-title').textContent = label;
+    const summary = $('effect-summary');
+    summary.replaceChildren();
+    if (!effects.length) {
+      summary.textContent = 'No downstream effects mapped in this graph.';
+      return;
+    }
+    const limit = 4;
+    const list = make('ul', '', 'effect-preview');
+    const ranked = [...effects].sort((a, b) => Number(Boolean(b.figures)) - Number(Boolean(a.figures)));
+    list.append(...ranked.slice(0, limit).map(edge => edgeItem(edge, 'to')));
+    summary.append(list);
+    if (effects.length > limit) {
+      const rest = make('details', '', 'effect-remainder');
+      rest.append(make('summary', `${effects.length - limit} more mapped effects`));
+      const remaining = make('ul', '', 'effect-preview');
+      remaining.append(...ranked.slice(limit).map(edge => edgeItem(edge, 'to')));
+      rest.append(remaining);
+      summary.append(rest);
+    }
   }
 
   function draw() {
@@ -157,7 +202,7 @@ async function start() {
         const node = graph.byId.get(id);
         const { x, y } = coords.get(`${col}/${id}`);
         const group = svg('g', { class: `graph-node${col === 0 ? ' selected' : ''}`, transform: `translate(${x},${y - 21})` });
-        group.append(svg('title', {}, node.label), svg('rect', { width: box, height: 42, rx: 4 }));
+        group.append(svg('title', {}, `${node.label}\n${graph.describe(id).description}`), svg('rect', { width: box, height: 42, rx: 4 }));
         const text = svg('text', { x: 10, y: 16, class: 'node-name' }, node.label);
         group.append(text, svg('text', { x: 10, y: 32, class: 'node-group' }, node.group));
         if (col === 0) diagram.append(group);
@@ -184,7 +229,7 @@ async function start() {
     const node = graph.byId.get(selected);
     $('title').textContent = node.label;
     $('group').textContent = node.group;
-    $('summary').textContent = node.note;
+    showDetails(selected);
     for (const shortcut of document.querySelectorAll('.quicklinks a')) {
       if (shortcut.hash === `#${selected}`) shortcut.setAttribute('aria-current', 'location');
       else shortcut.removeAttribute('aria-current');
@@ -229,6 +274,8 @@ async function start() {
   window.addEventListener('hashchange', selectFromHash);
   $('revision').href = `https://github.com/Pseudo-Corp/SynergismOfficial/tree/${data.revision}`;
   $('revision').textContent = `v${data.version} · ${data.revision.slice(0, 7)}`;
+  $('excerpt-license-text').textContent = data.excerptLicense ?? '';
+  $('excerpt-license').hidden = !data.excerptLicense;
   $('explorer').hidden = false;
   $('loading').hidden = true;
   selectFromHash();

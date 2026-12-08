@@ -3,6 +3,8 @@ const isRevision = value => /^[a-f0-9]{40}$/.test(value);
 const isSource = value => /^[\w/-]+\.ts#L[1-9]\d*(?:-L[1-9]\d*)?$/.test(value);
 const normalize = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value' };
+const sourceGroups = new Set(['Source formula', 'Source helper', 'Source state', 'Source effect', 'Source constant', 'Display statistic', 'Gameplay consumer']);
+const genericNote = /^Supplies (?:an input to the ant formulas|resource-specific (?:multiplier )?effects)\.$/;
 
 export function diagramScale(width, height, availableWidth, availableHeight) {
   return Math.min(1, availableWidth / width, availableHeight / height);
@@ -64,6 +66,24 @@ export function createGraph(data) {
 
   return {
     byId, incoming, outgoing,
+    calculation(edge) {
+      const formulaSource = edge.formulaSource ?? data.definitions?.[`${edge.from}:${edge.to}`];
+      return {
+        figures: edge.figures,
+        excerpt: data.excerpts?.[edge.source],
+        formulaSource,
+        formulaExcerpt: formulaSource ? data.excerpts?.[formulaSource] : undefined
+      };
+    },
+    describe(id) {
+      const node = byId.get(id);
+      const effects = outgoing.get(id);
+      const first = effects[0];
+      const description = first && genericNote.test(node.note)
+        ? `${node.group}. In ${byId.get(first.to).label}: ${first.note}`
+        : node.note;
+      return { description, effects, sourceMapped: sourceGroups.has(node.group) };
+    },
     neighborhood(id, depth) {
       return { upstream: walk(id, incoming, 'from', depth), downstream: walk(id, outgoing, 'to', depth) };
     },
