@@ -1055,16 +1055,6 @@
       ]
     },
     {
-      "id": "src-effect-get-ant-upgrade-effect-ant-upgrades-coins",
-      "label": "AntUpgrades.Coins",
-      "group": "Source effect",
-      "note": "Effect lookup: getAntUpgradeEffect(AntUpgrades.Coins).",
-      "aliases": [
-        "getAntUpgradeEffect",
-        "getAntUpgradeEffect(AntUpgrades.Coins)"
-      ]
-    },
-    {
       "id": "src-effect-get-rune-effects-rune-type-duplication-tax-reduction",
       "label": "RuneType.Duplication · taxReduction",
       "group": "Source effect",
@@ -6362,13 +6352,6 @@
       "source": "Tax.ts#L35"
     },
     {
-      "from": "src-effect-get-ant-upgrade-effect-ant-upgrades-coins",
-      "to": "src-calculate-flat-tax-cap-increase",
-      "kind": "factor",
-      "note": "getAntUpgradeEffect(AntUpgrades.Coins)",
-      "source": "Tax.ts#L36"
-    },
-    {
       "from": "src-effect-get-rune-effects-rune-type-duplication-tax-reduction",
       "to": "src-all-tax-exponent-stats-product",
       "kind": "factor",
@@ -6654,13 +6637,6 @@
       "kind": "factor",
       "note": "calculateBuildingPowerCoinMultiplier()",
       "source": "Statistics.ts#L6257"
-    },
-    {
-      "from": "src-effect-get-ant-upgrade-effect-ant-upgrades-coins",
-      "to": "src-all-coin-multiplier-stats-product",
-      "kind": "factor",
-      "note": "getAntUpgradeEffect(AntUpgrades.Coins)",
-      "source": "Statistics.ts#L6258"
     },
     {
       "from": "src-state-player-highest-singularity-count",

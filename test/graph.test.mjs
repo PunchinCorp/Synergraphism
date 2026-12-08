@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createGraph, sourceURL } from '../docs/graph.mjs';
 
-const data = () => JSON.parse(readFileSync(new URL('../docs/mechanics.json', import.meta.url), 'utf8'));
+const read = name => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8'));
+const data = () => {
+  const base = read('mechanics');
+  const extra = read('source-mechanics');
+  return { ...base, nodes: [...base.nodes, ...extra.nodes], edges: [...base.edges, ...extra.edges] };
+};
 
 test('search finds aliases and internal identifiers', () => {
   const graph = createGraph(data());
