@@ -24,7 +24,7 @@ async function loadData() {
     return response.json();
   }));
   if (base.revision !== source.revision) throw new Error('Mechanics source revisions differ');
-  return { ...base, nodes: [...base.nodes, ...source.nodes], edges: [...base.edges, ...source.edges], excerpts: source.excerpts, definitions: source.definitions, excerptLicense: source.excerptLicense };
+  return { ...base, nodes: [...base.nodes, ...source.nodes], edges: [...base.edges, ...source.edges], catalogDetails: source.catalogDetails, redirects: source.redirects, excerpts: source.excerpts, definitions: source.definitions, excerptLicense: source.excerptLicense };
 }
 
 async function start() {
@@ -126,6 +126,12 @@ async function start() {
   function showDetails(id) {
     const { description, effects, sourceMapped } = graph.describe(id);
     $('summary').textContent = description;
+    const { registrySource } = graph.byId.get(id);
+    if (registrySource) {
+      const source = relationshipSource(registrySource);
+      source.textContent = 'Game definition';
+      $('summary').append(' ', source);
+    }
     const origin = $('effect-origin');
     origin.replaceChildren();
     const parent = graph.byId.get(id).group === 'Source effect'
@@ -231,8 +237,7 @@ async function start() {
   }
 
   function selectFromHash() {
-    const id = location.hash.slice(1);
-    selected = graph.byId.has(id) ? id : data.defaultNode;
+    selected = graph.resolveNodeId(location.hash.slice(1)) ?? data.defaultNode;
     const node = graph.byId.get(selected);
     $('title').textContent = node.label;
     $('group').textContent = node.group;

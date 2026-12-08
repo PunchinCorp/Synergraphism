@@ -1,4 +1,5 @@
 import json
+from collections import defaultdict
 from pathlib import Path
 import re
 import subprocess
@@ -24,6 +25,9 @@ if extra['revision'] != revision:
 data['nodes'].extend(extra['nodes'])
 data['edges'].extend(extra['edges'])
 references = {edge['source'] for edge in data['edges']}
+references.update(edge['formulaSource'] for edge in data['edges'] if 'formulaSource' in edge)
+references.update(extra['definitions'].values())
+references.update(row['registrySource'] for row in extra['catalogDetails'].values())
 for reference in sorted(references):
     match = re.fullmatch(r'([\w/-]+\.ts)#L([1-9]\d*)(?:-L([1-9]\d*))?', reference)
     if not match:
@@ -44,3 +48,13 @@ if source_sections != set(extra['sections']):
 statuses = [status for _, status in rows]
 print(f'{len(data["nodes"])} nodes, {len(data["edges"])} edges, {len(references)} valid source anchors')
 print(f'{len(rows)} coverage rows: {sum(s.startswith("Core") for s in statuses)} curated, {len(source_sections)} source mapped, {statuses.count("Queued")} queued')
+
+outgoing = defaultdict(list)
+for edge in data['edges']:
+    outgoing[edge['from']].append(edge)
+print('Catalog coverage (entries / with an outgoing link / with figures on at least one outgoing link):')
+for family, entries in sorted(extra['catalog'].items()):
+    ids = list(entries.values())
+    mapped = sum(bool(outgoing[id_]) for id_ in ids)
+    figured = sum(any(edge.get('figures') for edge in outgoing[id_]) for id_ in ids)
+    print(f'  {family}: {len(ids)} / {mapped} / {figured}')

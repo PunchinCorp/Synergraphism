@@ -1,7 +1,7 @@
 const root = 'https://github.com/Pseudo-Corp/SynergismOfficial';
 const isRevision = value => /^[a-f0-9]{40}$/.test(value);
 const isSource = value => /^[\w/-]+\.ts#L[1-9]\d*(?:-L[1-9]\d*)?$/.test(value);
-const normalize = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const normalize = value => value.toLowerCase().replace(/(\d)\s*[×x]\s*(?=\d)/g, '$1x').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value' };
 const sourceGroups = new Set(['Source formula', 'Source helper', 'Source state', 'Source effect', 'Source constant', 'Display statistic', 'Gameplay consumer']);
 const genericNote = /^Supplies (?:an input to the ant formulas|resource-specific (?:multiplier )?effects)\.$/;
@@ -27,14 +27,19 @@ export function sourceURL(revision, reference) {
 
 export function createGraph(data) {
   if (!isRevision(data.revision)) throw new Error('Invalid source revision');
+  const nodes = data.nodes.map(node => ({ ...node, ...data.catalogDetails?.[node.id] }));
   const byId = new Map();
-  for (const node of data.nodes) {
+  for (const node of nodes) {
     if (!/^[a-z][a-z0-9-]*$/.test(node.id) || byId.has(node.id) || !node.label || !node.group || !node.note || !Array.isArray(node.aliases)) {
       throw new Error(`Invalid or duplicate node: ${node.id}`);
     }
     byId.set(node.id, node);
   }
   if (!byId.has(data.defaultNode)) throw new Error('Missing default node');
+  const redirects = new Map(Object.entries(data.redirects ?? {}));
+  for (const [from, to] of redirects) {
+    if (!/^[a-z][a-z0-9-]*$/.test(from) || byId.has(from) || !byId.has(to)) throw new Error(`Invalid node redirect: ${from}`);
+  }
   const incoming = new Map(data.nodes.map(n => [n.id, []]));
   const outgoing = new Map(data.nodes.map(n => [n.id, []]));
   const seen = new Set();
@@ -66,6 +71,9 @@ export function createGraph(data) {
 
   return {
     byId, incoming, outgoing,
+    resolveNodeId(id) {
+      return byId.has(id) ? id : redirects.get(id);
+    },
     calculation(edge) {
       const formulaSource = edge.formulaSource ?? data.definitions?.[`${edge.from}:${edge.to}`];
       return {
@@ -90,7 +98,7 @@ export function createGraph(data) {
     search(query) {
       const text = normalize(query);
       const words = text ? text.split(' ') : [];
-      return data.nodes.map(node => {
+      return nodes.map(node => {
         const names = [node.label, node.id, ...node.aliases].map(normalize);
         const full = [...names, normalize(node.group)].join(' ');
         const rank = !text ? 0 : names.includes(text) ? 0 : names.some(name => name.startsWith(text)) ? 1 : 2;
