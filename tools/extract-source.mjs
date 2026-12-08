@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import ts from 'typescript';
 import { resolve } from 'node:path';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createGraph } from '../docs/graph.mjs';
 
 const game = resolve(process.argv[2] ?? '../synergism');
@@ -582,6 +582,35 @@ for (const [family, key, note] of [
   ['Research', 'researches[83]', 'The tooltip describes a Superior Intellect Rune EXP bonus. No verified runtime consumer of this research was found at the pinned revision.'],
   ['Golden Quark Shop', 'offeringAutomatic', 'The definition returns unlocked at a positive effective level. The pinned normal shop wiring excludes this entry; no verified gameplay consumer of its effect was found.']
 ]) catalogDetails[catalog[family][key]].note = note;
+const referenceEdges = [...base.edges, ...edges];
+const auditedComponents = new Map([
+  ['Rune spirit/RuneType.Speed', 'speed-spirit'],
+  ['Rune blessing/RuneType.Speed', 'speed-blessing'],
+  ['Rune blessing/RuneType.Prism', 'prism-blessing'],
+  ['Ant upgrade/AntUpgrades.AntSacrifice', 'ant-sacrifice-upgrade'],
+  ['Achievement reward/sacrificeMult', 'ant-sacrifice-achievement'],
+  ['Diamond upgrade/upgrades[40]', 'diamond-20']
+]);
+for (const file of readdirSync(new URL('.', import.meta.url)).filter(name => /^verified-[a-z]+\.json$/.test(name)).sort()) {
+  const rows = read(`./${file}`);
+  for (const { group, key, label, note, figures, source: usage, formulaSource, unused, target } of rows) {
+    const from = catalog[group]?.[key];
+    if (!from || !Object.hasOwn(catalogDetails, from)) throw new Error(`${file}: unknown catalog entry ${group} / ${key}`);
+    if (unused) {
+      if (catalogDetails[from].unusedSource || !usage || label || figures || target) throw new Error(`${file}: invalid no-effect record for ${from}`);
+      catalogDetails[from].note = unused;
+      catalogDetails[from].unusedSource = usage;
+      continue;
+    }
+    if (!note || !figures || !usage || (!label && !target)) throw new Error(`${file}: incomplete effect for ${from}`);
+    const matches = label ? [...known.values()].filter(n => n.label === label && n.id !== from && n.group !== 'Source reference') : [];
+    const component = matches.some(n => n.id === 'global-speed-base' || n.id === 'ant-sacrifice-mult') ? auditedComponents.get(`${group}/${key}`) : undefined;
+    const to = target ?? component ?? (matches.length === 1 ? matches[0].id : node(`verified-${slug(label)}`, label, 'Gameplay consumer', `See the incoming relationships for how this mechanic is calculated.`, []));
+    if (!known.has(to) || from === to || seen.has(`${from}:${to}`)) throw new Error(`${file}: invalid or duplicate effect ${from} → ${to}`);
+    seen.add(`${from}:${to}`);
+    edges.push({ from, to, kind: 'factor', note, figures, source: usage, ...(formulaSource && { formulaSource }) });
+  }
+}
 const auditPaths = git('ls-tree', '-r', '--name-only', base.revision, '--', 'src').trim().split(/\r?\n/)
   .filter(path => path.endsWith('.ts') && !path.endsWith('.d.ts')).map(path => path.slice(4));
 const lookupNames = new Set(registries.keys());
@@ -589,7 +618,7 @@ const lookupOwner = (name, key) => catalog[registries.get(name)?.group]?.[key];
 const referencePattern = new RegExp(`(?:${[...lookupNames].join('|')})\\s*\\(|player\\.(?:${[...new Set([...indexed.keys()].map(path => path.split(/[.\[]/)[1]))].join('|')})\\b`);
 const directAudit = { files: auditPaths.length, references: 0 };
 const mappedRanges = new Map();
-for (const { from, source } of [...base.edges, ...edges]) {
+for (const { from, source } of referenceEdges) {
   const [path, range] = source.split('#L');
   const [start, end = start] = range.split('-L').map(Number);
   const key = `${path}:${from}`;
@@ -648,7 +677,10 @@ function includeExcerpt(reference) {
   if (!excerpts[reference].trim()) throw new Error(`Empty source range: ${reference}`);
 }
 const registryCall = /\b(\w+)\(\s*(?:(['"])(\w+)\2|([A-Z]\w*\.\w+))(?=\s*[,)])/g;
-for (const { registrySource } of Object.values(catalogDetails)) includeExcerpt(registrySource);
+for (const { registrySource, unusedSource } of Object.values(catalogDetails)) {
+  includeExcerpt(registrySource);
+  if (unusedSource) includeExcerpt(unusedSource);
+}
 for (const relationship of allEdges) {
   includeExcerpt(relationship.source);
   if (relationship.formulaSource) {

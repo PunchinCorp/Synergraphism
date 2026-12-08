@@ -28,6 +28,7 @@ references = {edge['source'] for edge in data['edges']}
 references.update(edge['formulaSource'] for edge in data['edges'] if 'formulaSource' in edge)
 references.update(extra['definitions'].values())
 references.update(row['registrySource'] for row in extra['catalogDetails'].values())
+references.update(row['unusedSource'] for row in extra['catalogDetails'].values() if 'unusedSource' in row)
 for reference in sorted(references):
     match = re.fullmatch(r'([\w/-]+\.ts)#L([1-9]\d*)(?:-L([1-9]\d*))?', reference)
     if not match:
@@ -52,16 +53,19 @@ print(f'{len(rows)} coverage rows: {sum(s.startswith("Core") for s in statuses)}
 outgoing = defaultdict(list)
 for edge in data['edges']:
     outgoing[edge['from']].append(edge)
-print('Catalog coverage (entries / mapped relationships / source-reference-only / no links / with figures):')
+print('Catalog coverage (entries / mapped gameplay / cited no-effect / unresolved / with figures):')
+unresolved = []
 for family, entries in sorted(extra['catalog'].items()):
     ids = list(entries.values())
     mapped = sum(any(edge['kind'] != 'source' for edge in outgoing[id_]) for id_ in ids)
-    references_only = sum(bool(outgoing[id_]) and all(edge['kind'] == 'source' for edge in outgoing[id_]) for id_ in ids)
+    dispositions = {key: extra['catalogDetails'][id_]['note'] for key, id_ in entries.items()
+                    if extra['catalogDetails'][id_].get('unusedSource')}
     figured = sum(any(edge.get('figures') for edge in outgoing[id_]) for id_ in ids)
-    print(f'  {family}: {len(ids)} / {mapped} / {references_only} / {len(ids) - mapped - references_only} / {figured}')
-    for key, id_ in entries.items():
-        if not outgoing[id_]:
-            note = extra['catalogDetails'][id_].get('note', '')
-            if 'no verified runtime consumer' not in note.lower() and 'no verified gameplay consumer' not in note.lower():
-                raise SystemExit(f'Unreviewed catalog entry with no links: {family} / {key}')
-            print(f'    {key}: {note}')
+    gaps = [key for key, id_ in entries.items() if key not in dispositions
+            and not any(edge['kind'] != 'source' for edge in outgoing[id_])]
+    unresolved.extend(f'{family} / {key}' for key in gaps)
+    print(f'  {family}: {len(ids)} / {mapped} / {len(dispositions)} / {len(gaps)} / {figured}')
+    for key, note in dispositions.items():
+        print(f'    {key}: {note}')
+if unresolved:
+    raise SystemExit('Unresolved catalog entries:\n' + '\n'.join(unresolved))

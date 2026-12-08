@@ -126,10 +126,11 @@ async function start() {
   function showDetails(id) {
     const { description, effects, sourceMapped } = graph.describe(id);
     $('summary').textContent = description;
-    const { registrySource } = graph.byId.get(id);
-    if (registrySource) {
-      const source = relationshipSource(registrySource);
-      source.textContent = 'Game definition';
+    const { registrySource, unusedSource } = graph.byId.get(id);
+    for (const [reference, label] of [[registrySource, 'Game definition'], [unusedSource, 'Audit evidence']]) {
+      if (!reference) continue;
+      const source = relationshipSource(reference);
+      source.textContent = label;
       $('summary').append(' ', source);
     }
     const origin = $('effect-origin');

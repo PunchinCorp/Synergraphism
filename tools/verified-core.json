@@ -1,0 +1,742 @@
+[
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[1]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Worker production only; the result still enters the coin tax calculation.",
+    "figures": "If purchased: (N + 1) × min(1e30, 1.008^N), N = total owned coin buildings across all five tiers. Otherwise ×1.",
+    "source": "Synergism.ts#L2483-L2483",
+    "formulaSource": "Synergism.ts#L2423-L2426"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[2]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Investment production only; the result still enters the coin tax calculation.",
+    "figures": "If purchased: (N + 1) × min(1e30, 1.008^N), N = total owned coin buildings across all five tiers. Otherwise ×1.",
+    "source": "Synergism.ts#L2495-L2495",
+    "formulaSource": "Synergism.ts#L2423-L2426"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[3]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Printer production only; the result still enters the coin tax calculation.",
+    "figures": "If purchased: (N + 1) × min(1e30, 1.008^N), N = total owned coin buildings across all five tiers. Otherwise ×1.",
+    "source": "Synergism.ts#L2518-L2518",
+    "formulaSource": "Synergism.ts#L2423-L2426"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[4]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Coin Mint production only; the result still enters the coin tax calculation.",
+    "figures": "If purchased: (N + 1) × min(1e30, 1.008^N), N = total owned coin buildings across all five tiers. Otherwise ×1.",
+    "source": "Synergism.ts#L2533-L2533",
+    "formulaSource": "Synergism.ts#L2423-L2426"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[5]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Alchemy production only; the result still enters the coin tax calculation.",
+    "figures": "If purchased: (N + 1) × min(1e30, 1.008^N), N = total owned coin buildings across all five tiers. Otherwise ×1.",
+    "source": "Synergism.ts#L2546-L2546",
+    "formulaSource": "Synergism.ts#L2423-L2426"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[10]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Worker production only; the result still enters the coin tax calculation.",
+    "figures": "× 2^min(50, owned Investments / 15); reaches the ×2^50 cap at 750 Investments.",
+    "source": "Synergism.ts#L2484-L2488"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[13]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Investment production only; the result still enters the coin tax calculation.",
+    "figures": "× min(1e50, 1e22 × (generated Augments + owned Augments + 1)^(4/3)).",
+    "source": "Synergism.ts#L2496-L2506"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[14]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Printer production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e5 × 1.15^F, where F is effective free Accelerators after the viscosity divisor and 1e100 cap.",
+    "source": "Synergism.ts#L2519-L2521"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[15]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Coin Mint production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e5 × 1.15^F, where F is effective free Accelerators after the viscosity divisor and 1e100 cap.",
+    "source": "Synergism.ts#L2534-L2536"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[16]",
+    "label": "Prestige Point Gain",
+    "note": "Multiplies the calculated Diamond gain from Prestige, also used by passive Diamond generation. Inactive when base gain is zero or during C5 or C10.",
+    "figures": "× min(10^(1e33), acceleratorEffect^(deflation / 3)). deflation is C15’s Deflation effect.",
+    "source": "Synergism.ts#L2994-L3022"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[17]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Coin Mint production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e100.",
+    "source": "Synergism.ts#L2537-L2539"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[18]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Printer production only; the result still enters the coin tax calculation.",
+    "figures": "× min(1e125, Mythos shards + 1).",
+    "source": "Synergism.ts#L2522-L2526"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[19]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Investment production only; the result still enters the coin tax calculation.",
+    "figures": "× min(1e200, 1 + 1e30 × spendable Mythos points).",
+    "source": "Synergism.ts#L2507-L2511"
+  },
+  {
+    "group": "Coin upgrade",
+    "key": "upgrades[122]",
+    "label": "Crystal Upgrade3 Max Base",
+    "note": "Raises the maximum base of Crystal Upgrade 3’s crystal-production multiplier, not the multiplier directly.",
+    "figures": "Adds 1 to the base cap (2 before other bonuses); actual base = 1 + (cap − 1) × (1 − 0.999^L) at Crystal Upgrade 3 level L, then raised to the total owned Diamond buildings.",
+    "source": "Synergism.ts#L2453-L2469"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[21]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds to the free Accelerator pool before multiplicative modifiers, caps and viscosity.",
+    "figures": "+5 if purchased.",
+    "source": "Statistics.ts#L4489-L4489"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[21]",
+    "label": "Free Multiplier additive pool",
+    "note": "The live count of bought Diamond upgrades 1–5 contributes one free Multiplier per upgrade.",
+    "figures": "+1 if purchased, before multiplicative modifiers, caps and viscosity.",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[21]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4560-L4560",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[21]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4697-L4697",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[22]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds to the free Accelerator pool before multiplicative modifiers, caps and viscosity.",
+    "figures": "+4 if purchased.",
+    "source": "Statistics.ts#L4490-L4490"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[22]",
+    "label": "Free Multiplier additive pool",
+    "note": "The live count of bought Diamond upgrades 1–5 contributes one free Multiplier per upgrade.",
+    "figures": "+1 if purchased, before multiplicative modifiers, caps and viscosity.",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[22]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4560-L4560",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[22]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4697-L4697",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[23]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds to the free Accelerator pool before multiplicative modifiers, caps and viscosity.",
+    "figures": "+3 if purchased.",
+    "source": "Statistics.ts#L4491-L4491"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[23]",
+    "label": "Free Multiplier additive pool",
+    "note": "The live count of bought Diamond upgrades 1–5 contributes one free Multiplier per upgrade.",
+    "figures": "+1 if purchased, before multiplicative modifiers, caps and viscosity.",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[23]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4560-L4560",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[23]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4697-L4697",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[24]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds to the free Accelerator pool before multiplicative modifiers, caps and viscosity.",
+    "figures": "+2 if purchased.",
+    "source": "Statistics.ts#L4492-L4492"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[24]",
+    "label": "Free Multiplier additive pool",
+    "note": "The live count of bought Diamond upgrades 1–5 contributes one free Multiplier per upgrade.",
+    "figures": "+1 if purchased, before multiplicative modifiers, caps and viscosity.",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[24]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4560-L4560",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[24]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4697-L4697",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[25]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds to the free Accelerator pool before multiplicative modifiers, caps and viscosity.",
+    "figures": "+1 if purchased.",
+    "source": "Statistics.ts#L4493-L4493"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[25]",
+    "label": "Free Multiplier additive pool",
+    "note": "The live count of bought Diamond upgrades 1–5 contributes one free Multiplier per upgrade.",
+    "figures": "+1 if purchased, before multiplicative modifiers, caps and viscosity.",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[25]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4560-L4560",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[25]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Each of Diamond upgrades 1–5 contributes one to the exponent of this pool multiplier.",
+    "figures": "×1.01 per purchased upgrade (combined ×1.01^N for N bought upgrades).",
+    "source": "Statistics.ts#L4697-L4697",
+    "formulaSource": "Statistics.ts#L4416-L4418"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[26]",
+    "label": "Free Accelerator Boost additive pool",
+    "note": "Adds a free Boost before the free-Boost pool multipliers.",
+    "figures": "+1 when purchased.",
+    "source": "Statistics.ts#L4778-L4785"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[27]",
+    "label": "Free Speed Rune Levels",
+    "note": "Adds free Speed rune levels based on coins earned this Prestige.",
+    "figures": "Let C = coins earned this Prestige + 1. Adds min(50, floor(log base 1e10 of C)) + max(0, min(50, floor(log base 1e50 of C) − 10)); up to 100.",
+    "source": "Runes.ts#L134-L142"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[28]",
+    "label": "Free Duplication Rune Levels",
+    "note": "Adds free Duplication rune levels based on owned coin buildings.",
+    "figures": "Adds min(100, floor(total owned coin buildings / 400)).",
+    "source": "Runes.ts#L145-L153"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[29]",
+    "label": "Free Speed Rune Levels",
+    "note": "Adds free Speed rune levels based on owned coin buildings.",
+    "figures": "Adds floor(min(100, total owned coin buildings / 400)).",
+    "source": "Runes.ts#L134-L142"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[30]",
+    "label": "Free Duplication Rune Levels",
+    "note": "Adds free Duplication rune levels based on coins earned this Prestige.",
+    "figures": "Let C = coins earned this Prestige + 1. Adds min(50, floor(log base 1e30 of C)) + min(50, floor(log base 1e300 of C)); up to 100.",
+    "source": "Runes.ts#L145-L153"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[31]",
+    "label": "Free Accelerator Boost additive pool",
+    "note": "Adds free Boosts based on total owned coin buildings, before multipliers.",
+    "figures": "+floor(total owned coin buildings / 2000).",
+    "source": "Statistics.ts#L4778-L4785"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[32]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds free Accelerators based on spendable Diamonds.",
+    "figures": "+min(500, floor(log base 1e25 of (Diamond points + 1))).",
+    "source": "Statistics.ts#L4485-L4499"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[33]",
+    "label": "Free Multiplier additive pool",
+    "note": "Adds free Multipliers based on total Accelerator Boosts.",
+    "figures": "+1 per total Accelerator Boost (purchased plus free, as returned by the Boost calculation).",
+    "source": "Statistics.ts#L4621-L4635"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[34]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Diamond-upgrade factor on the free Multiplier pool, rather than applying a separate multiplier.",
+    "figures": "+0.03 to the factor 1 + 0.03 × Upgrade 34 flag + 0.02 × Upgrade 35 flag (×1.05 with both).",
+    "source": "Statistics.ts#L4694-L4699"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[35]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Diamond-upgrade factor on the free Multiplier pool, rather than applying a separate multiplier.",
+    "figures": "+0.02 to the factor 1 + 0.03 × Upgrade 34 flag + 0.02 × Upgrade 35 flag (×1.05 with both).",
+    "source": "Statistics.ts#L4694-L4699"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[37]",
+    "label": "Global Mythos Multiplier",
+    "note": "Multiplies production across all Mythos building tiers based on spendable Diamonds.",
+    "figures": "× (log10(Diamond points + 10))^2.",
+    "source": "Synergism.ts#L2628-L2632"
+  },
+  {
+    "group": "Diamond upgrade",
+    "key": "upgrades[40]",
+    "label": "Ant Sacrifice Reward Multiplier",
+    "note": "Scales the common ant sacrifice reward factor used by offerings, obtainium and talisman materials.",
+    "figures": "× (1 + 0.25 × upgrade flag), or ×1.25 when purchased.",
+    "source": "Statistics.ts#L2593-L2607"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[42]",
+    "label": "Global Mythos Multiplier",
+    "note": "Multiplies production across all Mythos building tiers based on spendable Diamonds.",
+    "figures": "× min(1e50, 1 + (Diamond points + 1)^(1/50) / 2.5).",
+    "source": "Synergism.ts#L2633-L2642"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[44]",
+    "label": "Transcend Point Gain",
+    "note": "Scales the calculated Mythos point gain from Transcension, also used by passive Mythos point generation. Inactive in C5 or C10.",
+    "figures": "× min(1e6, 1.01^transcendCount).",
+    "source": "Synergism.ts#L3024-L3037"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[45]",
+    "label": "Free Accelerator additive pool",
+    "note": "Adds free Accelerators based on Mythos shards.",
+    "figures": "+min(2500, floor(log10(Mythos shards + 1))).",
+    "source": "Statistics.ts#L4485-L4499"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[46]",
+    "label": "Accelerator Boost Contribution to Accelerator Power",
+    "note": "Increases the Boost-derived term in the base of Accelerator power, not final power by a flat 5%. Still subject to challenge overrides and the power cap.",
+    "figures": "The term becomes 1.05 × (total Accelerator Boosts / 100) × (1 + C2 completions / 20), rather than the same term with ×1.",
+    "source": "Synergism.ts#L2200-L2237"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[47]",
+    "label": "Global Mythos Multiplier",
+    "note": "Multiplies production across all Mythos building tiers using Achievement Points.",
+    "figures": "× 1.01^AP × (1 + AP / 5), where AP is total Achievement Points.",
+    "source": "Synergism.ts#L2643-L2647"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[49]",
+    "label": "Free Multiplier additive pool",
+    "note": "Adds free Multipliers based on spendable Mythos points.",
+    "figures": "+min(50, floor(log base 1e10 of (Mythos points + 1))).",
+    "source": "Statistics.ts#L4621-L4635"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[50]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Multiplies the free pool during a Transcension or Reincarnation challenge.",
+    "figures": "×1.25 when either challenge slot is nonzero and the upgrade is owned; ×1 otherwise.",
+    "source": "Statistics.ts#L4546-L4562",
+    "formulaSource": "Statistics.ts#L4420-L4422"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[50]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Multiplies the free pool during a Transcension or Reincarnation challenge.",
+    "figures": "×1.25 when either challenge slot is nonzero and the upgrade is owned; ×1 otherwise.",
+    "source": "Statistics.ts#L4694-L4713",
+    "formulaSource": "Statistics.ts#L4420-L4422"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[51]",
+    "label": "Global Mythos Multiplier",
+    "note": "Multiplies production across all Mythos building tiers based on total Accelerator Boosts.",
+    "figures": "× (total Accelerator Boosts)^2; the formula has no minimum of 1.",
+    "source": "Synergism.ts#L2648-L2652"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[52]",
+    "label": "Global Mythos Multiplier",
+    "note": "Raises the accumulated global Mythos multiplier at this step, before the Particle upgrade 4 and Research 40 factors.",
+    "figures": "M becomes M × M^0.025 = M^1.025.",
+    "source": "Synergism.ts#L2622-L2668"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[53]",
+    "label": "Mythos Tier Multipliers",
+    "note": "Multiplies Augment production only, in addition to the global Mythos multiplier.",
+    "figures": "× min(1e1250, acceleratorEffect^(1/125)).",
+    "source": "Synergism.ts#L2679-L2698"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[54]",
+    "label": "Mythos Tier Multipliers",
+    "note": "Multiplies Wizard production only, in addition to the global Mythos multiplier.",
+    "figures": "× min(1e2000, multiplierEffect^(1/180)).",
+    "source": "Synergism.ts#L2679-L2698"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[55]",
+    "label": "Mythos Tier Multipliers",
+    "note": "Multiplies Grandmaster production only, in addition to the global Mythos multiplier.",
+    "figures": "× (1e1000)^min(1000, buildingPower − 1).",
+    "source": "Synergism.ts#L2679-L2698"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[56]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Worker production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e5000.",
+    "source": "Synergism.ts#L2489-L2491"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[57]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Investment production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e7500.",
+    "source": "Synergism.ts#L2512-L2514"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[58]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Printer production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e15000.",
+    "source": "Synergism.ts#L2527-L2529"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[59]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Coin Mint production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e25000.",
+    "source": "Synergism.ts#L2540-L2542"
+  },
+  {
+    "group": "Mythos upgrade",
+    "key": "upgrades[60]",
+    "label": "Coin Tier Multiplier",
+    "note": "Multiplies gross Alchemy production only; the result still enters the coin tax calculation.",
+    "figures": "× 1e35000.",
+    "source": "Synergism.ts#L2548-L2550"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[64]",
+    "label": "Global Mythos Multiplier",
+    "note": "Multiplies production across all Mythos building tiers based on spendable Particle points.",
+    "figures": "× (Particle points + 1)^2.",
+    "source": "Synergism.ts#L2658-L2662"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[65]",
+    "label": "Reincarnation Point Gain",
+    "note": "Scales the calculated Particle point gain from Reincarnation, also used by passive Particle point generation. Does not bypass C12’s zero-gain rule.",
+    "figures": "×5 after the achievement factor.",
+    "source": "Synergism.ts#L3039-L3054"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[67]",
+    "label": "First Particle Producer Multiplier",
+    "note": "Multiplies Proton production of Particle shards, not the rates of higher-tier Particle buildings.",
+    "figures": "× 1.03^N where N counts owned Particle buildings across all five tiers; generated buildings do not count.",
+    "source": "Synergism.ts#L2787-L2793"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[68]",
+    "label": "Free Multiplier additive pool",
+    "note": "Adds free Multipliers based on coins earned this Prestige.",
+    "figures": "+min(2500, floor(log10(coins earned this Prestige + 1) / 1000)).",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Calculate.ts#L692-L693"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[73]",
+    "label": "Free Accelerator Boost multiplicative pool",
+    "note": "Doubles the free Boost pool multiplier inside any Reincarnation challenge; does not double purchased Boosts.",
+    "figures": "×2 when owned and the Reincarnation challenge slot is nonzero, otherwise ×1; subsequent floor and cap still apply.",
+    "source": "Statistics.ts#L4826-L4837"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[73]",
+    "label": "Crystal Upgrade Purchase Level",
+    "note": "Adds ten levels to the computed Crystal Upgrade purchase target in any Reincarnation challenge. Applies to manual and automatic purchases; the autobuyer accounts for the offset in its affordability test.",
+    "figures": "Purchase target = affordable level + 10; when buying manually, the charged formula still uses the affordable level without the extra ten.",
+    "source": "Buy.ts#L602-L625",
+    "formulaSource": "Synergism.ts#L3513-L3535"
+  },
+  {
+    "group": "Particle upgrade",
+    "key": "upgrades[73]",
+    "label": "Starting Crystal Upgrade Levels",
+    "note": "When the reset reinitializes Crystal Upgrades in a Reincarnation challenge, it initializes all slots to ten instead of zero.",
+    "figures": "If owned and Reincarnation challenge slot ≠ 0: reset all eight slots to 10 (on resets with i > 1.5).",
+    "source": "Reset.ts#L1322-L1331"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[81]",
+    "label": "Worker Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 1 coin building when its toggle is on.",
+    "figures": "For i = 1 in the five-tier loop: toggle[i] and upgrade[80 + i] call buyBuilding(coin, max, i − 1).",
+    "source": "Synergism.ts#L3488-L3494"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[82]",
+    "label": "Investment Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 2 coin building when its toggle is on.",
+    "figures": "For i = 2 in the five-tier loop: toggle[i] and upgrade[80 + i] call buyBuilding(coin, max, i − 1).",
+    "source": "Synergism.ts#L3488-L3494"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[83]",
+    "label": "Printer Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 3 coin building when its toggle is on.",
+    "figures": "For i = 3 in the five-tier loop: toggle[i] and upgrade[80 + i] call buyBuilding(coin, max, i − 1).",
+    "source": "Synergism.ts#L3488-L3494"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[84]",
+    "label": "Coin Mint Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 4 coin building when its toggle is on.",
+    "figures": "For i = 4 in the five-tier loop: toggle[i] and upgrade[80 + i] call buyBuilding(coin, max, i − 1).",
+    "source": "Synergism.ts#L3488-L3494"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[85]",
+    "label": "Alchemy Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 5 coin building when its toggle is on.",
+    "figures": "For i = 5 in the five-tier loop: toggle[i] and upgrade[80 + i] call buyBuilding(coin, max, i − 1).",
+    "source": "Synergism.ts#L3488-L3494"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[86]",
+    "label": "Accelerator Autobuy",
+    "note": "Enables tick-driven max purchases of Accelerators when the associated toggle is on.",
+    "figures": "Upgrade flag = 1 and toggle 6 on → buy max.",
+    "source": "Synergism.ts#L3495-L3497"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[87]",
+    "label": "Multiplier Autobuy",
+    "note": "Enables tick-driven max purchases of Multipliers when the associated toggle is on.",
+    "figures": "Upgrade flag = 1 and toggle 7 on → buy max.",
+    "source": "Synergism.ts#L3498-L3500"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[88]",
+    "label": "Accelerator Boost Autobuy",
+    "note": "Enables tick-driven max purchases of Accelerator Boosts when the associated toggle is on.",
+    "figures": "Upgrade flag = 1 and toggle 8 on → buy max.",
+    "source": "Synergism.ts#L3501-L3503"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[89]",
+    "label": "Automatic Transcension",
+    "note": "Enables automatic Transcension in amount or time mode, requiring toggle 21, no active Transcension challenge and at least 1e100 coins earned this Transcension.",
+    "figures": "Amount mode: projected TP ≥ current TP × 10^setting. Time mode: timer ≥ max(0.01, setting).",
+    "source": "Synergism.ts#L3993-L4020"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[90]",
+    "label": "Generator Upgrade Autobuy",
+    "note": "Attempts to purchase unowned affordable Generator upgrades when the Generator automation toggle is on; the purchase function also checks each upgrade’s unlock requirement.",
+    "figures": "Indices 101–105 and 111–115 spend Diamonds; 106–110 spend coins; 116–120 spend Mythos points. Cost = 10^upgradeCosts[index].",
+    "source": "Automation.ts#L58-L80",
+    "formulaSource": "Automation.ts#L8-L34"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[91]",
+    "label": "Coin Upgrade Autobuy",
+    "note": "Attempts to buy unowned affordable Coin upgrades when the Coin automation toggle is on.",
+    "figures": "Covers 1–20 and, if Cube Upgrade 19 is owned, 121–125. The purchase function checks requirements and spends 10^upgradeCosts[index] coins.",
+    "source": "Automation.ts#L81-L95",
+    "formulaSource": "Buy.ts#L551-L562"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[92]",
+    "label": "Diamond Upgrade Autobuy",
+    "note": "Attempts to buy unowned affordable Diamond upgrades when the Diamond automation toggle is on.",
+    "figures": "Covers 21–37 at listed costs and 38–40 with their matching achievement rewards and thresholds of 1e50000, 1e100000 and 1e200000 Diamonds, respectively.",
+    "source": "Automation.ts#L96-L123",
+    "formulaSource": "Buy.ts#L551-L562"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[94]",
+    "label": "Augment Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 1 Mythos building when its toggle is on.",
+    "figures": "For i = 1 in the five-tier loop: toggle[15 + i] and upgrade[93 + i] = 1 call buyBuilding(mythos, max, i − 1).",
+    "source": "Synergism.ts#L3538-L3544"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[95]",
+    "label": "Enchantment Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 2 Mythos building when its toggle is on.",
+    "figures": "For i = 2 in the five-tier loop: toggle[15 + i] and upgrade[93 + i] = 1 call buyBuilding(mythos, max, i − 1).",
+    "source": "Synergism.ts#L3538-L3544"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[96]",
+    "label": "Wizard Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 3 Mythos building when its toggle is on.",
+    "figures": "For i = 3 in the five-tier loop: toggle[15 + i] and upgrade[93 + i] = 1 call buyBuilding(mythos, max, i − 1).",
+    "source": "Synergism.ts#L3538-L3544"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[97]",
+    "label": "Oracle Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 4 Mythos building when its toggle is on.",
+    "figures": "For i = 4 in the five-tier loop: toggle[15 + i] and upgrade[93 + i] = 1 call buyBuilding(mythos, max, i − 1).",
+    "source": "Synergism.ts#L3538-L3544"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[98]",
+    "label": "Grandmaster Autobuy",
+    "note": "Enables tick-driven max purchases of the tier 5 Mythos building when its toggle is on.",
+    "figures": "For i = 5 in the five-tier loop: toggle[15 + i] and upgrade[93 + i] = 1 call buyBuilding(mythos, max, i − 1).",
+    "source": "Synergism.ts#L3538-L3544"
+  },
+  {
+    "group": "Autobuyer upgrade",
+    "key": "upgrades[99]",
+    "label": "Mythos Upgrade Autobuy",
+    "note": "Attempts to buy unowned affordable Mythos upgrades when the Mythos automation toggle is on.",
+    "figures": "Covers indices 41–60. The purchase function checks requirements and spends 10^upgradeCosts[index] Mythos points.",
+    "source": "Automation.ts#L124-L133",
+    "formulaSource": "Buy.ts#L551-L562"
+  }
+]

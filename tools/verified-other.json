@@ -1,0 +1,206 @@
+[
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.AcceleratorBoosts", "label": "Free Accelerator Boost multiplicative pool",
+    "note": "Multiplies the free Accelerator Boost factor stack, not purchased Boosts.",
+    "figures": "Factor = 1 + 19 × (1 − exp(−n/1000)); starts at 1 and approaches 20. Here n is the effective ant level: (purchased + min(purchased, free)) / C15 Extinction divisor; in C11 omit the first purchased term. Free Boosts = floor(min(1e100, additive pool × multiplicative pool)).",
+    "source": "Statistics.ts#L4826-L4837", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L115-L119"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.Multipliers", "label": "Free Multiplier multiplicative pool",
+    "note": "Multiplies the ordinary free Multiplier pool before C15 Viscosity, not Multiplier power.",
+    "figures": "Factor = 1 + 39 × (1 − exp(−n/1000)); starts at 1 and approaches 40. Here n is the effective ant level: (purchased + min(purchased, free)) / C15 Extinction divisor; in C11 omit the first purchased term. The factor stack caps at 1e300.",
+    "source": "Statistics.ts#L4694-L4713", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L140-L144"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.AntSacrifice", "label": "Ant Sacrifice Reward Multiplier",
+    "note": "Multiplies the ant sacrifice reward calculation separately from the upgrade's Base Ant ELO bonus.",
+    "figures": "Factor = sqrt(1 + n/10). Effective ant level n = (purchased + min(purchased, free)) / C15 Extinction divisor; in C11 omit the first purchased term.",
+    "source": "Statistics.ts#L2593-L2599", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L287-L292"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.AntSacrifice", "label": "Base Ant ELO",
+    "note": "Adds to Base Ant ELO before the effective ELO multiplier.",
+    "figures": "Adds round(5 × min(200, n)) Base Ant ELO, up to +1,000. Effective ant level n = (purchased + min(purchased, free)) / C15 Extinction divisor; in C11 omit the first purchased term.",
+    "source": "Statistics.ts#L5183-L5189", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L287-L292"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.AntELO", "label": "Base Ant ELO",
+    "note": "Adds one point of Base Ant ELO per counted ant sacrifice, plus the capped achievement improvement. The displayed sacrifice limit is not a separate cap on making sacrifices.",
+    "figures": "Bonus = min(sacrifices, n + 200 × min(1,n)) + min(n, sacrifice-count tier 6 achievement reward). Effective ant level n = (purchased + min(purchased, free)) / C15 Extinction divisor; in C11 omit the first purchased term.",
+    "source": "Statistics.ts#L5183-L5189", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L341-L353"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.Mortuus2", "label": "Base Ascension Speed",
+    "note": "Multiplies Base Ascension Speed before the final speed exponent spread.",
+    "figures": "Factor = 1 + 0.5 × (1 − 0.996^n), approaching 1.5. Effective ant level n = purchased + min(purchased, free); in C11 omit the first purchased term. This upgrade is exempt from the Extinction divisor.",
+    "source": "Statistics.ts#L2901-L2906", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L376-L385"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.Mortuus2", "label": "Mortuus Est Talisman level cap",
+    "note": "Raises the Mortuus Est Talisman's level cap in addition to universal cap increases.",
+    "figures": "Adds min(1,200, floor(n/2)) levels to the cap. Effective ant level n = purchased + min(purchased, free); in C11 omit the first purchased term. Extinction does not divide n.",
+    "source": "Talismans.ts#L529-L535", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L376-L385"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.Mortuus2", "label": "Mortuus Est Talisman rune-level contribution",
+    "note": "Multiplies this talisman's individual rune-level contribution, not its rarity effects or the sum from all talismans.",
+    "figures": "Factor = 1 + 0.65 × (1 − 0.999^n) + 0.005 × min(20,n), approaching 1.75. Effective ant level n = purchased + min(purchased, free); in C11 omit the first purchased term. Extinction does not divide n.",
+    "source": "Talismans.ts#L1049-L1060", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L376-L385"
+  },
+  {
+    "group": "Ant upgrade", "key": "AntUpgrades.WowCubes", "label": "Wow Cubes projected gain",
+    "note": "Multiplies the raw Wow Cube payout product, not the shared cube-family multiplier.",
+    "figures": "Factor = 2 − 0.999^n, from 1 toward 2, before the payout cap and any Tau power. Effective ant level n = purchased + min(purchased, free); in C11 omit the first purchased term. Extinction does not divide n.",
+    "source": "Statistics.ts#L737-L757", "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L436-L440"
+  },
+  {
+    "group": "Rune spirit", "key": "RuneType.Speed", "label": "Ordinary Global Speed",
+    "note": "Multiplies the ordinary speed product before Global Speed scaling, not the bypass multiplier.",
+    "figures": "Factor = 1 + P/77,777,700. Spirit power P = stored Speed Spirit level × total Speed Rune level (stored + free) × stored Speed Blessing level × other spirit factors (Research 164/165/189/194, legendary fragments, the C15 spirit reward and C15 spirit corruption).",
+    "source": "Statistics.ts#L2746-L2768", "formulaSource": "RuneSpirits.ts#L37-L64"
+  },
+  {
+    "group": "Rune spirit", "key": "RuneType.Duplication", "label": "Wow Cubes projected gain",
+    "note": "Multiplies the raw Wow Cube payout product, not the shared cube-family multiplier.",
+    "figures": "Factor = 1 + P/77,777,700. Spirit power P = stored Duplication Spirit level × total Duplication Rune level (stored + free) × stored Duplication Blessing level × other spirit factors (Research 164/165/189/194, legendary fragments, the C15 spirit reward and C15 spirit corruption).",
+    "source": "Statistics.ts#L749-L757", "formulaSource": "RuneSpirits.ts#L80-L83"
+  },
+  {
+    "group": "Rune spirit", "key": "RuneType.Prism", "label": "Crystal Upgrade 3 maximum exponent contribution",
+    "note": "Raises the ceiling on Crystal Upgrade 3's contribution to the prestige-shard exponent for coin production. The value is not added directly to the final exponent.",
+    "figures": "Adds P/77,770,000 to the ceiling; actual added exponent = (P/77,770,000) × (1 − 0.995^U), where U is the stored level of Crystal Upgrade 3. Spirit power P = stored Prism Spirit level × total Prism Rune level (stored + free) × stored Prism Blessing level × other spirit factors (Research 164/165/189/194, legendary fragments, the C15 spirit reward and C15 spirit corruption).",
+    "source": "Synergism.ts#L2428-L2445", "formulaSource": "RuneSpirits.ts#L99-L102"
+  },
+  {
+    "group": "Rune blessing", "key": "RuneType.Speed", "label": "Ordinary Global Speed",
+    "note": "Multiplies the ordinary speed product before Global Speed scaling, not the bypass multiplier.",
+    "figures": "Factor = 1 + P/1,000,000. Blessing power P = stored Speed Blessing level × total Speed Rune level (stored + free) × other blessing factors (Research 134/174/194/160, Midas Talisman, epic fragments and the C15 blessing reward).",
+    "source": "Statistics.ts#L2746-L2768", "formulaSource": "RuneBlessings.ts#L51-L76"
+  },
+  {
+    "group": "Rune blessing", "key": "RuneType.Duplication", "label": "Raw Multiplier Boosts",
+    "note": "Multiplies raw Multiplier Boosts before the floor and C7 exponent. Multiplier power normally uses the transformed value; Transcension C2 instead uses raw Boosts unless overridden by Reincarnation C7 or C10.",
+    "figures": "Factor = 1 + P/1,000,000. Blessing power P = stored Duplication Blessing level × total Duplication Rune level (stored + free) × other blessing factors (Research 134/174/194/160, Midas Talisman, epic fragments and the C15 blessing reward). Transformed Boosts = floor(raw Boosts)^(1 + 0.04 × C7 completions).",
+    "source": "Synergism.ts#L2319-L2336", "formulaSource": "RuneBlessings.ts#L92-L97"
+  },
+  {
+    "group": "Rune blessing", "key": "RuneType.Prism", "label": "Ant Sacrifice Reward Multiplier",
+    "note": "Multiplies the ant sacrifice reward calculation, not Base Ant ELO.",
+    "figures": "Factor = 1 + P/1,000,000. Blessing power P = stored Prism Blessing level × total Prism Rune level (stored + free) × other blessing factors (Research 134/174/194/160, Midas Talisman, epic fragments and the C15 blessing reward).",
+    "source": "Statistics.ts#L2593-L2601", "formulaSource": "RuneBlessings.ts#L113-L118"
+  },
+  {
+    "group": "Rune blessing", "key": "RuneType.Thrift", "label": "Accelerator Boost purchase cost curve",
+    "note": "Delays cubic cost scaling and reduces the cubic exponent term at a given excess count. The same curve is used for single and bulk purchases.",
+    "figures": "Delay D = (1 + P/1,000,000) × sqrt(effective Accelerator Boost Construction). Cubic scaling starts at 1,000 × D purchased Boosts. Before the later softcap, the cubic term from zero to count B is max(0, B − 1,000 × D)^3 / (3D). Blessing power P = stored Thrift Blessing level × total Thrift Rune level (stored + free) × other blessing factors (Research 134/174/194/160, Midas Talisman, epic fragments and the C15 blessing reward).",
+    "source": "Buy.ts#L317-L369", "formulaSource": "RuneBlessings.ts#L134-L139"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Total Octeract cube bonus",
+    "note": "Raises the lifetime-Octeract cube bonus exponent after completions; the bonus is disabled while this Exalt is active.",
+    "figures": "For lifetime Octeracts O ≥ 1,000, factor = 3 × (log10(O) − 2)^(2 + p). With n completions, p = 0.02n through 10, then 0.2 + (n − 10)/100, up to 0.25 at 15. O < 1,000 instead uses 1 + 0.002O, floored to 1 when the result is ≤ 1.00001. While active, the factor is 1.",
+    "source": "Calculate.ts#L1150-L1161", "formulaSource": "SingularityChallenges.ts#L445-L472"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Total Octeract Quark Bonus",
+    "note": "Disables the lifetime-Octeract quark factor while this Exalt is active. Completions do not raise the quark formula's exponent.",
+    "figures": "While active: ×1. Otherwise, for lifetime Octeracts O ≥ 1,000: 1.1 + 0.1 × (log10(O) − 2). Below 1,000: 1 + 0.0002O, floored to 1 when the result is ≤ 1.00001.",
+    "source": "Calculate.ts#L1163-L1173"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Total Octeract Offering Bonus",
+    "note": "Unlocks the lifetime-Octeract Offering factor.",
+    "figures": "At 1 or more completions the factor is the Total Octeract cube bonus ^ 1.25; otherwise ×1. Because the cube bonus is ×1 during the Exalt, so is the Offering factor.",
+    "source": "Calculate.ts#L1175-L1180", "formulaSource": "SingularityChallenges.ts#L462-L472"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Total Octeract Obtainium Bonus",
+    "note": "Unlocks the lifetime-Octeract Obtainium factor.",
+    "figures": "At 10 or more completions the factor is the Total Octeract cube bonus ^ 1.25; otherwise ×1. Because the cube bonus is ×1 during the Exalt, so is the Obtainium factor.",
+    "source": "Calculate.ts#L1182-L1187", "formulaSource": "SingularityChallenges.ts#L462-L472"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Octeract Ambrosia Luck shop unlock",
+    "note": "Gates purchase eligibility for the Quark Shop upgrade identified by shopOcteractAmbrosiaLuck.",
+    "figures": "The shop unlock predicate becomes true at 10 completions; the unlock itself awards no upgrade levels.",
+    "source": "Shop.ts#L1414-L1426", "formulaSource": "SingularityChallenges.ts#L462-L472"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Effective Octeract upgrade levels",
+    "note": "Suppresses non-quality-of-life Octeract upgrades while active, by substituting zero levels in their effect calculations. Does not erase purchases.",
+    "figures": "Effective level = 0 for upgrades not flagged qualityOfLife during the Exalt; quality-of-life upgrades keep their normal effective-level calculation.",
+    "source": "Octeracts.ts#L1288-L1305", "formulaSource": "Octeracts.ts#L1472-L1479"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Effective Singularities for debuffs",
+    "note": "Intensifies Singularity debuffs while active by multiplying their effective Singularity input.",
+    "figures": "Factor = (n + 1)^3 while enabled and 1 otherwise, where n is prior completions (e.g. 3 completions means ×64 while active). This changes the input to the debuff formulas, not the stored Singularity count or the final debuff by a universal factor.",
+    "source": "singularity.ts#L4344-L4353", "formulaSource": "Calculate.ts#L1795-L1798"
+  },
+  {
+    "group": "Exalt", "key": "noOcteracts", "label": "Exalt Achievement Points",
+    "note": "Adds to the progressive Exalt achievement's AP sum.",
+    "figures": "20 AP × completions, up to 300 AP from this Exalt at 15 completions.",
+    "source": "Achievements.ts#L443-L451", "formulaSource": "SingularityChallenges.ts#L445-L451"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Base Ascension Speed",
+    "note": "Adds a completion reward factor and, only while the Exalt is active, a separate speed penalty for ascensions beyond the allowance.",
+    "figures": "Reward = (1 + 0.0025n)^(1 + max(0, floor(log10(A)))), with n completions and A Ascension count. While active also divide by 2^max(A − limit, 0), where limit = 10 + max(15 − 2n, 0). Outside the Exalt the penalty divisor is 1.",
+    "source": "Statistics.ts#L2922-L2929", "formulaSource": "SingularityChallenges.ts#L499-L509"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Ascension count per reset",
+    "note": "Overrides the normal count multiplier while active. The separate C10 payout gate still applies.",
+    "figures": "Eligible Ascensions add exactly 1 count while this Exalt is enabled, irrespective of normal count multipliers. Eligibility for the payout requires at least one C10 completion.",
+    "source": "Reset.ts#L660-L669", "formulaSource": "Calculate.ts#L1430-L1435"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Hepteract Forge craft capacity",
+    "note": "Doubles the final storage cap after the first completion; does not change the diminishing-returns threshold.",
+    "figures": "Final capacity = base cap × 2^E × M, where E is the number of purchased expansions and M = 2 with at least one completion, 1 otherwise.",
+    "source": "Hepteracts.ts#L327-L334", "formulaSource": "SingularityChallenges.ts#L499-L509"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Infinite Shop Upgrades unlock",
+    "note": "Gates purchase eligibility for the Quark Shop upgrade identified by shopInfiniteShopUpgrades.",
+    "figures": "The shop unlock predicate becomes true at 8 completions; the unlock itself awards no upgrade levels.",
+    "source": "Shop.ts#L1805-L1822", "formulaSource": "SingularityChallenges.ts#L499-L509"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Calculator 7 shop unlock",
+    "note": "Gates purchase eligibility for Calculator 7 in the Quark Shop.",
+    "figures": "The shop unlock predicate becomes true at 10 completions; the unlock itself awards no upgrade levels.",
+    "source": "Shop.ts#L1389-L1412", "formulaSource": "SingularityChallenges.ts#L499-L509"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Platonic Delta effective levels",
+    "note": "Disables the Golden Quark upgrade Platonic Delta while this Exalt is active without altering invested levels.",
+    "figures": "Effective level is forced to 0 in the active Exalt; Platonic Delta's effect reads the resulting level, not purchased levels directly.",
+    "source": "singularity.ts#L3006-L3012", "formulaSource": "singularity.ts#L3035-L3042"
+  },
+  {
+    "group": "Exalt", "key": "limitedAscensions", "label": "Exalt Achievement Points",
+    "note": "Adds to the progressive Exalt achievement's AP sum.",
+    "figures": "30 AP × completions, up to 300 AP from this Exalt at 10 completions.",
+    "source": "Achievements.ts#L443-L451", "formulaSource": "SingularityChallenges.ts#L486-L492"
+  },
+  {
+    "group": "Forge", "key": "accelerator", "label": "Free Accelerators",
+    "note": "Supplies both a flat count after the C15 Viscosity power and a separate multiplier after the C15 Accelerator reward. The later ordinary Viscosity divisor still applies to effective free Accelerators.",
+    "figures": "Adds 2,000h and multiplies by 1 + 3h/10,000 before the 1e300 raw cap and floor. For crafted balance B, h = B through 1,000; above that, h = 1,000 × (B/1,000)^(1/5). At B = 1,000: +2,000,000 before multipliers and a separate ×1.3.",
+    "source": "Calculate.ts#L665-L690", "formulaSource": "Hepteracts.ts#L247-L264"
+  },
+  {
+    "group": "Forge", "key": "acceleratorBoost", "label": "Free Accelerator Boost multiplicative pool",
+    "note": "Multiplies the free Boost factor stack, not the purchased Boost count.",
+    "figures": "Factor = 1 + h/1,000. For crafted balance B, h = B through 1,000; above that, h = 1,000 × (B/1,000)^(1/5). At B = 1,000: ×2. Free Boosts = floor(min(1e100, additive pool × multiplicative pool)).",
+    "source": "Statistics.ts#L4826-L4837", "formulaSource": "Hepteracts.ts#L274-L289"
+  },
+  {
+    "group": "Forge", "key": "multiplier", "label": "Free Multipliers",
+    "note": "Supplies both a flat count after the C15 Viscosity power and a separate multiplier after the C15 Multiplier reward. The later ordinary Viscosity divisor still applies to effective free Multipliers.",
+    "figures": "Adds 1,000h and multiplies by 1 + 3h/10,000 before the 1e300 raw cap and floor. For crafted balance B, h = B through 1,000; above that, h = 1,000 × (B/1,000)^(1/5). At B = 1,000: +1,000,000 before multipliers and a separate ×1.3.",
+    "source": "Calculate.ts#L665-L690", "formulaSource": "Hepteracts.ts#L299-L316"
+  }
+]

@@ -1,0 +1,707 @@
+[
+  {
+    "group": "Golden Quark Shop",
+    "key": "goldenQuarks3",
+    "label": "Golden Quark save-export payout",
+    "note": "Adds Golden Quarks to the balance on save export, separate from the Singularity-reset payout.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Base rate r = n × (n + 1) / 2 Golden Quarks per hour; export pays floor(banked seconds / (3600 / r)) × account Quark bonus factor × the highest-Singularity factor (1 below highest S100; otherwise 1 + highest Singularity / 50). The export keeps the fractional time remainder. No payout at r = 0.",
+    "source": "ImportExport.ts#L260-L279",
+    "formulaSource": "singularity.ts#L495-L497"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "goldenQuarks3",
+    "label": "Golden Quark export timer",
+    "note": "Enables ordinary time accrual for the Golden Quark export clock.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). When n > 0, the normal timer adds elapsed seconds without Global Speed and caps at 168 hours. Direct add-code time awards are a separate path.",
+    "source": "Helper.ts#L404-L414",
+    "formulaSource": "singularity.ts#L495-L497"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: PL-AT δ calculator",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L719-L737",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: Chronometer 3",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L843-L851",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: Season Pass Z",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L877-L887",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: Challenge 10 Requirement Reduction 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L894-L912",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: Instant Challenge Completions 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L919-L926",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: Quark Hepteract 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1100-L1108",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass",
+    "label": "Purchase access: Improved Daily Code 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1164-L1182",
+    "formulaSource": "singularity.ts#L548-L550"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "cookies",
+    "label": "Cookie cube upgrade purchases 51–55",
+    "note": "Permits manual and automatic purchases in the cube-upgrade index range 51–55. This gate does not itself buy or award upgrades.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Purchasing requires n > 0 in addition to the normal cube cost and level cap.",
+    "source": "Cubes.ts#L203-L222",
+    "formulaSource": "singularity.ts#L568-L570"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "cookies2",
+    "label": "Cookie cube upgrade purchases 56–60",
+    "note": "Permits manual and automatic purchases in the cube-upgrade index range 56–60. This gate does not itself buy or award upgrades.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Purchasing requires n > 0 in addition to the normal cube cost and level cap.",
+    "source": "Cubes.ts#L203-L222",
+    "formulaSource": "singularity.ts#L588-L590"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "cookies3",
+    "label": "Cookie cube upgrade purchases 61–65",
+    "note": "Permits manual and automatic purchases in the cube-upgrade index range 61–65. This gate does not itself buy or award upgrades.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Purchasing requires n > 0 in addition to the normal cube cost and level cap.",
+    "source": "Cubes.ts#L203-L222",
+    "formulaSource": "singularity.ts#L608-L610"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "cookies4",
+    "label": "Cookie cube upgrade purchases 66–70",
+    "note": "Permits manual and automatic purchases in the cube-upgrade index range 66–70. This gate does not itself buy or award upgrades.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Purchasing requires n > 0 in addition to the normal cube cost and level cap.",
+    "source": "Cubes.ts#L203-L222",
+    "formulaSource": "singularity.ts#L628-L630"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "cookies5",
+    "label": "Cookie cube upgrade purchases 71–80",
+    "note": "Permits manual and automatic purchases in the cube-upgrade index range 71–80. This gate does not itself buy or award upgrades.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Purchasing requires n > 0 in addition to the normal cube cost and level cap. The code tests all indices above 70; 80 is the last authored upgrade.",
+    "source": "Cubes.ts#L203-L222",
+    "formulaSource": "singularity.ts#L648-L650"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "octeractUnlock",
+    "label": "Octeract income",
+    "note": "Enables the Octeract timer and its payouts.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). If n > 0, each whole second in the Octeract timer awards the current Octeracts-per-second amount and adds it to lifetime Octeracts. At highest S160+, the same timer also triggers the separate Golden Quark conversion.",
+    "source": "Helper.ts#L415-L449",
+    "formulaSource": "singularity.ts#L957-L959"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "octeractUnlock",
+    "label": "Octeract unlock",
+    "note": "Satisfies the Golden Quark upgrade condition on the corruption-based Octeract production rate.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). The production formula uses zero for the corruption factor unless n > 0 and the base ascension corruption level is at least 35. Free/effective levels improve the rate, but do not meet the unlock gate.",
+    "source": "Corruptions.ts#L52-L59",
+    "formulaSource": "singularity.ts#L957-L959"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "offeringAutomatic",
+    "unused": "The definition returns unlocked at a positive effective level, but normal Golden Quark Shop purchase wiring explicitly skips this entry. No verified gameplay consumer of its effect was found.",
+    "source": "EventListeners.ts#L1854-L1864"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: PL-AT Γ calculator",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L744-L762",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Quark Gain Cube Improvement 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L933-L943",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Cash Grab 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L950-L958",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Chronometer Z",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L965-L973",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Offering EX 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L980-L988",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Obtainium EX 2",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L995-L1003",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Automated Powder",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1010-L1018",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Season Pass LOST",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1025-L1033",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Quark Hepteract 3",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1115-L1123",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass2",
+    "label": "Purchase access: Improved Daily Code 3",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1189-L1207",
+    "formulaSource": "singularity.ts#L1146-L1148"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: QUAAA-T calculator",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L769-L787",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Challenge 15 Automation",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1040-L1047",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Extra Warp",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1054-L1062",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Quack-Powered Auto Warps?",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1069-L1076",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Quack Hepteract 4",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1130-L1138",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Improved Daily Code 4",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1214-L1232",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Ambrosia Generation Speedup",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1429-L1437",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Another Ambrosia Generation Speedup",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1444-L1452",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Ambrosia Luck Increaser",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1489-L1497",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass3",
+    "label": "Purchase access: Another Ambrosia Luck Increaser",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1504-L1512",
+    "formulaSource": "singularity.ts#L1166-L1168"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "potionBuff",
+    "label": "Offering and Obtainium potion value",
+    "note": "Multiplies the resource payout of both potion types, whether used manually or automatically.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is max(1, 10 × n²), multiplied with the other potion factors after the 7,200-second resource fast-forward calculation. The Taxman’s Last Stand cap can limit the final payout; C14 blocks Obtainium potion use (Shop.ts lines 2279–2337).",
+    "source": "Calculate.ts#L287-L296",
+    "formulaSource": "singularity.ts#L1186-L1188"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "potionBuff2",
+    "label": "Offering and Obtainium potion value",
+    "note": "Multiplies the resource payout of both potion types, whether used manually or automatically.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is max(1, 2 × n), multiplied with the other potion factors after the 7,200-second resource fast-forward calculation. The Taxman’s Last Stand cap can limit the final payout; C14 blocks Obtainium potion use (Shop.ts lines 2279–2337).",
+    "source": "Calculate.ts#L287-L296",
+    "formulaSource": "singularity.ts#L1206-L1208"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "potionBuff3",
+    "label": "Offering and Obtainium potion value",
+    "note": "Multiplies the resource payout of both potion types, whether used manually or automatically.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is max(1, 1 + 0.5 × n), multiplied with the other potion factors after the 7,200-second resource fast-forward calculation. The Taxman’s Last Stand cap can limit the final payout; C14 blocks Obtainium potion use (Shop.ts lines 2279–2337).",
+    "source": "Calculate.ts#L287-L296",
+    "formulaSource": "singularity.ts#L1226-L1228"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singChallengeExtension",
+    "label": "Reincarnation challenge completion caps (C6–C10)",
+    "note": "Raises each affected challenge’s completion cap, not its current completions.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 2 × n to each cap. The active One Challenge Cap Exalt returns 1 before these additions. C15 has no completions.",
+    "source": "Challenges.ts#L118-L148",
+    "formulaSource": "singularity.ts#L1246-L1251"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singChallengeExtension",
+    "label": "Ascension challenge completion caps (C11–C14)",
+    "note": "Raises each affected challenge’s completion cap, not its current completions.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n to each cap. The active One Challenge Cap Exalt returns 1 before these additions. C15 has no completions.",
+    "source": "Challenges.ts#L150-L178",
+    "formulaSource": "singularity.ts#L1246-L1251"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singChallengeExtension2",
+    "label": "Reincarnation challenge completion caps (C6–C10)",
+    "note": "Raises each affected challenge’s completion cap, not its current completions.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 2 × n to each cap. The active One Challenge Cap Exalt returns 1 before these additions. C15 has no completions.",
+    "source": "Challenges.ts#L118-L148",
+    "formulaSource": "singularity.ts#L1271-L1276"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singChallengeExtension2",
+    "label": "Ascension challenge completion caps (C11–C14)",
+    "note": "Raises each affected challenge’s completion cap, not its current completions.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n to each cap. The active One Challenge Cap Exalt returns 1 before these additions. C15 has no completions.",
+    "source": "Challenges.ts#L150-L178",
+    "formulaSource": "singularity.ts#L1271-L1276"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singChallengeExtension3",
+    "label": "Reincarnation challenge completion caps (C6–C10)",
+    "note": "Raises each affected challenge’s completion cap, not its current completions.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 2 × n to each cap. The active One Challenge Cap Exalt returns 1 before these additions. C15 has no completions.",
+    "source": "Challenges.ts#L118-L148",
+    "formulaSource": "singularity.ts#L1296-L1301"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singChallengeExtension3",
+    "label": "Ascension challenge completion caps (C11–C14)",
+    "note": "Raises each affected challenge’s completion cap, not its current completions.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n to each cap. The active One Challenge Cap Exalt returns 1 before these additions. C15 has no completions.",
+    "source": "Challenges.ts#L150-L178",
+    "formulaSource": "singularity.ts#L1296-L1301"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singQuarkHepteract",
+    "label": "Quark Hepteract Quark multiplier",
+    "note": "Raises the exponent of the Quark Hepteract’s entire logarithmic multiplier, not its storage capacity or its effective balance.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n / 100 to the exponent E in (1 + 0.2 × log₂(1 + BAL / 500))^E, with E starting at 2 before upgrades. BAL is the raw craft balance at any amount. The Quark multiplier uses this factor only after the C15 Forge unlock (Statistics.ts lines 2017–2019).",
+    "source": "Hepteracts.ts#L146-L187",
+    "formulaSource": "singularity.ts#L1341-L1343"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singQuarkHepteract2",
+    "label": "Quark Hepteract Quark multiplier",
+    "note": "Raises the exponent of the Quark Hepteract’s entire logarithmic multiplier, not its storage capacity or its effective balance.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n / 100 to the exponent E in (1 + 0.2 × log₂(1 + BAL / 500))^E, with E starting at 2 before upgrades. BAL is the raw craft balance at any amount. The Quark multiplier uses this factor only after the C15 Forge unlock (Statistics.ts lines 2017–2019).",
+    "source": "Hepteracts.ts#L146-L187",
+    "formulaSource": "singularity.ts#L1361-L1363"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singQuarkHepteract3",
+    "label": "Quark Hepteract Quark multiplier",
+    "note": "Raises the exponent of the Quark Hepteract’s entire logarithmic multiplier, not its storage capacity or its effective balance.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n / 200 to the exponent E in (1 + 0.2 × log₂(1 + BAL / 500))^E, with E starting at 2 before upgrades. BAL is the raw craft balance at any amount. The Quark multiplier uses this factor only after the C15 Forge unlock (Statistics.ts lines 2017–2019).",
+    "source": "Hepteracts.ts#L146-L187",
+    "formulaSource": "singularity.ts#L1381-L1383"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "platonicAlpha",
+    "label": "Platonic ALPHA",
+    "note": "Grants Platonic upgrade 1×5 (ALPHA, raw index 5) for free through the Ascension/Singularity milestone routine when not already owned.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). With n > 0 and the Platonic upgrade at level 0, the routine sets it to level 1 without buying it. It does not increase an already-owned ALPHA.",
+    "source": "Reset.ts#L984-L987",
+    "formulaSource": "singularity.ts#L1524-L1526"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "platonicPhi",
+    "label": "Daily promo-code free Golden Quark upgrade rolls",
+    "note": "Adds to the daily code’s pool of random free Golden Quark upgrade rolls. It does not grant extra daily redemptions or direct Golden Quarks.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). With n > 0, adds floor(5 × min(singularityCounter × Quark Shop Singularity Speedup factor / 86,400, 10)) before the roll multiplier and final floor. The contribution rises by one per 4.8 adjusted hours, capping at +50 after 10 adjusted days; the shop speedup can make the factor 50×. Rolls stop if no eligible weighted entries remain.",
+    "source": "singularity.ts#L2398-L2420",
+    "formulaSource": "singularity.ts#L1565-L1568"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singFastForward",
+    "label": "Max Singularity Lookahead",
+    "note": "Increases the maximum Singularity advance and elevator target; it does not force the elevator to advance.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n to the enabled lookahead (base 1 plus both GQ upgrades and the Octeract upgrade). A normal reset with an unlocked elevator and slow climb off sets the new count to max(highest visited, current + lookahead); slow climb advances 1 and a locked elevator stays put (Reset.ts lines 1055–1068). Antiquities gates the added range for manual elevator travel (singularity.ts lines 4563–4579). The Golden Quarks-per-Singularity formula also multiplies by 1 + 0.025 × (lookahead − 1), even with the elevator locked or slow climb on (Statistics.ts lines 3504–3522).",
+    "source": "singularity.ts#L4239-L4249",
+    "formulaSource": "singularity.ts#L1586-L1588"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singFastForward2",
+    "label": "Max Singularity Lookahead",
+    "note": "Increases the maximum Singularity advance and elevator target; it does not force the elevator to advance.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds n to the enabled lookahead (base 1 plus both GQ upgrades and the Octeract upgrade). A normal reset with an unlocked elevator and slow climb off sets the new count to max(highest visited, current + lookahead); slow climb advances 1 and a locked elevator stays put (Reset.ts lines 1055–1068). Antiquities gates the added range for manual elevator travel (singularity.ts lines 4563–4579). The Golden Quarks-per-Singularity formula also multiplies by 1 + 0.025 × (lookahead − 1), even with the elevator locked or slow climb on (Statistics.ts lines 3504–3522).",
+    "source": "singularity.ts#L4239-L4249",
+    "formulaSource": "singularity.ts#L1606-L1608"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "ultimatePen",
+    "unused": "The positive-effective-level platonicPowers flag is read by the item description only. The progression-stage statistic reads the purchased level to mark the Pen milestone, not to grant a gameplay bonus. No verified gameplay consumer of platonicPowers was found.",
+    "source": "Statistics.ts#L7729-L7742"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: The final Offering Upgrade",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1239-L1257",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: The final Obtainium Upgrade",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1264-L1282",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: The final Quark Hepteract Improver",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1289-L1297",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: The final Chronometer",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1304-L1322",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: The final Season pass",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1329-L1347",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: A better Ambrosia Generation Speedup",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1459-L1467",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: A FINAL Ambrosia Generation Speedup",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1474-L1482",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: A better Ambrosia Luck Increaser",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1519-L1527",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: A FINAL Ambrosia Luck Increaser",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1534-L1542",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: Low Class Dice of Asmodeus",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1549-L1567",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: Dice of Asmodeus",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1574-L1592",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass4",
+    "label": "Purchase access: High Class Dice of Asmodeus",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1599-L1617",
+    "formulaSource": "singularity.ts#L1730-L1732"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "wowPass5",
+    "label": "Purchase access: Elite Class Dice of Asmodeus",
+    "note": "Unlocks this individual Quark Shop purchase; the pass does not grant a level or its bonus by itself.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Access requires n > 0. The shop checks this gate both for purchases and when calculating the item’s effective level (Shop.ts lines 2036–2043 and 2145–2150); price and any other restrictions still apply.",
+    "source": "Shop.ts#L1625-L1643",
+    "formulaSource": "singularity.ts#L1750-L1752"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaLuck",
+    "label": "Ambrosia Luck Raw",
+    "note": "Adds raw (normal) Ambrosia Luck before the total luck multiplier.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 4 × n raw Luck (stacked additively with the other GQ luck upgrades); final normal Luck multiplies the raw sum by the total luck multiplier before any separate bar-reward adjustment (Calculate.ts lines 382–403).",
+    "source": "Calculate.ts#L1508-L1513",
+    "formulaSource": "singularity.ts#L1788-L1790"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaLuck2",
+    "label": "Ambrosia Luck Raw",
+    "note": "Adds raw (normal) Ambrosia Luck before the total luck multiplier.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 2 × n raw Luck (stacked additively with the other GQ luck upgrades); final normal Luck multiplies the raw sum by the total luck multiplier before any separate bar-reward adjustment (Calculate.ts lines 382–403).",
+    "source": "Calculate.ts#L1508-L1513",
+    "formulaSource": "singularity.ts#L1808-L1810"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaLuck3",
+    "label": "Ambrosia Luck Raw",
+    "note": "Adds raw (normal) Ambrosia Luck before the total luck multiplier.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 3 × n raw Luck (stacked additively with the other GQ luck upgrades); final normal Luck multiplies the raw sum by the total luck multiplier before any separate bar-reward adjustment (Calculate.ts lines 382–403).",
+    "source": "Calculate.ts#L1508-L1513",
+    "formulaSource": "singularity.ts#L1828-L1830"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaLuck4",
+    "label": "Ambrosia Luck Raw",
+    "note": "Adds raw (normal) Ambrosia Luck before the total luck multiplier.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 5 × n raw Luck (stacked additively with the other GQ luck upgrades); final normal Luck multiplies the raw sum by the total luck multiplier before any separate bar-reward adjustment (Calculate.ts lines 382–403).",
+    "source": "Calculate.ts#L1508-L1513",
+    "formulaSource": "singularity.ts#L1848-L1850"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaGeneration",
+    "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies normal Ambrosia bar generation speed before applying the Blueberry count.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is 1 + 1 × n / 100; all four GQ generation factors multiply. Final points per second include the Blueberry multiplier and require a No Golden Quark Upgrades completion (Calculate.ts lines 406–410; Helper.ts lines 218–221).",
+    "source": "Calculate.ts#L1501-L1506",
+    "formulaSource": "singularity.ts#L1868-L1870"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaGeneration2",
+    "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies normal Ambrosia bar generation speed before applying the Blueberry count.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is 1 + 1 × n / 100; all four GQ generation factors multiply. Final points per second include the Blueberry multiplier and require a No Golden Quark Upgrades completion (Calculate.ts lines 406–410; Helper.ts lines 218–221).",
+    "source": "Calculate.ts#L1501-L1506",
+    "formulaSource": "singularity.ts#L1888-L1890"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaGeneration3",
+    "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies normal Ambrosia bar generation speed before applying the Blueberry count.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is 1 + 1 × n / 100; all four GQ generation factors multiply. Final points per second include the Blueberry multiplier and require a No Golden Quark Upgrades completion (Calculate.ts lines 406–410; Helper.ts lines 218–221).",
+    "source": "Calculate.ts#L1501-L1506",
+    "formulaSource": "singularity.ts#L1908-L1910"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singAmbrosiaGeneration4",
+    "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies normal Ambrosia bar generation speed before applying the Blueberry count.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). This factor is 1 + 2 × n / 100; all four GQ generation factors multiply. Final points per second include the Blueberry multiplier and require a No Golden Quark Upgrades completion (Calculate.ts lines 406–410; Helper.ts lines 218–221).",
+    "source": "Calculate.ts#L1501-L1506",
+    "formulaSource": "singularity.ts#L1928-L1930"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singBonusTokens1",
+    "label": "Campaign Tokens",
+    "note": "Adds to the first-clear base token bonus for every corruption level with at least one recorded completion.",
+    "figures": "Despite the third upgrade’s internal last-completion name, both effects are summed into the same first-clear term. n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Each adds n before the first-clear bonus is floored. The total is recomputed from the recorded clears; no extra wait for a final completion.",
+    "source": "Campaign.ts#L43-L94",
+    "formulaSource": "singularity.ts#L1948-L1950"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singBonusTokens2",
+    "label": "Campaign Tokens",
+    "note": "Adds to the multiplier on the entire Campaign Token total.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). The item’s factor is 1 + n / 100. The consumer adds only its excess over 1 to the shared multiplier (+1 percentage point per effective level), then floors total base tokens × the combined multiplier.",
+    "source": "Campaign.ts#L36-L94",
+    "formulaSource": "singularity.ts#L1968-L1970"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singBonusTokens3",
+    "label": "Campaign Tokens",
+    "note": "Adds to the first-clear base token bonus for every corruption level with at least one recorded completion.",
+    "figures": "Despite the third upgrade’s internal last-completion name, both effects are summed into the same first-clear term. n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Each adds n before the first-clear bonus is floored. The total is recomputed from the recorded clears; no extra wait for a final completion.",
+    "source": "Campaign.ts#L43-L94",
+    "formulaSource": "singularity.ts#L1988-L1990"
+  },
+  {
+    "group": "Golden Quark Shop",
+    "key": "singBonusTokens4",
+    "label": "Campaign Tokens",
+    "note": "Adds starting base Campaign Tokens without requiring a corruption clear.",
+    "figures": "n = effective Golden Quark upgrade level (including effective free levels, after challenge rules). Adds 2 × n base tokens once to the total, not once per cleared level. The total is then multiplied by the combined token multiplier and floored.",
+    "source": "Campaign.ts#L53-L94",
+    "formulaSource": "singularity.ts#L2008-L2010"
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "group": "Octeract upgrade", "key": "octeractExportQuarks", "label": "Quark export rate",
+    "note": "Raises the Quarks earned per hour of export time, increasing both the pending payout and its capacity without extending the timer cap.",
+    "figures": "Rate R = (5 + sum of research levels at raw indices 99, 100, 125, 180 and 195) × (1 + 0.4n), where n is this upgrade’s effective level. Pending base payout = floor(timer seconds × R / 3600); capacity = floor(max timer seconds × R / 3600). The export action deposits the payout with applicable Quark bonuses.",
+    "source": "Quark.ts#L8-L42"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractExportQuarks", "label": "Add-code Quark payout",
+    "note": "Also raises the Quark base used by the add promo code, which reads the export rate, not the Quarks waiting to be exported.",
+    "figures": "Add-code Quarks per use before final flooring = sampled multiplier × common Quark multiplier × export Quarks per hour. The export upgrade contributes the factor 1 + 0.4n to the hourly rate, where n is its effective level. The claim floors the sampled payout times the uses redeemed.",
+    "source": "ImportExport.ts#L951-L987", "formulaSource": "Quark.ts#L16-L25"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedDaily", "label": "Daily Golden Quark upgrade rolls",
+    "note": "Adds to the Daily code’s randomized free Golden Quark upgrade rolls, not its Golden Quark currency payout.",
+    "figures": "+n to the additive roll base, where n is the effective level. Rolls = floor(additive base × roll multiplier). The Daily code awards free levels after a first Singularity, drawing from eligible upgrades with room under their free-level caps.",
+    "source": "singularity.ts#L2398-L2421"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedDaily2", "label": "Daily Golden Quark upgrade rolls",
+    "note": "Multiplies the Daily code’s randomized free Golden Quark upgrade roll count before rounding down; does not multiply Golden Quark currency.",
+    "figures": "The roll multiplier contains a factor of 1 + 0.01n, where n is the effective level. It multiplies the additive roll base with the other roll factors; rolls = floor(base × combined multiplier). An increase yields no extra draw unless it crosses a whole roll, and draws stop if no eligible upgrade has room.",
+    "source": "singularity.ts#L2398-L2421"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedDaily3", "label": "Daily Golden Quark upgrade rolls",
+    "note": "Both adds to the roll base and multiplies the number of randomized free Golden Quark upgrade rolls from the Daily code.",
+    "figures": "With effective level n, rolls = floor((other additive terms + n) × other factors × (1 + 0.005n)). At n = 100 this adds 100 to the base and applies ×1.5 before flooring. Neither branch affects the Golden Quark currency payout.",
+    "source": "singularity.ts#L2398-L2421"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedQuarkHept", "label": "Quark Hepteract Quark multiplier",
+    "note": "Raises the exponent of the Quark Hepteract bonus. It affects the logarithmic bonus based on crafted balance, not the forge’s storage cap.",
+    "figures": "For crafted Quark Hepteract balance B, the bonus is (1 + 0.2 × log2(1 + B/500)) ^ (2 + other exponent bonuses + n/100), where n is the effective upgrade level. Applies to the Quark multiplier when the Challenge 15 forge requirement is met. At B = 0 the factor stays ×1.",
+    "source": "Hepteracts.ts#L175-L187", "formulaSource": "Hepteracts.ts#L154-L158"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedFree", "label": "Effective Golden Quark upgrade levels",
+    "note": "Enables a polynomial alternative for combining purchased and softened free Golden Quark upgrade levels. It only helps when that alternative beats their sum.",
+    "figures": "At positive effective Octeract level n, the game takes max(P + F, (P × F) ^ E) if P × F is nonzero, where P is purchased Golden Quark upgrade levels, F is softened free levels, and E = 0.6n + the three Improved Free follow-up bonuses. If B is the Golden Quark upgrade’s credited free levels after the free-level multiplier, F = min(P, B) + sqrt(max(0, B − P)). The disabled Golden Quark upgrade branches still return zero.",
+    "source": "singularity.ts#L2961-L3029"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedFree", "label": "Favorite Upgrade",
+    "note": "Maxing this upgrade also counts toward the Favorite Upgrade’s Quark multiplier. This check reads the purchased level, not the challenge-adjusted Octeract effect.",
+    "figures": "At the purchased cap of 1, the Favorite Upgrade’s count of maxed favorites increases by one. Its factor is 1 + F × (6 + number of maxed favorites) / 5000, where F is the Favorite Upgrade’s effective level; this one check adds F/5000 to that factor.",
+    "source": "singularity.ts#L2128-L2155"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedFree2", "label": "Effective Golden Quark upgrade levels",
+    "note": "Adds to the exponent of the polynomial free-level alternative unlocked by Improved Free.",
+    "figures": "+0.05n to E, where n is this upgrade’s effective level. With the first Improved Free enabled and both P (purchased Golden Quark upgrade levels) and F (softened free levels) nonzero, the game uses max(P + F, (P × F) ^ E). Otherwise this exponent bonus has no effect.",
+    "source": "singularity.ts#L3014-L3029"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedFree3", "label": "Effective Golden Quark upgrade levels",
+    "note": "Adds to the exponent of the polynomial free-level alternative unlocked by Improved Free.",
+    "figures": "+0.05n to E, where n is this upgrade’s effective level. With the first Improved Free enabled and both P (purchased Golden Quark upgrade levels) and F (softened free levels) nonzero, the game uses max(P + F, (P × F) ^ E). Otherwise this exponent bonus has no effect.",
+    "source": "singularity.ts#L3014-L3029"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractImprovedFree4", "label": "Effective Golden Quark upgrade levels",
+    "note": "Adds to the exponent of the polynomial free-level alternative unlocked by Improved Free, with an extra bonus at the first positive effective level.",
+    "figures": "+0.001n to E plus 0.01 if n > 0, where n is this upgrade’s effective level. That is +0.011 at level 1 and +0.05 at level 40. With the first Improved Free enabled and both P (purchased Golden Quark upgrade levels) and F (softened free levels) nonzero, the game uses max(P + F, (P × F) ^ E). Otherwise this exponent bonus has no effect.",
+    "source": "singularity.ts#L3014-L3029"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractSingUpgradeCap", "label": "Golden Quark upgrade purchase cap",
+    "note": "Raises the purchased level ceiling only for Golden Quark upgrades that allow overclocking; it grants no levels by itself.",
+    "figures": "Cap = authored max + number of unlocked overclock perks + n for upgrades marked canExceedCap, where n is this upgrade’s effective level. All other caps stay at their authored max. Perks are counted at highest Singularities 50, 60, 75, 100, 125, 150, 175, 200, 225 and 250.",
+    "source": "singularity.ts#L2973-L2989"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractFastForward", "label": "Max Singularity Lookahead",
+    "note": "Increases how far a normal fast climb can advance and how far the Elevator can target above the current Singularity with Antiquities. A locked normal reset stays put; slow climb advances by one.",
+    "figures": "Lookahead L = 1 + the two Golden Quark Fast Forward contributions + n, where n is this upgrade’s effective level. An unlocked normal fast climb uses max(highest reached, current + L) as its target. With Antiquities the Elevator also admits current + L when computing its maximum target.",
+    "source": "singularity.ts#L4239-L4249", "formulaSource": "Reset.ts#L1055-L1068"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractFastForward", "label": "Golden Quarks per Singularity",
+    "note": "Raises the lookahead-based Golden Quark payout factor even if the player elects not to climb on that reset.",
+    "figures": "The payout factor is 1 + 0.025(L − 1), where L is theoretical lookahead (1 + all three Fast Forward contributions). This upgrade adds n to L and thus adds 0.025n to this factor, rather than independently multiplying the full payout by 1 + 0.025n. A normal reset still needs Antiquities to pay out.",
+    "source": "Statistics.ts#L3504-L3522", "formulaSource": "singularity.ts#L4239-L4249"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAutoPotionSpeed", "label": "Automatic potion interval",
+    "note": "Shortens the automatic Offering and Obtainium potion timers. Fast spend only accelerates further once the upgrade reduces the base interval below the fast-mode clamp.",
+    "figures": "Base interval T = 180 × 1.03^(−H) / (1 + 0.04n) timer seconds, where H is highest Singularity and n is effective level. Each fast-spend toggle uses min(1, T)/20 instead when the respective potion is in stock. Automation requires H ≥ 6 and Bar Dependence blocks ordinary timer calls.",
+    "source": "Helper.ts#L453-L505"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAutoPotionEfficiency", "label": "Offering and Obtainium potion value",
+    "note": "Multiplies the shared per-potion resource value for manual and automatic uses, despite the upgrade’s name.",
+    "figures": "×(1 + 0.02n) before the Taxman’s Last Stand limit, where n is effective level. Both resources use a 7,200-second fast-forward base and the same potion multipliers. In Taxman’s Last Stand with at least two previous completions, the value per potion is capped at 100 × the respective held resource + 1. Obtainium potions give nothing in Ascension Challenge 14.",
+    "source": "Calculate.ts#L287-L296", "formulaSource": "Shop.ts#L2270-L2337"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaLuck", "label": "Ambrosia Luck Raw",
+    "note": "Adds raw normal Ambrosia Luck, which contributes to final luck and the reward per regular bar fill.",
+    "figures": "+4n raw luck points, where n is effective level; the four Octeract luck contributions add together before the global luck multiplier. This is a normal Ambrosia luck input, not a direct Red Ambrosia Luck bonus.",
+    "source": "Calculate.ts#L1524-L1531", "formulaSource": "Statistics.ts#L3170-L3196"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaLuck2", "label": "Ambrosia Luck Raw",
+    "note": "Adds raw normal Ambrosia Luck, which contributes to final luck and the reward per regular bar fill.",
+    "figures": "+2n raw luck points, where n is effective level; the four Octeract luck contributions add together before the global luck multiplier. This is a normal Ambrosia luck input, not a direct Red Ambrosia Luck bonus.",
+    "source": "Calculate.ts#L1524-L1531", "formulaSource": "Statistics.ts#L3170-L3196"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaLuck3", "label": "Ambrosia Luck Raw",
+    "note": "Adds raw normal Ambrosia Luck, which contributes to final luck and the reward per regular bar fill.",
+    "figures": "+3n raw luck points, where n is effective level; the four Octeract luck contributions add together before the global luck multiplier. This is a normal Ambrosia luck input, not a direct Red Ambrosia Luck bonus.",
+    "source": "Calculate.ts#L1524-L1531", "formulaSource": "Statistics.ts#L3170-L3196"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaLuck4", "label": "Ambrosia Luck Raw",
+    "note": "Adds raw normal Ambrosia Luck, which contributes to final luck and the reward per regular bar fill.",
+    "figures": "+5n raw luck points, where n is effective level; the four Octeract luck contributions add together before the global luck multiplier. This is a normal Ambrosia luck input, not a direct Red Ambrosia Luck bonus.",
+    "source": "Calculate.ts#L1524-L1531", "formulaSource": "Statistics.ts#L3170-L3196"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaGeneration", "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies raw normal Ambrosia bar-point generation after the No Golden Quark Upgrades unlock; it does not grant blueberries.",
+    "figures": "×(1 + n/100), where n is effective level. The four Octeract speed bonuses multiply into the raw speed product (capped at 1e300); effective speed then multiplies raw speed by the blueberry count.",
+    "source": "Calculate.ts#L1515-L1522", "formulaSource": "Statistics.ts#L3357-L3381"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaGeneration2", "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies raw normal Ambrosia bar-point generation after the No Golden Quark Upgrades unlock; it does not grant blueberries.",
+    "figures": "×(1 + n/100), where n is effective level. The four Octeract speed bonuses multiply into the raw speed product (capped at 1e300); effective speed then multiplies raw speed by the blueberry count.",
+    "source": "Calculate.ts#L1515-L1522", "formulaSource": "Statistics.ts#L3357-L3381"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaGeneration3", "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies raw normal Ambrosia bar-point generation after the No Golden Quark Upgrades unlock; it does not grant blueberries.",
+    "figures": "×(1 + n/100), where n is effective level. The four Octeract speed bonuses multiply into the raw speed product (capped at 1e300); effective speed then multiplies raw speed by the blueberry count.",
+    "source": "Calculate.ts#L1515-L1522", "formulaSource": "Statistics.ts#L3357-L3381"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractAmbrosiaGeneration4", "label": "Ambrosia Generation Speed Raw",
+    "note": "Multiplies raw normal Ambrosia bar-point generation after the No Golden Quark Upgrades unlock; it does not grant blueberries.",
+    "figures": "×(1 + 2n/100), where n is effective level. The four Octeract speed bonuses multiply into the raw speed product (capped at 1e300); effective speed then multiplies raw speed by the blueberry count.",
+    "source": "Calculate.ts#L1515-L1522", "formulaSource": "Statistics.ts#L3357-L3381"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractBonusTokens1", "label": "Campaign Tokens",
+    "note": "Adds to the first-completion bonus on each recorded corruption level with a positive C10 completion count, not just the last completion as the effect key suggests.",
+    "figures": "+n to the first-completion bonus before flooring, where n is effective level. For every recorded corruption level from 1 onward, the token calculation adds that floored bonus if its C10 count is at least 1. It then applies the shared token multiplier to the total and floors again.",
+    "source": "Campaign.ts#L43-L53", "formulaSource": "Campaign.ts#L84-L95"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractBonusTokens2", "label": "Campaign Tokens",
+    "note": "Raises the shared Campaign Token multiplier additively, including on starting tokens.",
+    "figures": "The registry returns 1 + n/100, but the consumer subtracts 1, so this upgrade contributes +n/100 to the combined multiplier, where n is effective level. Final tokens = floor((earned base tokens + starting tokens) × combined multiplier).",
+    "source": "Campaign.ts#L36-L41", "formulaSource": "Campaign.ts#L84-L95"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractBonusTokens3", "label": "Campaign Tokens",
+    "note": "Adds to the first-completion bonus on each recorded corruption level with a positive C10 completion count.",
+    "figures": "+n to the first-completion bonus before flooring, where n is effective level. For every recorded corruption level from 1 onward, the token calculation adds that floored bonus if its C10 count is at least 1. It then applies the shared token multiplier to the total and floors again.",
+    "source": "Campaign.ts#L43-L53", "formulaSource": "Campaign.ts#L84-L95"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractBonusTokens4", "label": "Campaign Tokens",
+    "note": "Adds starting Campaign Tokens even before any recorded corruption clear. This is one flat addition to the total, not a bonus per clear.",
+    "figures": "+n starting tokens before the shared token multiplier and final flooring, where n is effective level. Starting tokens = inheritance tokens + Golden Quark starting-token contribution + n.",
+    "source": "Campaign.ts#L55-L59", "formulaSource": "Campaign.ts#L84-L95"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractTalismanLevelCap1", "label": "Talisman level cap",
+    "note": "Raises the level cap of each talisman that uses the shared cap bonus. It does not directly grant talisman levels or alter their base cap.",
+    "figures": "+n cap levels, where n is effective level (25 at the purchased cap when enabled). The four Octeract contributions add to the shared cap bonus, then each applicable talisman adds that bonus to its own base cap and any individual increases.",
+    "source": "Talismans.ts#L266-L276", "formulaSource": "Talismans.ts#L839-L841"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractTalismanLevelCap2", "label": "Talisman level cap",
+    "note": "Raises the level cap of each talisman that uses the shared cap bonus. It does not directly grant talisman levels or alter their base cap.",
+    "figures": "+n cap levels, where n is effective level (35 at the purchased cap when enabled). The four Octeract contributions add to the shared cap bonus, then each applicable talisman adds that bonus to its own base cap and any individual increases.",
+    "source": "Talismans.ts#L266-L276", "formulaSource": "Talismans.ts#L839-L841"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractTalismanLevelCap3", "label": "Talisman level cap",
+    "note": "Raises the level cap of each talisman that uses the shared cap bonus. It does not directly grant talisman levels or alter their base cap.",
+    "figures": "+n cap levels, where n is effective level (40 at the purchased cap when enabled). The four Octeract contributions add to the shared cap bonus, then each applicable talisman adds that bonus to its own base cap and any individual increases.",
+    "source": "Talismans.ts#L266-L276", "formulaSource": "Talismans.ts#L839-L841"
+  },
+  {
+    "group": "Octeract upgrade", "key": "octeractTalismanLevelCap4", "label": "Talisman level cap",
+    "note": "Raises the level cap of each talisman that uses the shared cap bonus. It does not directly grant talisman levels or alter their base cap.",
+    "figures": "+n cap levels, where n is effective level (120 at the purchased cap when enabled). The four Octeract contributions add to the shared cap bonus, then each applicable talisman adds that bonus to its own base cap and any individual increases.",
+    "source": "Talismans.ts#L266-L276", "formulaSource": "Talismans.ts#L839-L841"
+  }
+]

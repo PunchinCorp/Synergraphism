@@ -1,0 +1,599 @@
+[
+  {
+    "group": "Research",
+    "key": "researches[6]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 20 (5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4551-L4556"
+  },
+  {
+    "group": "Research",
+    "key": "researches[7]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 25 (4 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4551-L4556"
+  },
+  {
+    "group": "Research",
+    "key": "researches[8]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 40 (2.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4551-L4556"
+  },
+  {
+    "group": "Research",
+    "key": "researches[9]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds 3 × L / 200 (1.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4551-L4556"
+  },
+  {
+    "group": "Research",
+    "key": "researches[10]",
+    "label": "Free Accelerator multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 200 (0.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4551-L4556"
+  },
+  {
+    "group": "Research",
+    "key": "researches[11]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 20 (5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4700-L4705"
+  },
+  {
+    "group": "Research",
+    "key": "researches[12]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 25 (4 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4700-L4705"
+  },
+  {
+    "group": "Research",
+    "key": "researches[13]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 40 (2.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4700-L4705"
+  },
+  {
+    "group": "Research",
+    "key": "researches[14]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds 3 × L / 200 (1.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4700-L4705"
+  },
+  {
+    "group": "Research",
+    "key": "researches[15]",
+    "label": "Free Multiplier multiplicative pool",
+    "note": "Adds to the shared Research multiplier applied to the free-count additive pool.",
+    "figures": "Adds L / 200 (0.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15. L is the level of this Research.",
+    "source": "Calculate.ts#L660-L676",
+    "formulaSource": "Statistics.ts#L4700-L4705"
+  },
+  {
+    "group": "Research",
+    "key": "researches[16]",
+    "label": "Free Accelerator Boost multiplicative pool",
+    "note": "Adds to the shared Research factor for free Accelerator Boosts.",
+    "figures": "Shared factor = 1 + (L + R) / 20, where L is this Research level and R is Research 1×17 level. The factor applies to the additive pool before the final cap and floor.",
+    "source": "Calculate.ts#L698-L704",
+    "formulaSource": "Statistics.ts#L4826-L4830"
+  },
+  {
+    "group": "Research",
+    "key": "researches[31]",
+    "label": "Offline progress time cap",
+    "note": "Extends how much elapsed time the ordinary offline simulation can credit.",
+    "figures": "Adds 14,400 seconds (4 hours) per level before the Pseudo Coin offline cap multiplier. Base cap is 3 days plus the contributions from both Researches 2×6 and 2×7; the Tips path uses a separate cap.",
+    "source": "Calculate.ts#L858-L870"
+  },
+  {
+    "group": "Research",
+    "key": "researches[32]",
+    "label": "Offline progress time cap",
+    "note": "Extends how much elapsed time the ordinary offline simulation can credit.",
+    "figures": "Adds 14,400 seconds (4 hours) per level before the Pseudo Coin offline cap multiplier. Base cap is 3 days plus the contributions from both Researches 2×6 and 2×7; the Tips path uses a separate cap.",
+    "source": "Calculate.ts#L858-L870"
+  },
+  {
+    "group": "Research",
+    "key": "researches[33]",
+    "label": "Raw Multiplier Boosts",
+    "note": "Multiplies raw Multiplier Boosts before their floor and C7-completion scaling.",
+    "figures": "Factor = 1 + 0.11 × L, where L is this Research level. The separate Research factors multiply one another.",
+    "source": "Synergism.ts#L2332-L2354",
+    "formulaSource": "Synergism.ts#L2319-L2330"
+  },
+  {
+    "group": "Research",
+    "key": "researches[34]",
+    "label": "Raw Multiplier Boosts",
+    "note": "Multiplies raw Multiplier Boosts before their floor and C7-completion scaling.",
+    "figures": "Factor = 1 + 0.11 × L, where L is this Research level. The separate Research factors multiply one another.",
+    "source": "Synergism.ts#L2332-L2354",
+    "formulaSource": "Synergism.ts#L2319-L2330"
+  },
+  {
+    "group": "Research",
+    "key": "researches[35]",
+    "label": "Raw Multiplier Boosts",
+    "note": "Multiplies raw Multiplier Boosts before their floor and C7-completion scaling.",
+    "figures": "Factor = 1 + 0.11 × L, where L is this Research level. The separate Research factors multiply one another.",
+    "source": "Synergism.ts#L2332-L2354",
+    "formulaSource": "Synergism.ts#L2319-L2330"
+  },
+  {
+    "group": "Research",
+    "key": "researches[36]",
+    "label": "Building Power",
+    "note": "Multiplies Building Power before the Ant upgrade factor, Cube upgrade powers and C7 override.",
+    "figures": "Factor = 1 + 0.05 × L, with L the level of this Research. The resulting Building Power is the base raised to the total owned Coin buildings for the Building Power Coin multiplier.",
+    "source": "Synergism.ts#L2399-L2402",
+    "formulaSource": "Synergism.ts#L2367-L2396"
+  },
+  {
+    "group": "Research",
+    "key": "researches[37]",
+    "label": "Building Power",
+    "note": "Multiplies Building Power before the Ant upgrade factor, Cube upgrade powers and C7 override.",
+    "figures": "Factor = 1 + 0.025 × L, with L the level of this Research. The resulting Building Power is the base raised to the total owned Coin buildings for the Building Power Coin multiplier.",
+    "source": "Synergism.ts#L2399-L2402",
+    "formulaSource": "Synergism.ts#L2367-L2396"
+  },
+  {
+    "group": "Research",
+    "key": "researches[38]",
+    "label": "Building Power",
+    "note": "Multiplies Building Power before the Ant upgrade factor, Cube upgrade powers and C7 override.",
+    "figures": "Factor = 1 + 0.025 × L, with L the level of this Research. The resulting Building Power is the base raised to the total owned Coin buildings for the Building Power Coin multiplier.",
+    "source": "Synergism.ts#L2399-L2402",
+    "formulaSource": "Synergism.ts#L2367-L2396"
+  },
+  {
+    "group": "Research",
+    "key": "researches[40]",
+    "label": "Global Mythos Multiplier",
+    "note": "Lets the Building Power Coin multiplier also boost Mythos production at reduced strength.",
+    "figures": "If Research level > 0.5, multiply by (Building Power Coin multiplier)^(1/250), equivalent to Building Power^(owned Coin buildings / 250). Otherwise ×1.",
+    "source": "Synergism.ts#L2663-L2677",
+    "formulaSource": "Synergism.ts#L2399-L2402"
+  },
+  {
+    "group": "Research",
+    "key": "researches[46]",
+    "label": "Auto Reincarnate",
+    "note": "Unlocks the time and amount branches of Auto Reincarnate. The automation toggle must also be on.",
+    "figures": "Both branches require this Research, no active Transcension or Reincarnation Challenge, at least 1e300 Transcend Shards, and not being in C12. Time mode waits for max(0.01 s, configured delay); amount mode requires projected Reincarnation Point gain ≥ (current Reincarnation Points + 1) × 10^configured amount.",
+    "source": "Synergism.ts#L4022-L4054"
+  },
+  {
+    "group": "Research",
+    "key": "researches[47]",
+    "label": "Particle Upgrades 1–5 purchase eligibility",
+    "note": "Unlocks purchases of Particle Upgrades 1–5 (Reincarnation upgrades).",
+    "figures": "Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost.",
+    "source": "Upgrades.ts#L599-L629",
+    "formulaSource": "Upgrades.ts#L427-L432"
+  },
+  {
+    "group": "Research",
+    "key": "researches[48]",
+    "label": "Particle Upgrades 6–10 purchase eligibility",
+    "note": "Unlocks purchases of Particle Upgrades 6–10 (Reincarnation upgrades).",
+    "figures": "Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost.",
+    "source": "Upgrades.ts#L599-L629",
+    "formulaSource": "Upgrades.ts#L433-L438"
+  },
+  {
+    "group": "Research",
+    "key": "researches[49]",
+    "label": "Particle Upgrades 11–15 purchase eligibility",
+    "note": "Unlocks purchases of Particle Upgrades 11–15 (Reincarnation upgrades).",
+    "figures": "Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost.",
+    "source": "Upgrades.ts#L599-L629",
+    "formulaSource": "Upgrades.ts#L439-L444"
+  },
+  {
+    "group": "Research",
+    "key": "researches[50]",
+    "label": "Particle Upgrades 16–20 purchase eligibility",
+    "note": "Unlocks purchases of Particle Upgrades 16–20 (Reincarnation upgrades).",
+    "figures": "Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost.",
+    "source": "Upgrades.ts#L599-L629",
+    "formulaSource": "Upgrades.ts#L445-L450"
+  },
+  {
+    "group": "Research",
+    "key": "researches[80]",
+    "unused": "No verified runtime consumer found. The Research tooltip advertises a Duplication Rune coefficient bonus, but neither the active levels-per-order-of-magnitude bonus nor its EXP cost reads this Research.",
+    "source": "Runes.ts#L208-L220"
+  },
+  {
+    "group": "Research",
+    "key": "researches[82]",
+    "label": "Superior Intellect Rune",
+    "note": "Unlocks the Rune of Superior Intellect, making it eligible for purchase and its effects.",
+    "figures": "Its unlock test is Research level > 0. A locked Rune has effective level 0. Once unlocked, its effective level feeds the Offering, Obtainium and Ant Speed formulas.",
+    "source": "Runes.ts#L825-L841",
+    "formulaSource": "Runes.ts#L520-L552"
+  },
+  {
+    "group": "Research",
+    "key": "researches[83]",
+    "unused": "No verified runtime consumer found. The Research tooltip advertises Superior Intellect Rune EXP, but the active EXP-per-Offering path uses purchased Rune levels and Salvage without this Research.",
+    "source": "Runes.ts#L288-L329"
+  },
+  {
+    "group": "Research",
+    "key": "researches[84]",
+    "label": "Superior Intellect effective Rune level",
+    "note": "Multiplies Superior Intellect’s effective level, not purchased levels or EXP.",
+    "figures": "The SI-only factor is 1 + L / 200 (0.5% per Research level L). It multiplies purchased plus free Rune levels alongside the shared Rune effectiveness factor. A locked Rune stays at 0, and C9 overrides its effective level to 1 when unlocked.",
+    "source": "Runes.ts#L548-L552",
+    "formulaSource": "Statistics.ts#L1796-L1800"
+  },
+  {
+    "group": "Research",
+    "key": "researches[89]",
+    "label": "Raw Multiplier Boosts",
+    "note": "Multiplies raw Multiplier Boosts before their floor and C7-completion scaling.",
+    "figures": "Factor = 1 + 0.20 × L, where L is this Research level. The separate Research factors multiply one another.",
+    "source": "Synergism.ts#L2332-L2354",
+    "formulaSource": "Synergism.ts#L2319-L2330"
+  },
+  {
+    "group": "Research",
+    "key": "researches[101]",
+    "label": "Ant Speed ant upgrade",
+    "note": "Raises the base of the Inceptus Ant Speed upgrade’s exponential effect.",
+    "figures": "Inceptus factor = (1.1 + (L + R) / 1,000)^N, where L is this Research level, R is Research 7×12 level, and N is the effective Inceptus level. At N = 0 the effect remains ×1.",
+    "source": "Statistics.ts#L5046-L5053",
+    "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L31-L37"
+  },
+  {
+    "group": "Research",
+    "key": "researches[105]",
+    "label": "Transcension Challenge completion caps",
+    "note": "Raises the maximum completions of each of C1–C5; does not grant completions.",
+    "figures": "With this Research the cap is 400. The One Challenge Cap Exalt overrides it to 1; without the Research or Exalt, each cap is 25 + 5 × that challenge’s cap Research level.",
+    "source": "Challenges.ts#L101-L117",
+    "formulaSource": "Challenges.ts#L84-L87"
+  },
+  {
+    "group": "Research",
+    "key": "researches[116]",
+    "label": "Ant Sacrifice count",
+    "note": "Adds to the Anthill counter increment per Ant Sacrifice, not the count of sacrifice events.",
+    "figures": "Count increment = (1 + L) × the Ant Sacrifice Count achievement multiplier, with L this Research level. If the Ant Sacrifice to Reincarnation reward is active, the same increment also feeds the Reincarnation count.",
+    "source": "Features/Ants/AntSacrifice/player/reset.ts#L20-L28"
+  },
+  {
+    "group": "Research",
+    "key": "researches[124]",
+    "unused": "UI unlock only: this Research reveals the “Always” and “Only” max-Reborn-ELO auto-sacrifice controls. No direct runtime consumer of the Research level was found; the sacrifice eligibility function reads the saved toggles instead.",
+    "source": "UpdateHTML.ts#L328-L330"
+  },
+  {
+    "group": "Research",
+    "key": "researches[129]",
+    "label": "Crystal Upgrade 3",
+    "note": "Raises Crystal Upgrade 3’s maximum base using held Common Fragments.",
+    "figures": "Adds 0.001 × L × log₄(F + 1) to the base cap, with L this Research level and F the Common Fragment balance. The realized base is 1 + (cap − 1) × (1 − 0.999^U), with U purchased Crystal Upgrade 3 levels.",
+    "source": "Synergism.ts#L2453-L2468"
+  },
+  {
+    "group": "Research",
+    "key": "researches[129]",
+    "label": "Crystal Upgrade 4",
+    "note": "Raises Crystal Upgrade 4’s maximum exponent contribution using held Common Fragments.",
+    "figures": "Adds 0.05 × L × log₄(F + 1) to the max exponent term, with L this Research level and F the Common Fragment balance. The added term is scaled by 1 − 0.995^U for U purchased Crystal Upgrade 4 levels.",
+    "source": "Synergism.ts#L2428-L2445"
+  },
+  {
+    "group": "Research",
+    "key": "researches[130]",
+    "label": "Talisman level autobuyer",
+    "note": "Enables automatic buying toward each unlocked Talisman’s next rarity when Auto Fortify is on.",
+    "figures": "Either Research 6×5 or 6×10 satisfies the same gate (level > 0); owning both does not double purchases. Each pass attempts at most the smaller of levels to next rarity and levels to the cap, stopping when the next level is unaffordable.",
+    "source": "Synergism.ts#L3592-L3598",
+    "formulaSource": "Talismans.ts#L1002-L1023"
+  },
+  {
+    "group": "Research",
+    "key": "researches[134]",
+    "label": "Rune Blessing effective levels",
+    "note": "Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels.",
+    "figures": "Factor = 1 + 0.069 × L. L is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level.",
+    "source": "RuneBlessings.ts#L179-L186",
+    "formulaSource": "RuneBlessings.ts#L51-L65"
+  },
+  {
+    "group": "Research",
+    "key": "researches[135]",
+    "label": "Talisman level autobuyer",
+    "note": "Enables automatic buying toward each unlocked Talisman’s next rarity when Auto Fortify is on.",
+    "figures": "Either Research 6×5 or 6×10 satisfies the same gate (level > 0); owning both does not double purchases. Each pass attempts at most the smaller of levels to next rarity and levels to the cap, stopping when the next level is unaffordable.",
+    "source": "Synergism.ts#L3592-L3598",
+    "formulaSource": "Talismans.ts#L1002-L1023"
+  },
+  {
+    "group": "Research",
+    "key": "researches[137]",
+    "label": "Wow Cubes projected gain",
+    "note": "Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts.",
+    "figures": "Factor = 1 + 1% × L, where L is this Research level. Applies before the raw reward cap and later payout processing.",
+    "source": "Calculate.ts#L170-L171",
+    "formulaSource": "Statistics.ts#L739-L747"
+  },
+  {
+    "group": "Research",
+    "key": "researches[138]",
+    "label": "Wow Cube Tributes from opening",
+    "note": "Multiplies the Tribute count from opening Wow Cubes, not the number spent or counted for opening Quarks.",
+    "figures": "Factor = 1 + 0.1% × L, where L is this Research level. The three Research factors multiply before flooring the count and capping it to the remaining room below 1e300 total Tributes.",
+    "source": "CubeExperimental.ts#L160-L183"
+  },
+  {
+    "group": "Research",
+    "key": "researches[140]",
+    "label": "Challenge 10 completion requirement",
+    "note": "Reduces C10’s base requirement exponent before difficulty scaling.",
+    "figures": "Subtracts 1e8 × L from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where L is this Research level. The four tome Researches add their reductions; other challenges do not use them.",
+    "source": "Challenges.ts#L549-L570"
+  },
+  {
+    "group": "Research",
+    "key": "researches[145]",
+    "label": "Mortuus Est Ant upgrade autobuyer",
+    "note": "Makes Mortuus Est eligible for the Ant upgrade autobuyer.",
+    "figures": "Research level > 0 unlocks the entry. The master Ant upgrade autobuy toggle must also be on; the ordinary purchase path and affordability still apply.",
+    "source": "Features/Ants/Automation/upgrades.ts#L6-L12",
+    "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L303-L312"
+  },
+  {
+    "group": "Research",
+    "key": "researches[150]",
+    "label": "Automatic Challenge Sweep",
+    "note": "Unlocks the automatic C1–C10 challenge sweep.",
+    "figures": "Research level > 0 is required by the sweep state machine, but does not start it: the sweep master toggle must also be on.",
+    "source": "Challenges.ts#L743-L765"
+  },
+  {
+    "group": "Research",
+    "key": "researches[150]",
+    "label": "Auto-Ascend rule challenge sweep modifier",
+    "note": "Unlocks the Auto-Ascend rule’s challenge sweep toggle command.",
+    "figures": "Research level > 0 is required for the modifier to change the sweep master toggle. This does not select which individual challenges participate.",
+    "source": "AutoAscension.ts#L1184-L1191",
+    "formulaSource": "AutoAscension.ts#L259-L269"
+  },
+  {
+    "group": "Research",
+    "key": "researches[152]",
+    "label": "Wow Cubes projected gain",
+    "note": "Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts.",
+    "figures": "Factor = 1 + 0.9% × L, where L is this Research level. Applies before the raw reward cap and later payout processing.",
+    "source": "Calculate.ts#L170-L171",
+    "formulaSource": "Statistics.ts#L739-L747"
+  },
+  {
+    "group": "Research",
+    "key": "researches[153]",
+    "label": "Free Wow Cube openings from Tesseracts",
+    "note": "Each Tesseract opening also runs a free Wow Cube opening.",
+    "figures": "Opens floor(12 × T × L) Wow Cubes for free, where T is the number of Tesseracts opened and L is this Research level. The free Wow Cube call can award Tributes and opening Quarks without consuming the Wow Cube balance.",
+    "source": "CubeExperimental.ts#L260-L262",
+    "formulaSource": "CubeExperimental.ts#L153-L169"
+  },
+  {
+    "group": "Research",
+    "key": "researches[155]",
+    "label": "Challenge 10 completion requirement",
+    "note": "Reduces C10’s base requirement exponent before difficulty scaling.",
+    "figures": "Subtracts 1e8 × L from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where L is this Research level. The four tome Researches add their reductions; other challenges do not use them.",
+    "source": "Challenges.ts#L549-L570"
+  },
+  {
+    "group": "Research",
+    "key": "researches[160]",
+    "label": "Rune Blessing effective levels",
+    "note": "Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels.",
+    "figures": "Factor = 1 + 0.25 × L. L is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level.",
+    "source": "RuneBlessings.ts#L179-L186",
+    "formulaSource": "RuneBlessings.ts#L51-L65"
+  },
+  {
+    "group": "Research",
+    "key": "researches[162]",
+    "label": "Ant Speed ant upgrade",
+    "note": "Raises the base of the Inceptus Ant Speed upgrade’s exponential effect.",
+    "figures": "Inceptus factor = (1.1 + (L + R) / 1,000)^N, where L is this Research level, R is Research 5×1 level, and N is the effective Inceptus level. At N = 0 the effect remains ×1.",
+    "source": "Statistics.ts#L5046-L5053",
+    "formulaSource": "Features/Ants/AntUpgrades/data/data.ts#L31-L37"
+  },
+  {
+    "group": "Research",
+    "key": "researches[164]",
+    "label": "Rune Spirit effective levels",
+    "note": "Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels.",
+    "figures": "Uses 1 + 0.08 × L, with L this Research level. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level.",
+    "source": "RuneSpirits.ts#L155-L162",
+    "formulaSource": "RuneSpirits.ts#L40-L55"
+  },
+  {
+    "group": "Research",
+    "key": "researches[165]",
+    "label": "Rune Spirit effective levels",
+    "note": "Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels.",
+    "figures": "Uses ×2 if this Research is owned and any Ascension Challenge is active, otherwise ×1. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level.",
+    "source": "RuneSpirits.ts#L155-L162",
+    "formulaSource": "RuneSpirits.ts#L40-L55"
+  },
+  {
+    "group": "Research",
+    "key": "researches[167]",
+    "label": "Wow Cubes projected gain",
+    "note": "Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts.",
+    "figures": "Factor = 1 + 0.8% × L, where L is this Research level. Applies before the raw reward cap and later payout processing.",
+    "source": "Calculate.ts#L170-L171",
+    "formulaSource": "Statistics.ts#L739-L747"
+  },
+  {
+    "group": "Research",
+    "key": "researches[168]",
+    "label": "Wow Cube Tributes from opening",
+    "note": "Multiplies the Tribute count from opening Wow Cubes, not the number spent or counted for opening Quarks.",
+    "figures": "Factor = 1 + 0.08% × L, where L is this Research level. The three Research factors multiply before flooring the count and capping it to the remaining room below 1e300 total Tributes.",
+    "source": "CubeExperimental.ts#L160-L183"
+  },
+  {
+    "group": "Research",
+    "key": "researches[170]",
+    "label": "Challenge 10 completion requirement",
+    "note": "Reduces C10’s base requirement exponent before difficulty scaling.",
+    "figures": "Subtracts 1e8 × L from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where L is this Research level. The four tome Researches add their reductions; other challenges do not use them.",
+    "source": "Challenges.ts#L549-L570"
+  },
+  {
+    "group": "Research",
+    "key": "researches[174]",
+    "label": "Rune Blessing effective levels",
+    "note": "Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels.",
+    "figures": "Factor = 1 + 0.1 × log₁₀(E + 1) × L, with E the Epic Fragment balance. L is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level.",
+    "source": "RuneBlessings.ts#L179-L186",
+    "formulaSource": "RuneBlessings.ts#L51-L65"
+  },
+  {
+    "group": "Research",
+    "key": "researches[175]",
+    "label": "Constant Upgrade autobuyer",
+    "note": "Automatically attempts to buy each affordable Constant Upgrade.",
+    "figures": "With Research level > 0 it checks Constant Upgrades 1–10 in order; Upgrades 9–10 remain single-level purchases. This uses the normal purchase cost threshold without deducting Constant.",
+    "source": "Synergism.ts#L3554-L3562",
+    "formulaSource": "Upgrades.ts#L922-L935"
+  },
+  {
+    "group": "Research",
+    "key": "researches[175]",
+    "label": "Constant Upgrade spending",
+    "note": "Removes the Constant deduction from manual and automatic purchases.",
+    "figures": "The displayed cost is still an affordability requirement. If the purchase passes, Constant is deducted only when this Research is level 0.",
+    "source": "Upgrades.ts#L922-L935"
+  },
+  {
+    "group": "Research",
+    "key": "researches[182]",
+    "label": "Wow Cubes projected gain",
+    "note": "Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts.",
+    "figures": "Factor = 1 + 0.7% × L, where L is this Research level. Applies before the raw reward cap and later payout processing.",
+    "source": "Calculate.ts#L170-L171",
+    "formulaSource": "Statistics.ts#L739-L747"
+  },
+  {
+    "group": "Research",
+    "key": "researches[183]",
+    "label": "Free Tesseract openings from Hypercubes",
+    "note": "Each Hypercube opening also runs a free Tesseract opening, which can trigger Research 7×3’s free Wow Cube openings.",
+    "figures": "Opens floor(100 × H × L) Tesseracts for free, where H is the number of Hypercubes opened and L is this Research level. The Tesseract balance is not consumed.",
+    "source": "CubeExperimental.ts#L300-L302",
+    "formulaSource": "CubeExperimental.ts#L230-L242"
+  },
+  {
+    "group": "Research",
+    "key": "researches[185]",
+    "label": "Challenge 10 completion requirement",
+    "note": "Reduces C10’s base requirement exponent before difficulty scaling.",
+    "figures": "Subtracts 1e8 × L from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where L is this Research level. The four tome Researches add their reductions; other challenges do not use them.",
+    "source": "Challenges.ts#L549-L570"
+  },
+  {
+    "group": "Research",
+    "key": "researches[189]",
+    "label": "Rune Spirit effective levels",
+    "note": "Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels.",
+    "figures": "Uses 1 + 0.15 × log₁₀(F + 1) × L, with F the Legendary Fragment balance and L this Research level. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level.",
+    "source": "RuneSpirits.ts#L155-L162",
+    "formulaSource": "RuneSpirits.ts#L40-L55"
+  },
+  {
+    "group": "Research",
+    "key": "researches[190]",
+    "label": "Tesseract building autobuyer",
+    "note": "Unlocks automatic purchases of enabled Tesseract buildings when their master toggle is on.",
+    "figures": "Amount mode spends at most the positive balance above the configured reserve. Percentage mode buys during Ascension reset using balance × (100 − min(100, reserve percentage)) / 100. Both buy enabled tiers in descending order.",
+    "source": "Synergism.ts#L3564-L3590",
+    "formulaSource": "Reset.ts#L793-L816"
+  },
+  {
+    "group": "Research",
+    "key": "researches[190]",
+    "label": "Auto-Ascend rule Tesseract building modifier",
+    "note": "Unlocks the Auto-Ascend rule’s Tesseract building autobuyer toggle command.",
+    "figures": "Research level > 0 is required for the modifier to change the autobuyer master toggle. It does not select the building tiers.",
+    "source": "AutoAscension.ts#L1184-L1191",
+    "formulaSource": "AutoAscension.ts#L259-L269"
+  },
+  {
+    "group": "Research",
+    "key": "researches[192]",
+    "label": "Wow Cubes projected gain",
+    "note": "Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts.",
+    "figures": "Factor = 1 + L × M / 500, with L this Research level and M the effective Mortuus Est Ant level. Mortuus ignores the extinction divisor; outside C11, M is purchased levels plus free levels capped at purchased levels. In C11 only that capped free portion counts. Applies before the raw reward cap and later payout processing.",
+    "source": "Calculate.ts#L170-L171",
+    "formulaSource": "Statistics.ts#L739-L747"
+  },
+  {
+    "group": "Research",
+    "key": "researches[194]",
+    "label": "Rune Blessing effective levels",
+    "note": "Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels.",
+    "figures": "Factor = 1 + 0.02 × L. L is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level.",
+    "source": "RuneBlessings.ts#L179-L186",
+    "formulaSource": "RuneBlessings.ts#L51-L65"
+  },
+  {
+    "group": "Research",
+    "key": "researches[194]",
+    "label": "Rune Spirit effective levels",
+    "note": "Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels.",
+    "figures": "Uses 1 + 0.02 × L, with L this Research level. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level.",
+    "source": "RuneSpirits.ts#L155-L162",
+    "formulaSource": "RuneSpirits.ts#L40-L55"
+  },
+  {
+    "group": "Research",
+    "key": "researches[197]",
+    "label": "Wow Cubes projected gain",
+    "note": "Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts.",
+    "figures": "Factor = 1 + 0.6% × L, where L is this Research level. Applies before the raw reward cap and later payout processing.",
+    "source": "Calculate.ts#L170-L171",
+    "formulaSource": "Statistics.ts#L739-L747"
+  },
+  {
+    "group": "Research",
+    "key": "researches[198]",
+    "label": "Wow Cube Tributes from opening",
+    "note": "Multiplies the Tribute count from opening Wow Cubes, not the number spent or counted for opening Quarks.",
+    "figures": "Factor = 1 + 0.06% × L, where L is this Research level. The three Research factors multiply before flooring the count and capping it to the remaining room below 1e300 total Tributes.",
+    "source": "CubeExperimental.ts#L160-L183"
+  }
+]

@@ -1,0 +1,521 @@
+[
+  {
+    "group": "Achievement reward",
+    "key": "acceleratorPower",
+    "label": "Accelerator Power",
+    "note": "Raises the base used for accelerator power, before the C7 exponent, challenge overrides and cap. Accelerator power then acts as the base of the accelerator production factor.",
+    "figures": "Adds 0.001, 0.0015, 0.002, 0.002 and 0.003 for the five owned-coin-building Tier 3 flags, plus 0.01 for Accelerators Tier 2; total +0.0195 with all six. C7 exponent = 1 + 0.04 × current C7 completions. Power is capped at 1e300 and forced to 1 in reincarnation C7/C10 or transcension C2 when not overridden.",
+    "source": "Synergism.ts#L2200-L2237",
+    "formulaSource": "Achievements.ts#L3029-L3035"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "accelerators",
+    "label": "Free Accelerators",
+    "note": "Adds to the free accelerator sum before scaling and Viscosity; does not buy accelerators.",
+    "figures": "Each owned-coin-building Tier 5 flag adds floor(purchased buildings of its type / 500). No-accelerator Prestige/Transcend/Reincarnate flags add 2/4/8; Accelerator tiers 4–7 add 5/12/25/50 respectively.",
+    "source": "Statistics.ts#L4485-L4499",
+    "formulaSource": "Achievements.ts#L3036-L3056"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "multipliers",
+    "label": "Free Multipliers",
+    "note": "Adds to the free multiplier sum before scaling and Viscosity; does not buy multipliers.",
+    "figures": "Each owned-coin-building Tier 6 flag adds floor(purchased buildings of its type / 1,000). No-multiplier Prestige/Transcend/Reincarnate flags add 1/2/4; Multiplier tiers 2, 4, 5, 6 and 7 add 1/1/3/6/10 respectively.",
+    "source": "Statistics.ts#L4621-L4635",
+    "formulaSource": "Achievements.ts#L3057-L3078"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "accelBoosts",
+    "label": "Free Accelerator Boosts",
+    "note": "Adds to the free boost sum before multiplicative scaling and flooring; the resulting free boosts are added to purchased boosts.",
+    "figures": "Each owned-coin-building Tier 7 flag adds floor(purchased buildings of its type / 2,000) across Workers, Investments, Printers, Coin Mints and Alchemies. The additive sum is capped at 1e300 before the free boost calculation.",
+    "source": "Statistics.ts#L4778-L4785",
+    "formulaSource": "Achievements.ts#L3079-L3092"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "particleGain",
+    "label": "Reincarnation Point Gain",
+    "note": "Multiplies calculated Particle gain on Reincarnation, after the active Reincarnation Challenge penalty; the calculation also feeds passive Particle gain.",
+    "figures": "×2 with Reincarnation Point Gain Tier 1, otherwise ×1. Ascension Challenge 12 returns zero before this factor; Particle Upgrade 5 can separately multiply by 5. Passive Particle gain requires Cube Upgrade 28 and at least 1e300 Transcend Shards (Synergism.ts#L2838-L2841).",
+    "source": "Synergism.ts#L3039-L3054",
+    "formulaSource": "Achievements.ts#L3119-L3119"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "chronosTalisman",
+    "label": "Chronos Talisman Unlock",
+    "note": "Allows leveling Chronos and using its unlocked talisman bonuses; does not grant levels.",
+    "figures": "Requires Challenge 7 Tier 7.",
+    "source": "Talismans.ts#L388-L390",
+    "formulaSource": "Achievements.ts#L3120-L3120"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "midasTalisman",
+    "label": "Midas Talisman Unlock",
+    "note": "Allows leveling Midas and using its unlocked talisman bonuses; does not grant levels.",
+    "figures": "Requires Challenge 8 Tier 7.",
+    "source": "Talismans.ts#L432-L434",
+    "formulaSource": "Achievements.ts#L3121-L3121"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "metaphysicsTalisman",
+    "label": "Metaphysics Talisman Unlock",
+    "note": "Allows leveling Metaphysics and using its unlocked talisman bonuses; does not grant levels.",
+    "figures": "Requires Challenge 9 Tier 7.",
+    "source": "Talismans.ts#L478-L480",
+    "formulaSource": "Achievements.ts#L3122-L3122"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "polymathTalisman",
+    "label": "Polymath Talisman Unlock",
+    "note": "Allows leveling Polymath and using its unlocked talisman bonuses; does not grant levels.",
+    "figures": "Requires Challenge 10 Tier 7.",
+    "source": "Talismans.ts#L522-L524",
+    "formulaSource": "Achievements.ts#L3123-L3123"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "wowSquareTalisman",
+    "unused": "No verified runtime consumer of this reward callback. It reads the Ascension Count Tier 4 flag, but the live Wow Square talisman gate directly checks current Ascension Count ≥ 100 rather than that flag (Achievements.ts#L3124; Talismans.ts#L642-L645).",
+    "source": "Talismans.ts#L642-L645"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "sacrificeMult",
+    "label": "Ant Sacrifice Reward Multiplier",
+    "note": "Multiplies the reward factor used by sacrifice Offerings, Obtainium and talisman materials, not Immortal ELO. This factor also feeds the ant-side Obtainium fast-forward calculation with Cube Upgrade 47.",
+    "figures": "×1.25 with Challenge 9 Tier 4, otherwise ×1. Materials are only credited after a C9 completion; no Obtainium is credited in C14.",
+    "source": "Statistics.ts#L2593-L2607",
+    "formulaSource": "Achievements.ts#L3141-L3141"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antSacrificeUnlock",
+    "label": "Ant Sacrifice Timer and Automation",
+    "note": "Unlocks the sacrifice interface and allows live and offline ticks to advance sacrifice timers and test the auto-sacrifice conditions. Also gates Research 5×24 and 5×25 before the Singularity research bypass.",
+    "figures": "Requires Ant Crumbs Tier 5. A timed automatic sacrifice still needs the separate enabled toggle, enough crumbs, cooldown expiry and applicable mode/Max Reborn ELO checks. The offline path is gated too (Calculate.ts#L977-L980); manual sacrifice checks crumbs and cooldown separately (Features/Ants/AntSacrifice/sacrifice.ts#L18-L31).",
+    "source": "Synergism.ts#L3905-L3908",
+    "formulaSource": "Achievements.ts#L3148-L3148"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antAutobuyers",
+    "label": "Ant Producer and Mastery Autobuy Tiers",
+    "note": "Makes ant producer tiers and their previously reached masteries eligible for the corresponding autobuyers; it does not enable either toggle or let mastery automation push a new record.",
+    "figures": "Each earned Ant Crumbs Tier 5 or Sacrifice Multiplier Tier 1–7 or 10 flag adds 1. Eligibility is zero-based tier index ≤ earned total − 1, bounded by the producer loop. The mastery loop requires the current mastery to be below its recorded highest and the next mastery to be buyable (Features/Ants/Automation/masteries.ts#L7-L16).",
+    "source": "Features/Ants/Automation/producers.ts#L6-L14",
+    "formulaSource": "Achievements.ts#L3149-L3158"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "preserveAnthillCount",
+    "label": "Anthill Count on Ascension",
+    "note": "Prevents the Ascension reset from clearing the Ant Sacrifice Count; it does not preserve the current anthill's spendable resources or govern Singularity resets.",
+    "figures": "Requires Ascension Count Tier 2 (2 Ascensions counted).",
+    "source": "Features/Ants/AntSacrifice/player/reset.ts#L7-L19",
+    "formulaSource": "Achievements.ts#L3159-L3159"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "preserveAnthillCountSingularity",
+    "label": "Anthill Count on Singularity",
+    "note": "Skips clearing the Ant Sacrifice Count in the Singularity ant reset, before ant state is carried into the rebuilt save.",
+    "figures": "Requires Sacrifice Count Tier 10. Does not skip the full-wipe branch or substitute for the separate Ascension preservation flag.",
+    "source": "Features/Ants/AntSacrifice/player/reset.ts#L7-L19",
+    "formulaSource": "Achievements.ts#L3160-L3160"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "inceptusAutobuy",
+    "label": "Inceptus Autobuyer",
+    "note": "Makes Inceptus eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Multiplier Tier 1.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L22-L22",
+    "formulaSource": "Achievements.ts#L3161-L3161"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "fortunaeAutobuy",
+    "label": "Fortunae Autobuyer",
+    "note": "Makes Fortunae eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Multiplier Tier 1.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L53-L53",
+    "formulaSource": "Achievements.ts#L3162-L3162"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "tributumAutobuy",
+    "label": "Tributum Autobuyer",
+    "note": "Makes Tributum eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Multiplier Tier 2.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L88-L88",
+    "formulaSource": "Achievements.ts#L3163-L3163"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "celeritasAutobuy",
+    "label": "Celeritas Autobuyer",
+    "note": "Makes Celeritas eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Multiplier Tier 3.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L111-L111",
+    "formulaSource": "Achievements.ts#L3164-L3164"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "exploratoremAutobuy",
+    "label": "Exploratorem Autobuyer",
+    "note": "Makes Exploratorem eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Multiplier Tier 3.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L136-L136",
+    "formulaSource": "Achievements.ts#L3165-L3165"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "sacrificiumAutobuy",
+    "label": "Sacrificium Autobuyer",
+    "note": "Makes Sacrificium eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Multiplier Tier 4.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L159-L159",
+    "formulaSource": "Achievements.ts#L3166-L3166"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "experientiaAutobuy",
+    "label": "Experientia Autobuyer",
+    "note": "Makes Experientia eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Challenge 9 Tier 4.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L260-L260",
+    "formulaSource": "Achievements.ts#L3167-L3167"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "hicAutobuy",
+    "label": "Hic Autobuyer",
+    "note": "Makes Hic eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Count Tier 2.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L182-L182",
+    "formulaSource": "Achievements.ts#L3168-L3168"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "scientiaAutobuy",
+    "label": "Scientia Autobuyer",
+    "note": "Makes Scientia eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Ant Crumbs Tier 6.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L214-L214",
+    "formulaSource": "Achievements.ts#L3169-L3169"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "praemoenioAutobuy",
+    "label": "Praemoenio Autobuyer",
+    "note": "Makes Praemoenio eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Count Tier 4.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L237-L237",
+    "formulaSource": "Achievements.ts#L3170-L3170"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "phylacteriumAutobuy",
+    "label": "Phylacterium Autobuyer",
+    "note": "Makes Phylacterium eligible for the ant-upgrade autobuy loop through its per-upgrade predicate; the master toggle and purchase conditions still apply. (Features/Ants/Automation/upgrades.ts#L6-L11; Features/Ants/index.ts#L13-L15.)",
+    "figures": "Requires Sacrifice Count Tier 6.",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L283-L283",
+    "formulaSource": "Achievements.ts#L3171-L3171"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antELOAdditive",
+    "label": "Base Ant ELO",
+    "note": "Adds to base Ant ELO before applying the effective ELO multiplier.",
+    "figures": "+25 base ELO with Sacrifice Count Tier 5, otherwise +0. Base sum capped at 1e300.",
+    "source": "Statistics.ts#L5167-L5190",
+    "formulaSource": "Achievements.ts#L3172-L3172"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antELOAdditiveMultiplier",
+    "label": "Additive Ant ELO Multiplier",
+    "note": "Adds to the multiplier applied to base ELO; does not multiply the existing ELO factor by 1.01.",
+    "figures": "+0.01 to the multiplier sum with Sacrifice Count Tier 4, otherwise +0. The resulting factor has a 0.01 minimum after all terms.",
+    "source": "Statistics.ts#L5257-L5272",
+    "formulaSource": "Achievements.ts#L3173-L3173"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "wowCubeGain",
+    "label": "Raw Wow Cube Gain",
+    "note": "Multiplies raw Wow Cube gain only, before Tau scaling and payout rounding/caps; it does not unlock a reward dimension.",
+    "figures": "Let S = log10(Constants + 1), A = Ascension Count. Multiply owned terms: Ascension Count Tier 7: 1 + 2 × min(1, A / 5e8); Constant Tier 4: 1 + S / 400; Constant Tier 6: 1 + 249 × min(1, S / 100000); Ascension Score Tier 9: 1.1. Each unowned term is 1.",
+    "source": "Statistics.ts#L721-L738",
+    "formulaSource": "Achievements.ts#L3189-L3195"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "wowTesseractGain",
+    "label": "Raw Wow Tesseract Gain",
+    "note": "Multiplies raw Wow Tesseract gain only, before Tau scaling and payout rounding/caps.",
+    "figures": "Multiply owned terms: Constant Tier 6: 1 + 249 × min(1, log10(Constants + 1) / 100000), up to ×250; Ascension Score Tier 10: ×1.1. Unowned terms are ×1.",
+    "source": "Statistics.ts#L825-L841",
+    "formulaSource": "Achievements.ts#L3196-L3200"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "wowHypercubeGain",
+    "label": "Raw Wow Hypercube Gain",
+    "note": "Multiplies raw Wow Hypercube gain only, before Tau scaling and payout rounding/caps.",
+    "figures": "×1.1 with Ascension Score Tier 8, otherwise ×1.",
+    "source": "Statistics.ts#L891-L907",
+    "formulaSource": "Achievements.ts#L3201-L3201"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "wowPlatonicGain",
+    "label": "Raw Wow Platonic Cube Gain",
+    "note": "Multiplies raw Wow Platonic Cube gain only, before Tau scaling and payout rounding/caps.",
+    "figures": "Multiply owned terms: Constant Tier 7: 1 + 19 × min(1, log10(Constants + 1) / 100000); Challenge 14 Tier 6: 1 + 2 × min(1, Ascension Count / 2.674e9); Ascension Score Tier 11: ×1.1. Unowned terms are ×1.",
+    "source": "Statistics.ts#L951-L967",
+    "formulaSource": "Achievements.ts#L3202-L3207"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "wowHepteractGain",
+    "label": "Raw Wow Hepteract Gain",
+    "note": "Multiplies raw Wow Hepteract gain only, before Tau scaling and payout rounding/caps.",
+    "figures": "Multiply owned terms: Ascension Score Tier 13: ×1.1; Constant Tier 11: 1 + min(1, log10(Constants + 1) / 1e6). Unowned terms are ×1.",
+    "source": "Statistics.ts#L1002-L1018",
+    "formulaSource": "Achievements.ts#L3208-L3212"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "cubesBanked",
+    "label": "Cube Bank",
+    "note": "Adds to the base Cube Bank before the C10 completion multiplier; does not deposit spendable cubes.",
+    "figures": "Ascension Score Tier 14 adds 50 per Abyss Hepteract cap expansion. Constant Tier 8 adds min(2000, floor(log10(Constants + 1) / 50)). Each unowned contribution is zero.",
+    "source": "Calculate.ts#L1370-L1403",
+    "formulaSource": "Achievements.ts#L3213-L3216"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "platonicToHypercubes",
+    "label": "Free Hypercube Openings from Platonic Cubes",
+    "note": "Opening Platonic Cubes triggers extra Hypercube openings without spending or crediting a Hypercube balance; the regular Hypercube open routine processes the openings.",
+    "figures": "With Constant Tier 12, free opens = floor(Platonic Cubes opened × min(1, log10(Constants + 1) / 1e6)); otherwise none. Free opens still count toward daily Hypercube Quarks and award Hypercube blessings; Research 8×8 can chain them into free Tesseract opens (CubeExperimental.ts#L270-L301).",
+    "source": "CubeExperimental.ts#L371-L377",
+    "formulaSource": "Achievements.ts#L3220-L3221"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "statTracker",
+    "label": "Ascension Header Stats Unlock",
+    "note": "Unlocks display modules in the configurable header; it does not alter resource calculations.",
+    "figures": "Challenge 11 Tier 1 or highest Singularity > 0 satisfies the shared gate. Hypercube and Platonic modules additionally require a current C13 or C14 completion respectively; the Hepteract module also requires the C15 Hepteract unlock.",
+    "source": "HeaderModules.ts#L50-L63",
+    "formulaSource": "Achievements.ts#L3222-L3222"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "diamondUpgrade18",
+    "label": "Diamond Upgrade 4×3 Purchase Gate",
+    "note": "Permits manual purchase and makes Diamond Upgrade 18 eligible for its autobuyer; does not grant the upgrade.",
+    "figures": "Requires Challenge 7 Tier 1. Autobuy requires upgrade 92, the Diamond toggle, no prior purchase, and at least 10^50000 Diamonds (Automation.ts#L96-L110).",
+    "source": "Upgrades.ts#L397-L402",
+    "formulaSource": "Achievements.ts#L3226-L3226"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "diamondUpgrade19",
+    "label": "Diamond Upgrade 4×4 Purchase Gate",
+    "note": "Permits manual purchase and makes Diamond Upgrade 19 eligible for its autobuyer; does not grant the upgrade.",
+    "figures": "Requires Challenge 8 Tier 1. Autobuy requires upgrade 92, the Diamond toggle, no prior purchase, and at least 10^100000 Diamonds (Automation.ts#L96-L116).",
+    "source": "Upgrades.ts#L397-L402",
+    "formulaSource": "Achievements.ts#L3227-L3227"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "diamondUpgrade20",
+    "label": "Diamond Upgrade 4×5 Purchase Gate",
+    "note": "Permits manual purchase and makes Diamond Upgrade 20 eligible for its autobuyer; does not grant the upgrade.",
+    "figures": "Requires Challenge 9 Tier 1. Autobuy requires upgrade 92, the Diamond toggle, no prior purchase, and at least 10^200000 Diamonds (Automation.ts#L96-L123).",
+    "source": "Upgrades.ts#L397-L402",
+    "formulaSource": "Achievements.ts#L3228-L3228"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "prestigeCountMultiplier",
+    "label": "Prestige Count Gain",
+    "note": "Multiplies counts added by the Prestige Count updater, not Diamonds or the number of resets performed.",
+    "figures": "Prestige Count Tier 2: ×(1 + max(0, floor(log10(current Prestige Count)))); Reincarnation Count Tier 9: ×(1 + min(3, 0.25 + 2.75 × Prestige timer / 1e6)). Multiply owned terms, then the current C5 factor (1 + 0.05 × completions) and input count; floor the result.",
+    "source": "Reset.ts#L397-L407",
+    "formulaSource": "Achievements.ts#L3229-L3235"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "transcensionCountMultiplier",
+    "label": "Transcension Count Gain",
+    "note": "Multiplies counts added by the Transcension Count updater, not Mythos or the number of resets performed.",
+    "figures": "Prestige Count Tier 9: ×(1 + min(3, 0.25 + 2.75 × Prestige timer / 10)); Transcension Count Tier 2: ×(1 + max(0, floor(log10(current Transcension Count)))). Multiply owned terms, then the current C7 factor (1 + 0.15 × completions) and input count; floor the result.",
+    "source": "Reset.ts#L409-L418",
+    "formulaSource": "Achievements.ts#L3236-L3240"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "reincarnationCountMultiplier",
+    "label": "Reincarnation Count Gain",
+    "note": "Multiplies counts added by the Reincarnation Count updater, not Particles or the number of resets performed. Both the timer and achievement sources matter.",
+    "figures": "Transcension Count Tier 9: ×(1 + min(3, 0.25 + 2.75 × Prestige timer / 1000)); Reincarnation Count Tier 2: ×(1 + max(0, floor(log10(current Reincarnation Count)))). Multiply owned terms, then the current C12 factor (1 + 0.2 × completions) and input count; floor the result.",
+    "source": "Reset.ts#L424-L433",
+    "formulaSource": "Achievements.ts#L3241-L3247"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "duplicationRuneUnlock",
+    "label": "Duplication Rune Unlock",
+    "note": "Allows investment and nonzero effective levels in Duplication; also gates Research 4×5 before the Singularity research bypass. (Runes.ts#L827-L841; Research.ts#L161-L177 and L269-L272.)",
+    "figures": "Requires Prestige Count Tier 3. Locked effective level is 0; unlocking does not grant purchased levels.",
+    "source": "Runes.ts#L432-L432",
+    "formulaSource": "Achievements.ts#L3248-L3248"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "prismRuneUnlock",
+    "label": "Prism Rune Unlock",
+    "note": "Allows investment and nonzero effective levels in Prism; also gates Research 4×4 before the Singularity research bypass. (Runes.ts#L827-L841; Research.ts#L161-L177 and L269-L272.)",
+    "figures": "Requires Transcension Count Tier 4. Locked effective level is 0; unlocking does not grant purchased levels.",
+    "source": "Runes.ts#L469-L469",
+    "formulaSource": "Achievements.ts#L3260-L3260"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "thriftRuneUnlock",
+    "label": "Thrift Rune Unlock",
+    "note": "Allows investment and nonzero effective levels in Thrift; also gates Research 4×2 before the Singularity research bypass. (Runes.ts#L827-L841; Research.ts#L161-L177 and L269-L272.)",
+    "figures": "Requires Reincarnation Count Tier 5. Locked effective level is 0; unlocking does not grant purchased levels.",
+    "source": "Runes.ts#L510-L510",
+    "formulaSource": "Achievements.ts#L3261-L3261"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "transcendToPrestige",
+    "label": "Prestige Count from Transcension Count",
+    "note": "Passes the final Transcension Count gain into the Prestige Count updater; does not trigger a Prestige or pay Diamonds.",
+    "figures": "Requires Prestige Count Tier 7. Input is the already floored Transcension Count gain; the receiving updater applies its own multipliers and floors again.",
+    "source": "Reset.ts#L409-L422",
+    "formulaSource": "Achievements.ts#L3262-L3262"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "reincarnationToTranscend",
+    "label": "Transcension Count from Reincarnation Count",
+    "note": "Passes the final Reincarnation Count gain into the Transcension Count updater; does not trigger a Transcension or pay Mythos.",
+    "figures": "Requires Transcension Count Tier 7. Input is the already floored Reincarnation Count gain; the receiving updater applies its own multipliers and floors again, and can also feed Prestige Count if separately unlocked.",
+    "source": "Reset.ts#L424-L437",
+    "formulaSource": "Achievements.ts#L3263-L3263"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antSacrificeCountMultiplier",
+    "label": "Anthill Count Gain per Sacrifice",
+    "note": "Multiplies the Ant Sacrifice Count credited per ordinary sacrifice, not every sacrifice reward or the sacrifice ID.",
+    "figures": "Gain = (1 + Research 5×16 level) × (1 + Ascension Count Tier 2 flag) × (1 + Sacrifice Count Tier 2 flag). Each owned flag doubles the gain; both give ×4.",
+    "source": "Features/Ants/AntSacrifice/player/reset.ts#L20-L28",
+    "formulaSource": "Achievements.ts#L3267-L3269"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "autoAntSacrifice",
+    "label": "Auto-Ant-Sacrifice Controls and Rule Modifier",
+    "note": "Exposes the auto-sacrifice controls and permits Auto-Ascension rules to change the master toggle via the ant-sacrifice modifier. Earning it alone does not turn automation on, trigger a sacrifice, or gate the low-level eligibility check.",
+    "figures": "Requires Sacrifice Count Tier 3. The rule modifier changes the toggle only when needed; execution still requires its own timer, toggle, crumbs, cooldown and mode checks. Rules check the unlock before applying the modifier (AutoAscension.ts#L1184-L1190); the auto-sacrifice predicate itself checks the toggle, not this reward (Features/Ants/Automation/sacrifice.ts#L64-L83).",
+    "source": "AutoAscension.ts#L259-L283",
+    "formulaSource": "Achievements.ts#L3270-L3270"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antSpeed2UpgradeImprover",
+    "label": "Impia Reproducta Base Ant ELO",
+    "note": "Adds base ELO to the Impia Reproducta effect by raising both sides of its sacrifice-count minimum equally; it does not raise the displayed unmodified limit.",
+    "figures": "With Sacrifice Count Tier 6, extra ELO = min(n, Synergism Level), where n is the effective upgrade level passed to the effect. Without it the extra is zero. The baseline is min(n + 200 × min(1, n), Ant Sacrifice Count).",
+    "source": "Features/Ants/AntUpgrades/data/data.ts#L341-L352",
+    "formulaSource": "Achievements.ts#L3271-L3271"
+  },
+  {
+    "group": "Achievement reward",
+    "key": "antSacrificeToReincarnation",
+    "label": "Reincarnation Count from Ant Sacrifice",
+    "note": "Passes the Anthill Count gained on an ordinary sacrifice into the Reincarnation Count updater; it does not trigger a Reincarnation or award Particles.",
+    "figures": "Requires Sacrifice Count Tier 12. Input is (1 + Research 5×16 level) × the Anthill Count achievement factor. The receiving updater applies its own multipliers and rounding.",
+    "source": "Features/Ants/AntSacrifice/player/reset.ts#L20-L28",
+    "formulaSource": "Achievements.ts#L3272-L3272"
+  },
+  {
+    "group": "Progression",
+    "key": "ants",
+    "label": "Base Ant ELO",
+    "note": "Adds directly to base Ant ELO before the effective ELO multiplier. The fallback below the unlock is +1, not zero.",
+    "figures": "Below Synergism Level 60: +1. At L ≥ 60: +25 × min(71, L − 59) + 50 × max(0, min(100, L − 100)) + 100 × max(0, L − 200). The first term therefore keeps rising through level 130, overlapping the second term at levels 101–130.",
+    "source": "Statistics.ts#L5167-L5190",
+    "formulaSource": "Levels.ts#L106-L123"
+  },
+  {
+    "group": "Progression",
+    "key": "wowCubes",
+    "label": "Raw Wow Cube Gain",
+    "note": "Multiplies the raw Wow Cube gain before Tau scaling and payout rounding/caps, not the shared cube family multiplier.",
+    "figures": "Below Synergism Level 70: ×1. At L ≥ 70: ×(1 + (L − 60) / 20) × 1.07^(floor(L / 10) − 6).",
+    "source": "Statistics.ts#L721-L738",
+    "formulaSource": "Levels.ts#L125-L137"
+  },
+  {
+    "group": "Progression",
+    "key": "wowTesseracts",
+    "label": "Raw Wow Tesseract Gain",
+    "note": "Multiplies raw Tesseract gain before Tau scaling and payout rounding/caps.",
+    "figures": "Below Synergism Level 90: ×1. At L ≥ 90: ×(1 + (L − 80) / 20) × 1.07^(floor(L / 10) − 8).",
+    "source": "Statistics.ts#L825-L841",
+    "formulaSource": "Levels.ts#L139-L151"
+  },
+  {
+    "group": "Progression",
+    "key": "wowHyperCubes",
+    "label": "Raw Wow Hypercube Gain",
+    "note": "Multiplies raw Hypercube gain before Tau scaling and payout rounding/caps; does not unlock Hypercube payouts.",
+    "figures": "Below Synergism Level 110: ×1. At L ≥ 110: ×(1 + (L − 100) / 20) × 1.07^(floor(L / 10) − 10).",
+    "source": "Statistics.ts#L891-L907",
+    "formulaSource": "Levels.ts#L153-L165"
+  },
+  {
+    "group": "Progression",
+    "key": "wowPlatonicCubes",
+    "label": "Raw Wow Platonic Cube Gain",
+    "note": "Multiplies raw Platonic Cube gain before Tau scaling and payout rounding/caps; does not unlock Platonic Cube payouts.",
+    "figures": "Below Synergism Level 140: ×1. At L ≥ 140: ×(1 + (L − 120) / 20) × 1.07^(floor(L / 10) − 12).",
+    "source": "Statistics.ts#L951-L967",
+    "formulaSource": "Levels.ts#L167-L179"
+  },
+  {
+    "group": "Progression",
+    "key": "wowHepteractCubes",
+    "label": "Raw Wow Hepteract Gain",
+    "note": "Multiplies raw Hepteract gain before Tau scaling and payout rounding/caps; does not unlock Hepteract payouts.",
+    "figures": "Below Synergism Level 170: ×1. At L ≥ 170: ×(1 + (L − 150) / 20) × 1.07^(floor(L / 10) − 15).",
+    "source": "Statistics.ts#L1002-L1018",
+    "formulaSource": "Levels.ts#L181-L193"
+  },
+  {
+    "group": "Progression",
+    "key": "wowOcteracts",
+    "label": "Raw Wow Octeract Income",
+    "note": "Multiplies the raw Octeract product before Tau scaling; when Octeracts are unlocked the timer uses the result for payouts, not to speed up the timer.",
+    "figures": "Below Synergism Level 210: ×1. At L ≥ 210: ×(1 + (L − 209) / 20) × 1.02^(L − 209). Paid per whole Octeract-timer second into current and lifetime balances (Helper.ts#L415-L427).",
+    "source": "Statistics.ts#L1205-L1226",
+    "formulaSource": "Levels.ts#L195-L207"
+  }
+]
