@@ -17,7 +17,7 @@ for key in ('nodes', 'edges'):
 data = json.dumps(base, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 style_tag = '<link rel="stylesheet" href="./style.css">'
 script_tag = '<script type="module" src="./app.mjs"></script>'
-app_import = "import { createGraph, kinds, sourceURL } from './graph.mjs';"
+app_import = "import { createGraph, diagramScale, kinds, sourceURL, stepDiagramScale, zoomScroll } from './graph.mjs';"
 if any(html.count(tag) != 1 for tag in (style_tag, script_tag)) or app.count(app_import) != 1:
     raise SystemExit('The site entry points changed; update the preview exporter.')
 script = model + '\n' + app.replace(app_import, '', 1)

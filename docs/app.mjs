@@ -1,4 +1,4 @@
-import { createGraph, kinds, sourceURL } from './graph.mjs';
+import { createGraph, diagramScale, kinds, sourceURL, stepDiagramScale, zoomScroll } from './graph.mjs';
 
 const $ = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -34,6 +34,42 @@ async function start() {
   const search = $('search');
   let selected;
   let depth = 1;
+  const viewport = $('viewport');
+  let zoom = 1;
+  let fitting = false;
+  let canvas = { width: 1, height: 1, focusY: 0 };
+
+  function fitScale() {
+    const style = getComputedStyle(viewport);
+    const availableHeight = viewport.offsetHeight - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
+    return diagramScale(canvas.width, canvas.height, viewport.offsetWidth, availableHeight);
+  }
+
+  function applyZoom(scale, preserveCenter = false) {
+    const { clientWidth, clientHeight, scrollLeft, scrollTop } = viewport;
+    const old = diagram.getBoundingClientRect();
+    zoom = scale;
+    diagram.setAttribute('width', Math.max(1, Math.floor(canvas.width * zoom)));
+    diagram.setAttribute('height', Math.max(1, Math.floor(canvas.height * zoom)));
+    const size = diagram.getBoundingClientRect();
+    if (preserveCenter && old.width && old.height) {
+      viewport.scrollLeft = zoomScroll(scrollLeft, clientWidth, viewport.clientWidth, old.width, size.width, true);
+      viewport.scrollTop = zoomScroll(scrollTop, clientHeight, viewport.clientHeight, old.height, size.height);
+    } else {
+      viewport.scrollLeft = (size.width - viewport.clientWidth) / 2;
+      viewport.scrollTop = fitting ? 0 : canvas.focusY * zoom - viewport.clientHeight / 2;
+    }
+    $('zoom-level').textContent = `${Math.round(zoom * 100)}%`;
+    $('zoom-out').disabled = zoom <= Math.min(0.2, fitScale());
+    $('zoom-in').disabled = zoom >= 2.5;
+    $('zoom-fit').setAttribute('aria-pressed', String(fitting));
+  }
+
+  function stepZoom(direction) {
+    const minimum = Math.min(0.2, zoom, fitScale());
+    fitting = false;
+    applyZoom(stepDiagramScale(zoom, direction, minimum), true);
+  }
 
   function link(node, className) {
     const a = make('a', node.label, className);
@@ -91,8 +127,7 @@ async function start() {
       ids.forEach((id, i) => coords.set(`${col}/${id}`, { x, y: 62 + i * row + offset }));
     }
     diagram.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    diagram.setAttribute('width', width);
-    diagram.setAttribute('height', height);
+    canvas = { width, height, focusY: coords.get(`0/${selected}`).y };
     const defs = svg('defs');
     for (const kind of Object.keys(kinds)) {
       const marker = svg('marker', { id: `arrow-${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' });
@@ -140,9 +175,7 @@ async function start() {
         }
       }
     }
-    const viewport = $('viewport');
-    viewport.scrollTop = 0;
-    viewport.scrollLeft = (width - viewport.clientWidth) / 2;
+    applyZoom(fitting ? fitScale() : zoom);
   }
 
   function selectFromHash() {
@@ -170,6 +203,19 @@ async function start() {
     event.preventDefault();
     location.hash = first.id;
     $('title').focus({ preventScroll: true });
+  });
+  $('zoom-in').addEventListener('click', () => stepZoom(1));
+  $('zoom-out').addEventListener('click', () => stepZoom(-1));
+  $('zoom-reset').addEventListener('click', () => {
+    fitting = false;
+    applyZoom(1, true);
+  });
+  $('zoom-fit').addEventListener('click', () => {
+    fitting = true;
+    applyZoom(fitScale());
+  });
+  window.addEventListener('resize', () => {
+    if (fitting) applyZoom(fitScale());
   });
   $('depth').addEventListener('change', event => {
     depth = Number(event.target.value);

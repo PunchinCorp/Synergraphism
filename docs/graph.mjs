@@ -4,6 +4,20 @@ const isSource = value => /^[\w/-]+\.ts#L[1-9]\d*(?:-L[1-9]\d*)?$/.test(value);
 const normalize = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value' };
 
+export function diagramScale(width, height, availableWidth, availableHeight) {
+  return Math.min(1, availableWidth / width, availableHeight / height);
+}
+
+export function stepDiagramScale(scale, direction, minimum = 0.2) {
+  return Math.max(minimum, Math.min(2.5, scale * (direction > 0 ? 1.25 : 0.8)));
+}
+
+export function zoomScroll(scroll, oldView, newView, oldSize, newSize, centered = false) {
+  const margin = (view, size) => centered ? Math.max(0, (view - size) / 2) : 0;
+  const position = (scroll + oldView / 2 - margin(oldView, oldSize)) / oldSize;
+  return Math.max(0, Math.min(newSize - newView, position * newSize + margin(newView, newSize) - newView / 2));
+}
+
 export function sourceURL(revision, reference) {
   if (!isRevision(revision) || !isSource(reference)) throw new Error('Invalid source reference');
   return `${root}/blob/${revision}/src/${reference}`;

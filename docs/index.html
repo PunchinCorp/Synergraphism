@@ -56,10 +56,18 @@
         <section class="map" aria-labelledby="map-title">
           <div class="map-header">
             <h3 id="map-title">Dependency map</h3>
-            <fieldset id="depth"><legend class="sr-only">Graph depth</legend>
-              <label><input type="radio" name="depth" value="1" checked><span>1 hop</span></label>
-              <label><input type="radio" name="depth" value="2"><span>2 hops</span></label>
-            </fieldset>
+            <div class="map-controls">
+              <fieldset id="depth"><legend class="sr-only">Graph depth</legend>
+                <label><input type="radio" name="depth" value="1" checked><span>1 hop</span></label>
+                <label><input type="radio" name="depth" value="2"><span>2 hops</span></label>
+              </fieldset>
+              <div class="zoom-controls" role="group" aria-label="Graph zoom">
+                <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+                <button type="button" id="zoom-reset" aria-label="Reset graph zoom to 100%" title="Reset to 100%"><span id="zoom-level" aria-live="polite">100%</span></button>
+                <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" id="zoom-fit">Fit</button>
+              </div>
+            </div>
           </div>
           <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Scrollable dependency map"><svg id="diagram" aria-label="Directed graph: upstream inputs on the left, downstream effects on the right"></svg></div>
           <p class="legend"><span><i></i>Formula input / read</span><span><i class="conditional"></i>Conditional</span><span><i class="penalty"></i>Penalty</span><span>Arrows show shortest routes. Scroll to see more.</span></p>
