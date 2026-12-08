@@ -52,9 +52,16 @@ print(f'{len(rows)} coverage rows: {sum(s.startswith("Core") for s in statuses)}
 outgoing = defaultdict(list)
 for edge in data['edges']:
     outgoing[edge['from']].append(edge)
-print('Catalog coverage (entries / with an outgoing link / with figures on at least one outgoing link):')
+print('Catalog coverage (entries / mapped relationships / source-reference-only / no links / with figures):')
 for family, entries in sorted(extra['catalog'].items()):
     ids = list(entries.values())
-    mapped = sum(bool(outgoing[id_]) for id_ in ids)
+    mapped = sum(any(edge['kind'] != 'source' for edge in outgoing[id_]) for id_ in ids)
+    references_only = sum(bool(outgoing[id_]) and all(edge['kind'] == 'source' for edge in outgoing[id_]) for id_ in ids)
     figured = sum(any(edge.get('figures') for edge in outgoing[id_]) for id_ in ids)
-    print(f'  {family}: {len(ids)} / {mapped} / {figured}')
+    print(f'  {family}: {len(ids)} / {mapped} / {references_only} / {len(ids) - mapped - references_only} / {figured}')
+    for key, id_ in entries.items():
+        if not outgoing[id_]:
+            note = extra['catalogDetails'][id_].get('note', '')
+            if 'no verified runtime consumer' not in note.lower() and 'no verified gameplay consumer' not in note.lower():
+                raise SystemExit(f'Unreviewed catalog entry with no links: {family} / {key}')
+            print(f'    {key}: {note}')

@@ -2,7 +2,7 @@ const root = 'https://github.com/Pseudo-Corp/SynergismOfficial';
 const isRevision = value => /^[a-f0-9]{40}$/.test(value);
 const isSource = value => /^[\w/-]+\.ts#L[1-9]\d*(?:-L[1-9]\d*)?$/.test(value);
 const normalize = value => value.toLowerCase().replace(/(\d)\s*[×x]\s*(?=\d)/g, '$1x').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value' };
+export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value', source: 'Source reference' };
 const sourceGroups = new Set(['Source formula', 'Source helper', 'Source state', 'Source effect', 'Source constant', 'Display statistic', 'Gameplay consumer']);
 const genericNote = /^Supplies (?:an input to the ant formulas|resource-specific (?:multiplier )?effects)\.$/;
 

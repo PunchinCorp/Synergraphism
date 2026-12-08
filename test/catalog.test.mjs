@@ -86,3 +86,46 @@ test('generator upgrades include indexed refinery uses and per-branch uses', () 
   assert.match(graph.outgoing.get('upgrade-107')[0].figures, /0\.15/);
   assert.equal(graph.search('Diamond Upgrade 4x3')[0]?.id, 'upgrade-38');
 });
+
+test('Cookie Cx1 maxes exactly the research granted by its runtime loop', () => {
+  const cookie = source.catalog['Cube upgrade']['cubeUpgrades[51]'];
+  const grants = graph.outgoing.get(cookie).filter(edge => edge.kind === 'conditional' && graph.byId.get(edge.to).group === 'Research');
+  assert.deepEqual(grants.map(edge => edge.to), [137, 138, 152, 153, 167, 168, 182, 183, 192, 197, 198].map(i => source.catalog.Research[`researches[${i}]`]));
+  assert.ok(grants.every(edge => /researchData\[i\]\.maxLevel/.test(graph.calculation(edge).excerpt)));
+});
+
+test('source audit finds consumers outside existing graph roots without labeling them confirmed effects', () => {
+  const research = source.catalog.Research['researches[175]'];
+  const references = graph.outgoing.get(research).filter(edge => edge.kind === 'source');
+  assert.ok(references.some(edge => /Synergism\.ts#/.test(edge.source) && /researches\[175\]/.test(graph.calculation(edge).excerpt)));
+  assert.ok(references.every(edge => !edge.figures));
+});
+
+test('computed research indices bind to individual challenge caps and weighted factors', () => {
+  assert.match(graph.outgoing.get('research-66').find(edge => edge.to === 'transcension-challenge-1-cap')?.figures, /25 \+ 5 × L/);
+  assert.match(graph.outgoing.get('research-141').find(edge => edge.to === 'researches-accelerator-late')?.figures, /0\.8 × L/);
+  assert.match(graph.outgoing.get('research-200').find(edge => edge.to === 'researches-multiplier-late')?.figures, /0\.01 × L/);
+});
+
+test('research table bindings link reset grants, auto-completions and Quark export', () => {
+  assert.ok(graph.outgoing.get('research-41').some(edge => edge.to === 'upgrade-88' && edge.kind === 'conditional'));
+  assert.match(graph.outgoing.get('research-75').find(edge => edge.to === 'auto-challenge-5-completions')?.figures, /requirement \^ 2\b/);
+  assert.match(graph.outgoing.get('research-99').find(edge => edge.to === 'quark-export-rate')?.figures, /1 Quark per hour/);
+});
+
+test('indirect runtime effects are linked without inventing effects for unused definitions', () => {
+  const entry = (group, key) => source.catalog[group][key];
+  const effects = (group, key) => graph.outgoing.get(entry(group, key)).filter(edge => edge.kind !== 'source');
+  assert.match(effects('Purple Reactor upgrade', 'paperweight').find(edge => edge.to === 'progressive-achievement-purple-honey-upgrades')?.figures, /0\.3.*20/);
+  assert.match(effects('Talisman', 'metaphysics')[0]?.figures, /1\.07/);
+  for (const item of ['offeringPotion', 'obtainiumPotion']) {
+    const payout = effects('Quark Shop', item)[0]?.figures;
+    assert.match(payout, /7,200/);
+    assert.match(payout, /manual and automatic.*100 × current balance \+ 1/);
+    if (item === 'obtainiumPotion') assert.match(payout, /No Obtainium in Challenge 14/);
+  }
+  const forge = effects('Forge', 'challenge').find(edge => edge.to === 'c15-live-score');
+  assert.match(forge?.figures, /1 \+ E \/ 2,000/);
+  assert.match(graph.calculation(forge).excerpt, /hepteractEffective\('challenge'\)/);
+  assert.ok(graph.outgoing.get('c15-live-score').some(edge => edge.to === 'src-state-player-challenge15-exponent'));
+});

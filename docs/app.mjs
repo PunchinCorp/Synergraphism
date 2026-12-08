@@ -139,7 +139,7 @@ async function start() {
       : undefined;
     origin.hidden = !parent;
     if (parent) origin.append('Part of: ', link(graph.byId.get(parent.from)));
-    const label = sourceMapped ? 'Where the source uses it' : 'What it affects';
+    const label = sourceMapped ? 'Where the source uses it' : effects.some(edge => edge.kind === 'source') ? 'Effects and source references' : 'What it affects';
     $('effects-label').textContent = label;
     $('outgoing-title').textContent = label;
     const summary = $('effect-summary');
@@ -155,7 +155,7 @@ async function start() {
     summary.append(list);
     if (effects.length > limit) {
       const rest = make('details', '', 'effect-remainder');
-      rest.append(make('summary', `${effects.length - limit} more mapped effects`));
+      rest.append(make('summary', `${effects.length - limit} more relationships`));
       const remaining = make('ul', '', 'effect-preview');
       remaining.append(...ranked.slice(limit).map(edge => edgeItem(edge, 'to')));
       rest.append(remaining);

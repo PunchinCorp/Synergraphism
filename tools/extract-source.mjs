@@ -490,6 +490,148 @@ for (const [name, { group, entries }] of registries) {
     catalogNode(group, key, id, owners[0]?.label ?? short(key.split('.').at(-1)), ast);
   }
 }
+const cookieResearchAward = declarations.get('awardCubeResearchCookieUpgrade').body.statements[0];
+const cookieResearch = indexed.get('player.cubeUpgrades[51]');
+for (const entry of declarations.get('cubeResearchIndices').elements) {
+  const target = indexed.get(`player.researches[${entry.text}]`);
+  edge(cookieResearch, target, cookieResearchAward, 'Immediately maxes this research when Cookie Upgrade Cx1 is bought. The Singularity reset also grants the cookie and these research levels from highest Singularity 100.',
+    'conditional', entry, `Sets the research to its normal maximum of ${declarations.get('researchMaxLevels').elements[Number(entry.text)].getText()} levels.`);
+}
+const challengeCap = source('Challenges.ts').statements.flatMap(ast => ts.isVariableStatement(ast) ? [...ast.declarationList.declarations] : [])
+  .find(ast => ast.name.getText() === 'getMaxChallenges').initializer.body.statements.find(ast => ts.isIfStatement(ast) && textOf(ast.expression) === 'i <= 5');
+for (let i = 1; i <= 5; i++) {
+  const id = node(`transcension-challenge-${i}-cap`, `Challenge ${i} completion cap`, 'Gameplay consumer',
+    'The normal Transcension challenge cap can be overridden by the One Challenge Cap Exalt or Research 5×5.', []);
+  edge(indexed.get(`player.researches[${65 + i}]`), id, challengeCap, 'Increases the normal completion cap.', 'conditional', undefined,
+    'Normal cap = 25 + 5 × L, where L is this research’s level. With One Challenge Cap the limit is 1; otherwise Research 5×5, if owned, replaces this formula with the configured Transcension challenge cap.');
+}
+const lateResearch = declarations.get('lateResearchMultiplier');
+for (const [consumer, target] of [['freeAcceleratorMultiplierStatsProduct', 'researches-accelerator-late'],
+  ['freeMultiplierMultiplierStatsProduct', 'researches-multiplier-late'], ['freeAcceleratorBoostMultiplierStatsProduct', 'researches-boost-late']]) {
+  function bind(ast) {
+    if (ts.isCallExpression(ast) && textOf(ast.expression) === 'lateResearchMultiplier') {
+      const indices = [...ast.arguments[0].elements.map(value => Number(value.text)), 200];
+      if (indices.length !== 6 || indices.some(i => !Number.isInteger(i))) throw new Error(`Unexpected research bindings: ${ast.getText()}`);
+      indices.forEach((i, slot) => edge(indexed.get(`player.researches[${i}]`), target, ast, 'Multiplies one term of the late-research pool.', 'factor', lateResearch.body,
+        `Term = 1 + ${[1, 0.8, 0.6, 0.4, 0.2, 0.01][slot]} × L / 100, where L is this research’s level. The game multiplies the six terms.`));
+    }
+    ts.forEachChild(ast, bind);
+  }
+  bind(declarations.get(consumer).body);
+}
+const resetBindings = declarations.get('reincarnationAutomationResearches').expression;
+const resetLoop = declarations.get('resetUpgrades').body.statements[0].thenStatement.statements
+  .find(ast => ts.isForOfStatement(ast) && textOf(ast.expression) === 'reincarnationAutomationResearches');
+for (const row of resetBindings.elements) {
+  const [research, upgrade] = row.elements.map(item => item.text);
+  edge(indexed.get(`player.researches[${research}]`), indexed.get(`player.upgrades[${upgrade}]`), resetLoop,
+    'Reapplies this automation upgrade on Reincarnation-tier resets that call resetUpgrades(3).', 'conditional', row,
+    'Sets the automation upgrade flag to the corresponding research level.');
+}
+const autoChallengeLoop = declarations.get('resourceGain').body.statements
+  .find(ast => ts.isForStatement(ast) && textOf(ast).includes('researchAutoChallengeIndices[i]'));
+const requirementMultipliers = declarations.get('researchAutoChallengeReqMulti').elements;
+for (const [offset, entry] of declarations.get('researchAutoChallengeIndices').elements.entries()) {
+  const i = offset + 1;
+  const id = node(`auto-challenge-${i}-completions`, `Automatic Challenge ${i} completions`, 'Gameplay consumer',
+    'During a Reincarnation Challenge, this can earn Transcension completions without entering the corresponding Transcension Challenge.', []);
+  edge(indexed.get(`player.researches[${entry.text}]`), id, autoChallengeLoop, 'Enables this automatic completion check during a Reincarnation Challenge.', 'conditional', entry,
+    `Checks affordability against the normal requirement ^ ${requirementMultipliers[offset].text}. The count is limited by affordability, the challenge cap, the highest completions previously earned, and the per-tick completion allowance.`);
+}
+const exportRate = node('quark-export-rate', 'Quark export rate', 'Gameplay consumer', 'Quarks accrued per hour of export time before the payout applies the global Quark bonus.', ['quarkPerHour']);
+const exportLoop = declarations.get('quarkHandler').body.statements.find(ast => ts.isForOfStatement(ast) && textOf(ast.expression) === 'quarkResearches');
+for (const entry of declarations.get('quarkResearches').elements) {
+  edge(indexed.get(`player.researches[${entry.text}]`), exportRate, exportLoop, 'Adds to the base export rate before the Octeract export multiplier.', 'factor', entry,
+    'Adds 1 Quark per hour per research level to the base rate of 5, before the Octeract export multiplier.');
+}
+const reactorPoints = declarations.get('calculatePurpleReactorAP');
+for (const ast of declarations.get('purpleReactorUpgradeData').properties) {
+  const apValue = member(ast.initializer, 'apValue');
+  const perLevel = member(apValue, 'perLevelAP').getText();
+  const atMax = member(apValue, 'maxLevelAP').getText();
+  if (perLevel === '0' && atMax === '0') continue;
+  edge(catalog['Purple Reactor upgrade'][ast.name.getText()], 'progressive-achievement-purple-honey-upgrades', reactorPoints.body,
+    'Contributes to Purple Reactor Achievement Points, rounded down only after summing all upgrades.', 'factor', apValue,
+    `Adds ${perLevel} AP per level, plus ${atMax} AP at maximum level, before rounding the total down.`);
+}
+const individualTalisman = declarations.get('getRuneBonusFromIndividualTalisman');
+const metaphysics = individualTalisman.body.statements.find(ast => ts.isIfStatement(ast) && textOf(ast.expression) === "t === 'metaphysics'");
+const talismanRuneBonus = node(formulaId('getRuneBonusFromIndividualTalisman'), 'Free rune levels from an individual talisman', 'Gameplay consumer', 'Uses the talisman’s rune coefficient, level, rarity, and applicable bonuses.', ['getRuneBonusFromIndividualTalisman']);
+edge(catalog.Talisman.metaphysics, talismanRuneBonus, metaphysics, 'Multiplies the Metaphysics talisman’s free rune level contribution.', 'factor',
+  registries.get('getTalismanEffects').entries.get('metaphysics'), 'Inscription factor = 1 + 0.1 × rarity for rarities 0–10, otherwise 1. Signature factor = 1.07 at rarity 6 or higher, otherwise 1. Multiply both factors.');
+const potionValue = declarations.get('calculatePotionValue');
+for (const [key, resource] of [['offeringPotion', 'Offerings'], ['obtainiumPotion', 'Obtainium']]) {
+  const potion = declarations.get('useConsumable');
+  let branch = potion.body.statements.find(ast => ts.isIfStatement(ast) && textOf(ast.expression) === "input === 'offeringPotion'");
+  if (key === 'obtainiumPotion') branch = branch.elseStatement;
+  const id = node(`potion-${slug(resource)}-payout`, `${resource} from potions`, 'Gameplay consumer', `Using the potion credits ${resource}.`, []);
+  edge(catalog['Quark Shop'][key], id, branch, `Grants ${resource} when consumed, subject to challenge restrictions.`, 'conditional', potionValue.body,
+    'Per potion, evaluate the fast-forward resource formula at 7,200 seconds and multiply by Potion Buff I–III and the Octeract potion efficiency effect. With Taxman’s Last Stand active and at least two completions, manual and automatic use both cap the amount per potion at 100 × current balance + 1.'
+    + (key === 'obtainiumPotion' ? ' No Obtainium in Challenge 14: the handler returns before consuming a potion.' : ''));
+}
+const c15Multiplier = source('Challenges.ts').statements.flatMap(ast => ts.isVariableStatement(ast) ? [...ast.declarationList.declarations] : [])
+  .find(ast => ast.name.getText() === 'challenge15ScoreMultiplier').initializer.body;
+const c15Live = node('c15-live-score', 'Current C15 score', 'Gameplay consumer', 'The current attempt’s log₁₀(coins earned this Ascension + 1), multiplied by the Campaign, Challenge Hepteract and Platonic OMEGA factors. Separate from the saved best score.', ['calculateChallenge15Score']);
+edge(catalog.Forge.challenge, c15Live, c15Multiplier, 'Multiplies the current Challenge 15 score.', 'factor', declarations.get('hepteractEffective').body,
+  'Factor = 1 + E / 2,000. With crafted balance B, effective amount E = B through 1,000; above 1,000, E = 1,000 × (B / 1,000) ^ (1/6).');
+const bestScoreUpdate = declarations.get('updateAll').body.statements.find(ast => ts.isIfStatement(ast) && textOf(ast).includes('player.challenge15Exponent = calculateChallenge15Score()'));
+edge(c15Live, 'src-state-player-challenge15-exponent', bestScoreUpdate, 'Updates the stored best score when the game’s record check succeeds.', 'conditional');
+for (const [family, key, note] of [
+  ['Achievement reward', 'wowSquareTalisman', 'Tracks the Ascension Count Tier 4 achievement flag. No verified runtime consumer of this reward getter was found.'],
+  ['Research', 'researches[80]', 'The tooltip describes a Duplication Rune coefficient bonus. No verified runtime consumer of this research was found at the pinned revision.'],
+  ['Research', 'researches[83]', 'The tooltip describes a Superior Intellect Rune EXP bonus. No verified runtime consumer of this research was found at the pinned revision.'],
+  ['Golden Quark Shop', 'offeringAutomatic', 'The definition returns unlocked at a positive effective level. The pinned normal shop wiring excludes this entry; no verified gameplay consumer of its effect was found.']
+]) catalogDetails[catalog[family][key]].note = note;
+const auditPaths = git('ls-tree', '-r', '--name-only', base.revision, '--', 'src').trim().split(/\r?\n/)
+  .filter(path => path.endsWith('.ts') && !path.endsWith('.d.ts')).map(path => path.slice(4));
+const lookupNames = new Set(registries.keys());
+const lookupOwner = (name, key) => catalog[registries.get(name)?.group]?.[key];
+const referencePattern = new RegExp(`(?:${[...lookupNames].join('|')})\\s*\\(|player\\.(?:${[...new Set([...indexed.keys()].map(path => path.split(/[.\[]/)[1]))].join('|')})\\b`);
+const directAudit = { files: auditPaths.length, references: 0 };
+const mappedRanges = new Map();
+for (const { from, source } of [...base.edges, ...edges]) {
+  const [path, range] = source.split('#L');
+  const [start, end = start] = range.split('-L').map(Number);
+  const key = `${path}:${from}`;
+  if (!mappedRanges.has(key)) mappedRanges.set(key, []);
+  mappedRanges.get(key).push([start, end]);
+}
+for (const path of auditPaths) {
+  const text = sources.get(path)?.text ?? git('show', `${base.revision}:src/${path}`);
+  if (!referencePattern.test(text)) continue;
+  const file = sources.get(path) ?? ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+  function scan(ast, context) {
+    if (ts.isFunctionDeclaration(ast) && ast.name) context = ast;
+    if (ts.isVariableDeclaration(ast) && ast.initializer && (ts.isArrowFunction(ast.initializer) || ts.isFunctionExpression(ast.initializer))) context = ast;
+    let from, definition;
+    if (ts.isPropertyAccessExpression(ast) || ts.isElementAccessExpression(ast)) {
+      from = indexed.get(textOf(ast));
+      const parent = ast.parent;
+      if (ts.isBinaryExpression(parent) && parent.left === ast && parent.operatorToken.kind === ts.SyntaxKind.EqualsToken) from = undefined;
+    } else if (ts.isCallExpression(ast) && ts.isIdentifier(ast.expression) && lookupNames.has(ast.expression.text)) {
+      const name = ast.expression.text;
+      const match = lookupDefinition(name, ast.arguments[0]);
+      if (match.definition) {
+        from = lookupOwner(name, match.key);
+        definition = match.definition;
+      }
+    }
+    if (from) {
+      const label = context?.name?.getText() ?? path.split('/').at(-1);
+      const id = `audit-${slug(path)}-${context?.getStart(file) ?? 0}`;
+      const line = file.getLineAndCharacterOfPosition(ast.getStart(file)).line;
+      const covered = mappedRanges.get(`${path}:${from}`)?.some(([start, end]) => line + 1 >= start && line + 1 <= end);
+      if (!covered) {
+        node(id, `${short(label)} · ${path.split('/').at(-1)}`, 'Source reference', 'Runtime source location. A reference may implement a gameplay effect, a gate, or display; it does not establish the net effect on its own.', [label, path]);
+        const stmt = (() => { let p = ast; while (p.parent && !ts.isStatement(p) && p !== context && !ts.isSourceFile(p.parent)) p = p.parent; return p; })();
+        edge(from, id, stmt, `References ${textOf(ast)} here.`, 'source', definition);
+        directAudit.references++;
+      }
+    }
+    ts.forEachChild(ast, child => scan(child, context));
+  }
+  scan(file);
+}
 const allEdges = [...base.edges, ...edges];
 const excerpts = {};
 const definitions = {};
@@ -534,7 +676,7 @@ for (const relationship of allEdges) {
 const excerptLicense = git('show', `${base.revision}:LICENSE`).replaceAll('\r\n', '\n').trimEnd();
 const redirects = Object.fromEntries([...indexed, ['player.quarksThisSingularity', 'quarks-earned-this-singularity']]
   .map(([path, target]) => [`src-state-${slug(path)}`, target]).filter(([id]) => !known.has(id)));
-const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), ambrosiaCoverage, catalog, catalogDetails, redirects, nodes, edges, excerpts, definitions, excerptLicense };
+const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), ambrosiaCoverage, catalog, catalogDetails, redirects, directAudit, nodes, edges, excerpts, definitions, excerptLicense };
 createGraph({ ...base, nodes: [...base.nodes, ...nodes], edges: allEdges, catalogDetails, redirects, excerpts, definitions });
 const target = new URL('../docs/source-mechanics.json', import.meta.url);
 const output = JSON.stringify(extra, null, 2) + '\n';
