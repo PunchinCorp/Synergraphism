@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore source-linked relationships in Synergism, starting with Ascension Speed.">
+  <title>Synergism Mechanics Graph</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap headline">
+      <h1>Synergism Mechanics Graph</h1>
+      <a id="revision" href="https://github.com/Pseudo-Corp/SynergismOfficial">Game source</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="loading" role="status">Loading the graph…</p>
+    <noscript>This explorer requires JavaScript. <a href="./mechanics.json">Read the graph data</a>.</noscript>
+    <div id="explorer" class="explorer" hidden>
+      <aside class="catalog" aria-labelledby="index-title">
+        <div class="catalog-header">
+          <h2 id="index-title">Mechanic index</h2>
+          <label class="sr-only" for="search">Search mechanics</label>
+          <input id="search" type="search" placeholder="Search mechanics…" autocomplete="off">
+          <p id="result-count" class="meta" aria-live="polite"></p>
+        </div>
+        <nav aria-label="Mechanics" id="results"></nav>
+      </aside>
+      <article class="workspace" aria-labelledby="title">
+        <div class="focus">
+          <p class="meta" id="group"></p>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="summary"></p>
+          <nav class="quicklinks" aria-label="Power and progress">
+            <div class="quicklink-group">
+              <h3>Speed</h3>
+              <a href="#global-speed">Global Speed</a>
+              <a href="#ascension-speed">Ascension Speed</a>
+            </div>
+            <div class="quicklink-group">
+              <h3>Rewards</h3>
+              <a href="#cube-payout">Cube payouts</a>
+              <a href="#octeracts">Octeract income</a>
+              <a href="#src-calculate-golden-quarks">Golden Quarks per reset</a>
+            </div>
+            <div class="quicklink-group">
+              <h3>Milestones</h3>
+              <a href="#highest-corruption-cleared">Highest corruption cleared</a>
+              <a href="#src-state-player-challenge15-exponent">Best C15 score</a>
+              <a href="#highest-singularity-count">Highest Singularity reached</a>
+            </div>
+          </nav>
+        </div>
+        <section class="map" aria-labelledby="map-title">
+          <div class="map-header">
+            <h3 id="map-title">Dependency map</h3>
+            <fieldset id="depth"><legend class="sr-only">Graph depth</legend>
+              <label><input type="radio" name="depth" value="1" checked><span>1 hop</span></label>
+              <label><input type="radio" name="depth" value="2"><span>2 hops</span></label>
+            </fieldset>
+          </div>
+          <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Scrollable dependency map"><svg id="diagram" aria-label="Directed graph: upstream inputs on the left, downstream effects on the right"></svg></div>
+          <p class="legend"><span><i></i>Formula input / read</span><span><i class="conditional"></i>Conditional</span><span><i class="penalty"></i>Penalty</span><span>Arrows show shortest routes. Scroll to see more.</span></p>
+        </section>
+        <section class="inspector" aria-labelledby="relationships-title">
+          <h3 id="relationships-title">Direct relationships</h3>
+          <div class="edge-columns">
+            <div><h4>What feeds it</h4><ul id="incoming"></ul></div>
+            <div><h4>What it affects</h4><ul id="outgoing"></ul></div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">Unofficial source map · Ascension, corruption, cube rewards, production, and the ant economy.</footer>
+</body>
+</html>

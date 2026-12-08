@@ -1,0 +1,196 @@
+import { createGraph, kinds, sourceURL } from './graph.mjs';
+
+const $ = id => document.getElementById(id);
+const svgNS = 'http://www.w3.org/2000/svg';
+const make = (tag, text = '', className = '') => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  return el;
+};
+const svg = (tag, props = {}, text = '') => {
+  const el = document.createElementNS(svgNS, tag);
+  for (const [key, value] of Object.entries(props)) el.setAttribute(key, value);
+  if (text) el.textContent = text;
+  return el;
+};
+
+async function loadData() {
+  const inline = $('mechanics-data');
+  if (inline) return JSON.parse(inline.textContent);
+  const [base, source] = await Promise.all(['./mechanics.json', './source-mechanics.json'].map(async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`Data request failed (${response.status})`);
+    return response.json();
+  }));
+  if (base.revision !== source.revision) throw new Error('Mechanics source revisions differ');
+  return { ...base, nodes: [...base.nodes, ...source.nodes], edges: [...base.edges, ...source.edges] };
+}
+
+async function start() {
+  const data = await loadData();
+  const graph = createGraph(data);
+  const diagram = $('diagram');
+  const search = $('search');
+  let selected;
+  let depth = 1;
+
+  function link(node, className) {
+    const a = make('a', node.label, className);
+    a.href = `#${node.id}`;
+    if (node.id === selected) a.setAttribute('aria-current', 'location');
+    return a;
+  }
+
+  function catalog() {
+    const matches = graph.search(search.value);
+    $('result-count').textContent = search.value.trim() ? `${matches.length} of ${data.nodes.length} mechanics` : `${matches.length} mechanics`;
+    $('results').replaceChildren(...matches.map(node => {
+      const item = link(node, 'result');
+      item.append(make('small', node.group));
+      return item;
+    }));
+    if (!matches.length) $('results').append(make('p', 'No matching mechanics.', 'empty'));
+    return matches;
+  }
+
+  function edgeList(target, edges, otherKey) {
+    const items = edges.map(edge => {
+      const item = make('li');
+      item.append(link(graph.byId.get(edge[otherKey]), 'edge-link'), make('span', kinds[edge.kind], `tag ${edge.kind}`), make('p', edge.note));
+      const source = make('a', edge.source.replace('#', ' · '), 'source');
+      source.href = sourceURL(data.revision, edge.source);
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      source.setAttribute('aria-label', `Source for ${graph.byId.get(edge.from).label} → ${graph.byId.get(edge.to).label} (opens in a new tab)`);
+      item.append(source);
+      return item;
+    });
+    target.replaceChildren(...(items.length ? items : [make('li', 'None mapped.', 'empty')]));
+  }
+
+  function draw() {
+    const { upstream, downstream } = graph.neighborhood(selected, depth);
+    const layers = new Map([[0, [selected]]]);
+    for (const [rows, sign] of [[upstream, -1], [downstream, 1]]) {
+      for (const { id, distance } of rows) {
+        const key = distance * sign;
+        if (!layers.has(key)) layers.set(key, []);
+        layers.get(key).push(id);
+      }
+    }
+    const columns = Math.max(1, ...layers.keys(), ...[...layers.keys()].map(n => -n));
+    const box = 206, gap = 52, row = 50, padding = 16;
+    const width = 2 * padding + (columns * 2 + 1) * box + columns * 2 * gap;
+    const height = 60 + Math.max(2, ...[...layers.values()].map(list => list.length)) * row;
+    const coords = new Map();
+    const centerList = Math.max(1, layers.get(-1)?.length ?? 0, layers.get(1)?.length ?? 0);
+    for (const [col, ids] of layers) {
+      const x = padding + (col + columns) * (box + gap);
+      const offset = col === 0 ? Math.min(3, (centerList - 1) / 2) * row : 0;
+      ids.forEach((id, i) => coords.set(`${col}/${id}`, { x, y: 62 + i * row + offset }));
+    }
+    diagram.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    diagram.setAttribute('width', width);
+    diagram.setAttribute('height', height);
+    const defs = svg('defs');
+    for (const kind of Object.keys(kinds)) {
+      const marker = svg('marker', { id: `arrow-${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' });
+      marker.append(svg('path', { d: 'M 0 1 L 10 5 L 0 9 z', class: `arrow ${kind}` }));
+      defs.append(marker);
+    }
+    diagram.replaceChildren(defs);
+    for (const col of [-2, -1, 0, 1, 2]) {
+      if (Math.abs(col) > columns) continue;
+      const names = { '-2': 'UPSTREAM · 2 HOPS', '-1': 'INPUTS', 0: 'SELECTED', 1: 'EFFECTS', 2: 'DOWNSTREAM · 2 HOPS' };
+      diagram.append(svg('text', { x: padding + (col + columns) * (box + gap), y: 22, class: 'column-label' }, names[col]));
+      for (const id of layers.get(col) ?? []) {
+        for (const edge of graph.outgoing.get(id)) {
+          const a = coords.get(`${col}/${id}`);
+          const b = coords.get(`${col + 1}/${edge.to}`);
+          if (!b) continue;
+          const start = a.x + box;
+          const mid = (start + b.x) / 2;
+          const path = svg('path', { d: `M ${start} ${a.y} C ${mid} ${a.y} ${mid} ${b.y} ${b.x} ${b.y}`, class: `wire ${edge.kind}`, 'marker-end': `url(#arrow-${edge.kind})` });
+          path.append(svg('title', {}, `${kinds[edge.kind]}: ${edge.note}`));
+          diagram.append(path);
+        }
+      }
+    }
+    for (const [col, ids] of layers) {
+      for (const id of ids) {
+        const node = graph.byId.get(id);
+        const { x, y } = coords.get(`${col}/${id}`);
+        const group = svg('g', { class: `graph-node${col === 0 ? ' selected' : ''}`, transform: `translate(${x},${y - 21})` });
+        group.append(svg('title', {}, node.label), svg('rect', { width: box, height: 42, rx: 4 }));
+        const text = svg('text', { x: 10, y: 16, class: 'node-name' }, node.label);
+        group.append(text, svg('text', { x: 10, y: 32, class: 'node-group' }, node.group));
+        if (col === 0) diagram.append(group);
+        else {
+          const a = svg('a', { href: `#${id}`, 'aria-label': `Explore ${node.label}` });
+          a.append(group);
+          diagram.append(a);
+        }
+        if (text.getComputedTextLength() > box - 20) {
+          let name = node.label;
+          while (name && text.getComputedTextLength() > box - 20) {
+            name = name.slice(0, -1);
+            text.textContent = `${name.trimEnd()}…`;
+          }
+        }
+      }
+    }
+    const viewport = $('viewport');
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = (width - viewport.clientWidth) / 2;
+  }
+
+  function selectFromHash() {
+    const id = location.hash.slice(1);
+    selected = graph.byId.has(id) ? id : data.defaultNode;
+    const node = graph.byId.get(selected);
+    $('title').textContent = node.label;
+    $('group').textContent = node.group;
+    $('summary').textContent = node.note;
+    for (const shortcut of document.querySelectorAll('.quicklinks a')) {
+      if (shortcut.hash === `#${selected}`) shortcut.setAttribute('aria-current', 'location');
+      else shortcut.removeAttribute('aria-current');
+    }
+    catalog();
+    draw();
+    edgeList($('incoming'), graph.incoming.get(selected), 'from');
+    edgeList($('outgoing'), graph.outgoing.get(selected), 'to');
+  }
+
+  search.addEventListener('input', catalog);
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    const [first] = graph.search(search.value);
+    if (!first) return;
+    event.preventDefault();
+    location.hash = first.id;
+    $('title').focus({ preventScroll: true });
+  });
+  $('depth').addEventListener('change', event => {
+    depth = Number(event.target.value);
+    draw();
+  });
+  $('explorer').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const a = event.target.closest('a[href^="#"]');
+    if (a) $('title').focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', selectFromHash);
+  $('revision').href = `https://github.com/Pseudo-Corp/SynergismOfficial/tree/${data.revision}`;
+  $('revision').textContent = `v${data.version} · ${data.revision.slice(0, 7)}`;
+  $('explorer').hidden = false;
+  $('loading').hidden = true;
+  selectFromHash();
+}
+
+start().catch(error => {
+  $('explorer').hidden = true;
+  $('loading').hidden = false;
+  $('loading').textContent = 'Could not load the graph. Serve this directory over HTTP or open it on GitHub Pages.';
+  console.error(error);
+});

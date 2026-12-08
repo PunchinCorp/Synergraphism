@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+project = Path(__file__).resolve().parents[1]
+game = Path(sys.argv[1])
+data = json.loads((project / 'docs/mechanics.json').read_text(encoding='utf-8'))
+coverage = (project / 'STATISTICS-COVERAGE.md').read_text(encoding='utf-8')
+revision = data['revision']
+files = {}
+
+
+def source(path):
+    if path not in files:
+        files[path] = subprocess.check_output(['git', '-C', str(game), 'show', f'{revision}:src/{path}']).decode('utf-8').splitlines()
+    return files[path]
+
+
+extra = json.loads((project / 'docs/source-mechanics.json').read_text(encoding='utf-8'))
+if extra['revision'] != revision:
+    raise SystemExit('Mechanics source revisions differ')
+data['nodes'].extend(extra['nodes'])
+data['edges'].extend(extra['edges'])
+references = {edge['source'] for edge in data['edges']}
+for reference in sorted(references):
+    match = re.fullmatch(r'([\w/-]+\.ts)#L([1-9]\d*)(?:-L([1-9]\d*))?', reference)
+    if not match:
+        raise SystemExit(f'Malformed anchor: {reference}')
+    path, start, end = match.groups()
+    if not 1 <= int(start) <= int(end or start) <= len(source(path)):
+        raise SystemExit(f'Out-of-range anchor: {reference}')
+
+stats = '\n'.join(source('Statistics.ts')).split('export const loadStatisticsUpdate', 1)[1].split('const backgroundColors', 1)[0]
+expected = re.findall(r"case '([^']+)':", stats)
+rows = re.findall(r'^\| \[`([^`]+)`\]\([^\n]+\) \| ([^|]+) \|$', coverage, re.M)
+actual = sorted(name for name, _ in rows)
+if sorted(expected) != actual:
+    raise SystemExit('Coverage rows do not match the pinned Stats for Nerds sections')
+source_sections = {name for name, status in rows if status.startswith('Source mapped')}
+if source_sections != set(extra['sections']):
+    raise SystemExit('Source-mapped coverage rows do not match the generated sections')
+statuses = [status for _, status in rows]
+print(f'{len(data["nodes"])} nodes, {len(data["edges"])} edges, {len(references)} valid source anchors')
+print(f'{len(rows)} coverage rows: {sum(s.startswith("Core") for s in statuses)} curated, {len(source_sections)} source mapped, {statuses.count("Queued")} queued')

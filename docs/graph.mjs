@@ -1,0 +1,67 @@
+const root = 'https://github.com/Pseudo-Corp/SynergismOfficial';
+const isRevision = value => /^[a-f0-9]{40}$/.test(value);
+const isSource = value => /^[\w/-]+\.ts#L[1-9]\d*(?:-L[1-9]\d*)?$/.test(value);
+const normalize = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value' };
+
+export function sourceURL(revision, reference) {
+  if (!isRevision(revision) || !isSource(reference)) throw new Error('Invalid source reference');
+  return `${root}/blob/${revision}/src/${reference}`;
+}
+
+export function createGraph(data) {
+  if (!isRevision(data.revision)) throw new Error('Invalid source revision');
+  const byId = new Map();
+  for (const node of data.nodes) {
+    if (!/^[a-z][a-z0-9-]*$/.test(node.id) || byId.has(node.id) || !node.label || !node.group || !node.note || !Array.isArray(node.aliases)) {
+      throw new Error(`Invalid or duplicate node: ${node.id}`);
+    }
+    byId.set(node.id, node);
+  }
+  if (!byId.has(data.defaultNode)) throw new Error('Missing default node');
+  const incoming = new Map(data.nodes.map(n => [n.id, []]));
+  const outgoing = new Map(data.nodes.map(n => [n.id, []]));
+  const seen = new Set();
+  for (const edge of data.edges) {
+    const key = `${edge.from}:${edge.to}`;
+    if (!byId.has(edge.from) || !byId.has(edge.to) || edge.from === edge.to || seen.has(key) || !Object.hasOwn(kinds, edge.kind) || !edge.note || !isSource(edge.source)) {
+      throw new Error(`Invalid or duplicate relationship: ${key}`);
+    }
+    seen.add(key);
+    incoming.get(edge.to).push(edge);
+    outgoing.get(edge.from).push(edge);
+  }
+
+  function walk(start, adjacency, nextKey, depth) {
+    const found = new Map([[start, 0]]);
+    const queue = [start];
+    for (const current of queue) {
+      const distance = found.get(current) + 1;
+      if (distance > depth) continue;
+      for (const edge of adjacency.get(current)) {
+        const next = edge[nextKey];
+        if (found.has(next)) continue;
+        found.set(next, distance);
+        queue.push(next);
+      }
+    }
+    return queue.slice(1).map(id => ({ id, distance: found.get(id) }));
+  }
+
+  return {
+    byId, incoming, outgoing,
+    neighborhood(id, depth) {
+      return { upstream: walk(id, incoming, 'from', depth), downstream: walk(id, outgoing, 'to', depth) };
+    },
+    search(query) {
+      const text = normalize(query);
+      const words = text ? text.split(' ') : [];
+      return data.nodes.map(node => {
+        const names = [node.label, node.id, ...node.aliases].map(normalize);
+        const full = [...names, normalize(node.group)].join(' ');
+        const rank = !text ? 0 : names.includes(text) ? 0 : names.some(name => name.startsWith(text)) ? 1 : 2;
+        return { node, rank, matches: words.every(word => full.includes(word)) };
+      }).filter(row => row.matches).sort((a, b) => a.rank - b.rank || a.node.label.localeCompare(b.node.label)).map(row => row.node);
+    }
+  };
+}
