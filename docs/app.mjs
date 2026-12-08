@@ -126,6 +126,13 @@ async function start() {
   function showDetails(id) {
     const { description, effects, sourceMapped } = graph.describe(id);
     $('summary').textContent = description;
+    const origin = $('effect-origin');
+    origin.replaceChildren();
+    const parent = graph.byId.get(id).group === 'Source effect'
+      ? graph.incoming.get(id).find(edge => edge.kind === 'reads')
+      : undefined;
+    origin.hidden = !parent;
+    if (parent) origin.append('Part of: ', link(graph.byId.get(parent.from)));
     const label = sourceMapped ? 'Where the source uses it' : 'What it affects';
     $('effects-label').textContent = label;
     $('outgoing-title').textContent = label;

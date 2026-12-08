@@ -19,7 +19,7 @@ function source(path) {
   }
   return sources.get(path);
 }
-const paths = ['Statistics.ts', 'Calculate.ts', 'Tax.ts', 'Synergism.ts', 'Runes.ts', 'ImportExport.ts', 'Helper.ts', 'Talismans.ts', 'Quark.ts', 'Reset.ts', 'Shop.ts', 'singularity.ts', 'Features/Ants/AntSacrifice/Rewards/Offerings/calculate-offerings.ts', 'Features/Ants/AntSacrifice/Rewards/Obtainium/calculate-obtainium.ts'];
+const paths = ['Statistics.ts', 'Calculate.ts', 'Tax.ts', 'Synergism.ts', 'Runes.ts', 'ImportExport.ts', 'Helper.ts', 'Talismans.ts', 'Quark.ts', 'Reset.ts', 'Shop.ts', 'singularity.ts', 'Octeracts.ts', 'BlueberryUpgrades.ts', 'PurpleAmbrosiaUpgrades.ts', 'RedAmbrosiaUpgrades.ts', 'Purple.ts', 'Hepteracts.ts', 'Achievements.ts', 'RuneSpirits.ts', 'SingularityChallenges.ts', 'Levels.ts', 'Features/Ants/AntUpgrades/data/data.ts', 'Features/Ants/AntSacrifice/Rewards/Offerings/calculate-offerings.ts', 'Features/Ants/AntSacrifice/Rewards/Obtainium/calculate-obtainium.ts'];
 const runtimeConsumers = {
   resourceGain: 'tick-production',
   calculateAntSacrificeOffering: 'ant-sac-offerings',
@@ -41,6 +41,33 @@ for (const path of paths) {
   }
 }
 const known = new Map(base.nodes.map(n => [n.id, n]));
+const registries = new Map([
+  ['getShopUpgradeEffects', ['shopUpgrades', 'effects', 'Quark Shop']],
+  ['getGQUpgradeEffect', ['goldenQuarkUpgrades', 'effect', 'Golden Quark Shop']],
+  ['getOcteractUpgradeEffect', ['octeractUpgrades', 'effect', 'Octeract upgrade']],
+  ['getAmbrosiaUpgradeEffects', ['ambrosiaUpgrades', 'effects', 'Ambrosia upgrade']],
+  ['getPurpleAmbrosiaUpgradeEffects', ['purpleAmbrosiaUpgradeData', 'effects', 'Purple Ambrosia upgrade']],
+  ['getRedAmbrosiaUpgradeEffects', ['redAmbrosiaUpgrades', 'effects', 'Red Ambrosia upgrade']],
+  ['getPurpleReactorUpgradeEffects', ['purpleReactorUpgradeData', 'effects', 'Purple Reactor upgrade']],
+  ['getRuneEffects', ['runes', 'effects', 'Rune']],
+  ['getTalismanEffects', ['talismans', 'effects', 'Talisman']],
+  ['getAntUpgradeEffect', ['antUpgradeData', 'effect', 'Ant upgrade']],
+  ['getRuneSpiritEffect', ['runeSpirits', 'effects', 'Rune spirit']],
+  ['getSingularityChallengeEffect', ['singularityChallengeData', 'effect', 'Exalt']],
+  ['getHepteractEffects', ['hepteracts', 'EFFECTS', 'Forge']],
+  ['getAchievementReward', ['achRewards', null, 'Achievement reward']],
+  ['getLevelReward', ['synergismLevelRewards', 'effect', 'Progression']]
+].map(([lookupName, [registry, member, group]]) => {
+  const entries = new Map();
+  for (const entry of declarations.get(registry).properties) {
+    if (!entry.name || !entry.initializer) continue;
+    const key = ts.isComputedPropertyName(entry.name) ? entry.name.expression.getText()
+      : ts.isStringLiteralLike(entry.name) ? entry.name.text : entry.name.getText();
+    const definition = member ? entry.initializer.properties?.find(property => property.name?.getText() === member) : entry;
+    if (definition) entries.set(key, definition);
+  }
+  return [lookupName, { group, entries }];
+}));
 const symbolIds = new Map();
 for (const node of base.nodes) for (const alias of node.aliases) {
   if (!symbolIds.has(alias)) symbolIds.set(alias, node.id);
@@ -48,7 +75,8 @@ for (const node of base.nodes) for (const alias of node.aliases) {
 }
 for (const [name, id] of Object.entries(runtimeConsumers)) symbolIds.set(name, id);
 const nodes = [], edges = [];
-const seen = new Set(base.edges.map(e => `${e.from}:${e.to}`));
+const curatedEdges = new Map(base.edges.map(e => [`${e.from}:${e.to}`, e]));
+const seen = new Set(curatedEdges.keys());
 const words = name => name.replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/([a-z\d])([A-Z])/g, '$1 $2');
 const slug = name => words(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const formulaId = name => symbolIds.get(name) || `src-${slug(name)}`;
@@ -70,12 +98,23 @@ function anchor(ast) {
   const a = line(ast.getStart(file)), b = line(ast.getEnd() - 1);
   return `${file.fileName}#L${a}${a === b ? '' : `-L${b}`}`;
 }
-function edge(from, to, ast, note, kind = 'factor') {
+function edge(from, to, ast, note, kind = 'factor', definition, figures) {
   const key = `${from}:${to}`;
   if (from === to || seen.has(key)) return;
   seen.add(key);
-  edges.push({ from, to, kind, note, source: anchor(ast) });
+  edges.push({ from, to, kind, note, source: anchor(ast), ...(definition && { formulaSource: anchor(definition) }), ...(figures && { figures }) });
 }
+function lookupDefinition(name, arg) {
+  const registry = registries.get(name);
+  if (!registry || !arg) return {};
+  const key = ts.isStringLiteralLike(arg) ? arg.text : ts.isPropertyAccessExpression(arg) ? arg.getText() : null;
+  return { key, group: registry.group, definition: registry.entries.get(key) };
+}
+const inputLinks = new Map();
+const functionEffects = new Map([
+  ['calculateSingularityDebuff', ['Singularity Penalties', 'Singularity', declarations.get('calculateSingularityDebuff')]],
+  ['calculateEventBuff', ['Event Buffs', 'Event', declarations.get('calculateEventBuff'), 'Event.ts#L188-L190']]
+]);
 const named = new Set(Object.values(config).flat().concat(Object.keys(runtimeConsumers)));
 for (const name of named) {
   const ast = declarations.get(name);
@@ -111,7 +150,22 @@ function attach(root, id) {
         const shown = direct ? args.map(a => a.replace(/^['"]|['"]$/g, '')).join(' · ') || short(name) : short(name);
         const from = direct ? `src-effect-${slug(signature)}` : formulaId(name);
         node(from, shown, direct ? 'Source effect' : 'Source helper', direct ? `Effect lookup: ${signature}.` : `Calls ${name} in the game source.`, [name, signature]);
-        edge(from, id, evidence, textOf(evidence), conditional ? 'conditional' : 'factor');
+        const callable = functionEffects.get(name);
+        const { key, group, definition } = callable
+          ? { key: name, group: callable[1], definition: callable[2] }
+          : lookupDefinition(name, ast.arguments[0]);
+        if (definition && !inputLinks.has(from)) {
+          const candidates = base.nodes.filter(entry => entry.group === group && entry.aliases.includes(key));
+          const owner = candidates.length === 1 ? candidates[0].id : node(
+            `src-mechanic-${slug(name)}-${slug(key)}`, callable?.[0] ?? short(key.split('.').at(-1)), group,
+            `Game definition for ${key}. The linked effects show where the game uses it.`, [key]
+          );
+          inputLinks.set(from, owner);
+          edge(owner, from, definition, `Defines ${shown} in the game source.`, 'reads');
+        }
+        const curated = curatedEdges.get(`${inputLinks.get(from)}:${id}`);
+        const figures = curated?.source === anchor(evidence) ? curated.figures : undefined;
+        edge(from, id, evidence, textOf(evidence), conditional ? 'conditional' : 'factor', definition, figures);
         found++;
       }
       for (const arg of ast.arguments) follow(arg, conditional, evidence === ast ? arg : evidence);
@@ -186,21 +240,27 @@ function includeExcerpt(reference) {
   excerpts[reference] = lines.slice(+start - 1, +end).join('\n').trimEnd();
   if (!excerpts[reference].trim()) throw new Error(`Empty source range: ${reference}`);
 }
-const shopEffects = new Map(declarations.get('shopUpgrades').properties.flatMap(entry => {
-  if (!entry.name || !entry.initializer || !ts.isObjectLiteralExpression(entry.initializer)) return [];
-  const effect = entry.initializer.properties.find(property => property.name?.getText() === 'effects');
-  return effect ? [[entry.name.getText(), anchor(effect)]] : [];
-}));
+const registryCall = /\b(\w+)\(\s*(?:(['"])(\w+)\2|([A-Z]\w*\.\w+))(?=\s*[,)])/g;
 for (const relationship of allEdges) {
   includeExcerpt(relationship.source);
-  if (relationship.formulaSource) includeExcerpt(relationship.formulaSource);
+  if (relationship.formulaSource) {
+    const input = known.get(relationship.from);
+    const implementation = functionEffects.get(input.aliases[0])?.[3] ?? relationship.formulaSource;
+    includeExcerpt(implementation);
+    relationship.formulaSource = implementation;
+    continue;
+  }
   const input = known.get(relationship.from);
-  const matches = [...new Set([...excerpts[relationship.source].matchAll(/\bgetShopUpgradeEffects\(\s*(['"])(\w+)\1/g)]
-    .filter(([call, , upgrade]) => input.aliases.some(alias => alias.startsWith(call)
-      || (input.group === 'Quark Shop' && alias === upgrade)))
-    .map(([, , upgrade]) => upgrade))];
-  if (matches.length === 1 && shopEffects.has(matches[0])) {
-    const reference = shopEffects.get(matches[0]);
+  const matches = new Set();
+  for (const [, name, , quoted, computed] of excerpts[relationship.source].matchAll(registryCall)) {
+    const registry = registries.get(name);
+    const key = quoted ?? computed;
+    if (registry?.group === input.group && input.aliases.includes(key) && registry.entries.has(key)) {
+      matches.add(anchor(registry.entries.get(key)));
+    }
+  }
+  if (matches.size === 1) {
+    const [reference] = matches;
     includeExcerpt(reference);
     definitions[`${relationship.from}:${relationship.to}`] = reference;
   }
