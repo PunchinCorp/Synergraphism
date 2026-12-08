@@ -32,6 +32,11 @@ async function start() {
   const graph = createGraph(data);
   const diagram = $('diagram');
   const search = $('search');
+  const results = $('results');
+  const filters = $('catalog-filters');
+  const expanded = new Set();
+  let filter = 'all';
+  let matches = [];
   let selected;
   let depth = 1;
   const viewport = $('viewport');
@@ -79,15 +84,57 @@ async function start() {
   }
 
   function catalog() {
-    const matches = graph.search(search.value);
-    $('result-count').textContent = search.value.trim() ? `${matches.length} of ${data.nodes.length} mechanics` : `${matches.length} mechanics`;
-    $('results').replaceChildren(...matches.map(node => {
+    const sections = graph.browse(search.value, filter);
+    matches = sections.flatMap(section => section.nodes);
+    $('result-count').textContent = `${matches.length.toLocaleString()} ${matches.length === 1 ? 'mechanic' : 'mechanics'}`;
+    const items = nodes => nodes.map(node => {
       const item = link(node, 'result');
       item.append(make('small', node.group));
       return item;
-    }));
-    if (!matches.length) $('results').append(make('p', 'No matching mechanics.', 'empty'));
-    return matches;
+    });
+    if (!matches.length) {
+      results.replaceChildren(make('p', 'No matching mechanics.', 'empty'));
+      if (filter !== 'all') {
+        const clear = make('button', 'Search all categories', 'catalog-clear');
+        clear.type = 'button';
+        clear.addEventListener('click', () => {
+          filters.querySelector('[value="all"]').checked = true;
+          filter = 'all';
+          catalog();
+          search.focus();
+        });
+        results.append(clear);
+      }
+    } else if (search.value.trim()) {
+      results.replaceChildren(...items(matches));
+    } else if (filter !== 'all') {
+      const groups = new Map();
+      for (const node of matches) {
+        if (!groups.has(node.group)) groups.set(node.group, []);
+        groups.get(node.group).push(node);
+      }
+      results.replaceChildren(...[...groups].flatMap(([group, nodes]) => [
+        ...(groups.size > 1 ? [make('h3', group, 'catalog-group-label')] : []), ...items(nodes)
+      ]));
+    } else {
+      results.replaceChildren(...sections.map(section => {
+        const details = make('details', '', 'catalog-category');
+        const summary = make('summary', section.label);
+        summary.append(make('span', section.nodes.length.toLocaleString(), 'catalog-category-count'));
+        details.append(summary);
+        const update = () => {
+          if (details.open) {
+            expanded.add(section.id);
+            if (details.childElementCount === 1) details.append(...items(section.nodes));
+          } else expanded.delete(section.id);
+        };
+        details.open = expanded.has(section.id);
+        update();
+        details.addEventListener('toggle', update);
+        return details;
+      }));
+    }
+    results.scrollTop = 0;
   }
 
   function relationshipSource(reference) {
@@ -247,16 +294,33 @@ async function start() {
       if (shortcut.hash === `#${selected}`) shortcut.setAttribute('aria-current', 'location');
       else shortcut.removeAttribute('aria-current');
     }
-    catalog();
+    for (const item of results.querySelectorAll('.result')) {
+      if (item.hash === `#${selected}`) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    }
     draw();
     edgeList($('incoming'), graph.incoming.get(selected), 'from');
     edgeList($('outgoing'), graph.outgoing.get(selected), 'to');
   }
 
+  for (const { id, label } of [{ id: 'all', label: 'All' }, ...graph.browse('')]) {
+    const option = make('label', '', 'catalog-filter');
+    const input = make('input', '', 'sr-only');
+    input.type = 'radio';
+    input.name = 'mechanic-category';
+    input.value = id;
+    input.checked = id === filter;
+    option.append(input, make('span', label));
+    filters.append(option);
+  }
+  filters.addEventListener('change', event => {
+    filter = event.target.value;
+    catalog();
+  });
   search.addEventListener('input', catalog);
   search.addEventListener('keydown', event => {
-    if (event.key !== 'Enter') return;
-    const [first] = graph.search(search.value);
+    if (event.key !== 'Enter' || !search.value.trim()) return;
+    const [first] = matches;
     if (!first) return;
     event.preventDefault();
     location.hash = first.id;
@@ -292,6 +356,7 @@ async function start() {
   $('explorer').hidden = false;
   $('loading').hidden = true;
   selectFromHash();
+  catalog();
 }
 
 start().catch(error => {

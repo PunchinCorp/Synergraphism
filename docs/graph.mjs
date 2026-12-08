@@ -5,6 +5,17 @@ const normalize = value => value.toLowerCase().replace(/(\d)\s*[×x]\s*(?=\d)/g,
 export const kinds = { factor: 'Formula input', conditional: 'Conditional', penalty: 'Penalty', reads: 'Reads value', source: 'Source reference' };
 const sourceGroups = new Set(['Source formula', 'Source helper', 'Source state', 'Source effect', 'Source constant', 'Display statistic', 'Gameplay consumer']);
 const genericNote = /^Supplies (?:an input to the ant formulas|resource-specific (?:multiplier )?effects)\.$/;
+const browseCategories = [
+  ['upgrades', 'Upgrades & shops', /upgrade$|shop$/i],
+  ['research', 'Research', /^Research$/],
+  ['achievements', 'Achievements', /achievement/i],
+  ['runes', 'Runes & talismans', /^(Rune|Talisman)/],
+  ['progression', 'Challenges & progression', /^(Challenge|Corruption|Exalt|Progression|Singularity|Gate)/],
+  ['stats', 'Resources & mechanics', /^(?!Source|Display|Mechanic input|State)/],
+  ['source', 'Source internals', /.*/]
+];
+const browseCategory = node => browseCategories.find(([, , pattern]) => pattern.test(node.group))[0];
+const naturalSort = new Intl.Collator('en', { numeric: true });
 
 export function diagramScale(width, height, availableWidth, availableHeight) {
   return Math.min(1, availableWidth / width, availableHeight / height);
@@ -28,6 +39,9 @@ export function sourceURL(revision, reference) {
 export function createGraph(data) {
   if (!isRevision(data.revision)) throw new Error('Invalid source revision');
   const nodes = data.nodes.map(node => ({ ...node, ...data.catalogDetails?.[node.id] }));
+  const categories = new Map(browseCategories.map(([id]) => [id, []]));
+  for (const node of nodes) categories.get(browseCategory(node)).push(node);
+  for (const entries of categories.values()) entries.sort((a, b) => naturalSort.compare(a.group, b.group) || naturalSort.compare(a.label, b.label));
   const byId = new Map();
   for (const node of nodes) {
     if (!/^[a-z][a-z0-9-]*$/.test(node.id) || byId.has(node.id) || !node.label || !node.group || !node.note || !Array.isArray(node.aliases)) {
@@ -94,6 +108,14 @@ export function createGraph(data) {
     },
     neighborhood(id, depth) {
       return { upstream: walk(id, incoming, 'from', depth), downstream: walk(id, outgoing, 'to', depth) };
+    },
+    browse(query, filter = 'all') {
+      if (query.trim()) {
+        const matches = this.search(query).filter(node => filter === 'all' || browseCategory(node) === filter);
+        return matches.length ? [{ id: 'matches', label: 'Search results', nodes: matches }] : [];
+      }
+      return browseCategories.filter(([id]) => (filter === 'all' || filter === id) && categories.get(id).length)
+        .map(([id, label]) => ({ id, label, nodes: categories.get(id) }));
     },
     search(query) {
       const text = normalize(query);
