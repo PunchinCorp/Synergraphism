@@ -104,7 +104,7 @@ export function createGraph(data) {
       const description = first && genericNote.test(node.note)
         ? `${node.group}. In ${byId.get(first.to).label}: ${first.note}`
         : node.note;
-      return { description, effects, sourceMapped: sourceGroups.has(node.group) };
+      return { description, effects, sourceMapped: sourceGroups.has(node.group) || Boolean(node.upgradeOwner) };
     },
     neighborhood(id, depth) {
       return { upstream: walk(id, incoming, 'from', depth), downstream: walk(id, outgoing, 'to', depth) };

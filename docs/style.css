@@ -40,6 +40,9 @@ h1{font-size:1.25rem;line-height:1.25}
 .node-details dt{font-weight:700}
 .node-details dd{margin:0 0 8px}
 .node-details dd:last-child{margin-bottom:0}
+#upgrade-details{margin:12px 0}
+#upgrade-details p{margin:4px 0}
+.upgrade-formula{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem}
 .effect-preview{list-style:none;padding:0;margin:4px 0 0}
 .effect-preview li{padding:5px 0;border-top:1px solid var(--line)}
 .effect-preview p,.relationship-code,.effect-remainder{font-size:.9rem}

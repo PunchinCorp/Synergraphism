@@ -334,6 +334,22 @@ const piscesReset = declarations.get('singularity').body.statements.find(stateme
 attachConsumer('ambrosia-pisces-reset', 'Platonic Beta grant on Singularity reset', piscesReset);
 
 const ambrosiaCoverage = {};
+const ambrosiaRegistries = {
+  getAmbrosiaUpgradeEffects: ['ambrosiaUpgrades', 'ambrosia', 'AmbrosiaUpgradeRewards', 'Ambrosia'],
+  getRedAmbrosiaUpgradeEffects: ['redAmbrosiaUpgrades', 'redAmbrosia', 'RedAmbrosiaUpgradeRewards', 'Red Ambrosia'],
+  getPurpleAmbrosiaUpgradeEffects: ['purpleAmbrosiaUpgradeData', 'purpleAmbrosia', 'PurpleAmbrosiaUpgradeRewards', 'Purple Ambrosia']
+};
+const plain = text => text.replace(/num:\(\(([^)]*)\)\)/g, '$1')
+  .replace(/<<[^|<>]+\|([^<>]*?)>>?/g, '$1').replace(/<\/?(?:span|i|b)\b[^>]*>/g, '')
+  .replace(/<<[^|<>]+\|([^<>]*?)>>?/g, '$1').trim();
+function upgradeFormula(member, implementation = member.initializer) {
+  const params = implementation.parameters.map(param => param.name.getText());
+  const { body } = implementation;
+  const expression = !ts.isBlock(body) ? body : body.statements.length === 1 && ts.isReturnStatement(body.statements[0])
+    ? body.statements[0].expression : undefined;
+  const code = expression ? textOf(expression) : body.getText().replaceAll(String.fromCharCode(13), '').replace(/^ {4}/gm, '');
+  return { source: anchor(member), params, code };
+}
 for (const lookupName of ambrosiaLookups) {
   const { group, entries } = registries.get(lookupName);
   ambrosiaCoverage[group] = Object.fromEntries([...entries].map(([key]) => {
@@ -346,6 +362,71 @@ for (const lookupName of ambrosiaLookups) {
 }
 const blueRegistry = registries.get(ambrosiaLookups[0]);
 const redRegistry = registries.get(ambrosiaLookups[1]);
+const purpleDescriptions = {
+  aries: 'Multiplies bar-point gains. Count the decimal digits in each of the three lifetime Ambrosia totals (regular, Red, and Purple), treating zero as zero digits, and add those counts together.',
+  taurus: 'Divides the tax exponent by 1 + purchased level ÷ 10.',
+  gemini: 'Adds 50,000 regular bar points and 25 Red bar points per purchased level from the bar-fill rewards that use Gemini.',
+  cancer: 'Adds 500 Purple Honey bar points per purchased level for each regular or Red Ambrosia bar filled.',
+  leo: 'Adds Ambrosia Luck equal to unassigned Blueberries × purchased level, but only if at least five Blueberries are unassigned.',
+  virgo: 'Adds Salvage equal to assigned Blueberries × purchased level.',
+  libra: 'Unlocks the Purple Reactor overflow toggle at level 1. Buying Libra does not turn the toggle on.',
+  scorpio: 'Multiplies Purple Reactor conversion by 1 + purchased level ÷ 10.',
+  sagittarius: 'Unlocks the Horse Shoe Rune at level 1. Each later level adds 10% of that rune’s base levels-per-order-of-magnitude coefficient.',
+  capricorn: 'Unlocks the Horse Shoe Talisman at level 1. Each later level adds 10% of the Antiquities rune’s base levels-per-order-of-magnitude coefficient.',
+  aquarius: 'Adds one hundredth of the One Mind Octeract upgrade’s Ascension Speed exponent to Infinite Transcription at level 1. The linked calculations show where that exponent is applied.',
+  pisces: 'Grants the Platonic Beta rune on Singularity reset once purchased.'
+};
+const ambrosiaSheets = new Map();
+for (const lookupName of ambrosiaLookups) {
+  const [registry, namespace, rewardType, currency] = ambrosiaRegistries[lookupName];
+  const { group, entries } = registries.get(lookupName);
+  const regular = namespace === 'ambrosia';
+  for (const [key, effect] of entries) {
+    const id = ambrosiaCoverage[group][key];
+    const ast = registryEntry(registry, key);
+    const translated = translation[namespace].data[key];
+    const definition = effect.getSourceFile().statements.find(stmt => stmt.name?.getText() === rewardType);
+    const outputs = (definition.members ?? definition.type.members).find(item => item.name?.getText() === key)
+      .type.members.map(member => member.name.getText());
+    const name = plain(translated.name);
+    const description = (namespace === 'purpleAmbrosia' && purpleDescriptions[key]) || plain(Object.entries(translated).filter(([field]) => field === 'description'
+      || (key === 'twoMind' && field.startsWith('description'))).map(([, text]) => text).join(' '));
+    const upgrade = {
+      description, maxLevel: Number(property(ast, 'maxLevel').initializer.getText().replaceAll('_', '')),
+      outputs, effect: upgradeFormula(effect), currency,
+      cost: { ...upgradeFormula(property(ast, 'costFormula')), mode: regular ? 'next' : 'total' }
+    };
+    if (regular) {
+      const readNumber = field => Number(property(ast, field).initializer.getText().replaceAll('_', ''));
+      const redKey = property(ast, 'redAmbrosiaUpgrade')?.initializer.text;
+      const enchantment = property(ast, 'purpleAmbrosiaEnchantment').initializer;
+      const free = property(enchantment, 'freeLevels');
+      upgrade.baseCost = readNumber('costPerLevel');
+      upgrade.blueberries = readNumber('blueberryCost');
+      upgrade.ignoresExalt = property(ast, 'ignoreEXALT').initializer.kind === ts.SyntaxKind.TrueKeyword;
+      upgrade.taxmanGate = property(ast, 'unlockCriterion')?.initializer.text === 'Exalt9x1';
+      upgrade.levelSource = anchor(declarations.get('getAmbrosiaUpgradeEffectiveLevels'));
+      upgrade.blueberrySource = anchor(declarations.get('getAmbrosiaUpgradeBlueberryCost'));
+      upgrade.costRuleSource = anchor(declarations.get('getAmbrosiaUpgradeCostBetween'));
+      upgrade.prerequisites = property(ast, 'prerequisites').initializer.elements.map(item => ({
+        id: ambrosiaCoverage[group][property(item, 'upgrade').initializer.text],
+        level: Number(property(item, 'level').initializer.getText())
+      }));
+      if (redKey) upgrade.redId = ambrosiaCoverage[redRegistry.group][redKey];
+      upgrade.enchantment = {
+        type: property(enchantment, 'type').initializer.text,
+        purchaseGateSource: anchor(declarations.get('buyPurpleAmbrosiaEnchantmentLevel').body.statements[0]),
+        maxLevel: Number(property(enchantment, 'maxLevel').initializer.getText()),
+        cost: upgradeFormula(property(enchantment, 'costFormula')),
+        ...(free && { effect: upgradeFormula(free, ts.isIdentifier(free.initializer) ? declarations.get(free.initializer.text) : free.initializer) })
+      };
+    } else {
+      upgrade.costRuleSource = anchor(declarations.get(`get${namespace === 'redAmbrosia' ? 'Red' : 'Purple'}AmbrosiaUpgradeCostTNL`));
+    }
+    if (!name || !description || !Number.isFinite(upgrade.maxLevel) || !outputs.length) throw new Error(`Invalid Ambrosia details for ${key}`);
+    ambrosiaSheets.set(id, { name, upgrade, ast });
+  }
+}
 for (const key of blueRegistry.entries.keys()) {
   const binding = property(registryEntry('ambrosiaUpgrades', key), 'redAmbrosiaUpgrade');
   if (!binding) continue;
@@ -487,7 +568,12 @@ for (const [name, { group, entries }] of registries) {
     const owners = [...known.values()].filter(entry => entry.group === group && entry.aliases.includes(key));
     if (owners.length > 1) throw new Error(`Ambiguous catalog owner: ${group} ${key}`);
     const id = owners[0]?.id ?? `src-mechanic-${slug(name)}-${slug(key)}`;
-    catalogNode(group, key, id, owners[0]?.label ?? short(key.split('.').at(-1)), ast);
+    const sheet = ambrosiaSheets.get(id);
+    catalogNode(group, key, id, sheet?.name ?? owners[0]?.label ?? short(key.split('.').at(-1)), sheet?.ast ?? ast);
+    if (sheet) {
+      catalogDetails[id].upgrade = sheet.upgrade;
+      if (!base.nodes.some(entry => entry.id === id)) catalogDetails[id].note = sheet.upgrade.description;
+    }
   }
 }
 const cookieResearchAward = declarations.get('awardCubeResearchCookieUpgrade').body.statements[0];
@@ -706,6 +792,25 @@ for (const relationship of allEdges) {
   }
 }
 const excerptLicense = git('show', `${base.revision}:LICENSE`).replaceAll('\r\n', '\n').trimEnd();
+for (const { upgrade } of Object.values(catalogDetails)) {
+  if (!upgrade) continue;
+  for (const reference of [upgrade.effect.source, upgrade.cost.source, upgrade.costRuleSource,
+    upgrade.levelSource, upgrade.blueberrySource, upgrade.enchantment?.purchaseGateSource,
+    upgrade.enchantment?.cost.source, upgrade.enchantment?.effect?.source]) {
+    if (reference) includeExcerpt(reference);
+  }
+}
+for (const [id, owner] of inputLinks) {
+  const upgrade = catalogDetails[owner];
+  if (!upgrade?.upgrade) continue;
+  const effect = known.get(id);
+  const output = effect.label.split(' · ').at(-1);
+  effect.aliases = [...new Set([...effect.aliases, effect.label])];
+  effect.label = `${upgrade.label} · ${output}`;
+  effect.group = upgrade.group.replace(/upgrade$/, 'effect');
+  effect.upgradeOwner = owner;
+  effect.note = `This is one output of ${upgrade.label}. Its upgrade page shows the effect formula and purchase costs; the links below show where this output is used.`;
+}
 const redirects = Object.fromEntries([...indexed, ['player.quarksThisSingularity', 'quarks-earned-this-singularity']]
   .map(([path, target]) => [`src-state-${slug(path)}`, target]).filter(([id]) => !known.has(id)));
 const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), ambrosiaCoverage, catalog, catalogDetails, redirects, directAudit, nodes, edges, excerpts, definitions, excerptLicense };

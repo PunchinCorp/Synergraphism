@@ -170,10 +170,76 @@ async function start() {
     target.replaceChildren(...(items.length ? items : [make('li', 'None mapped in this graph.', 'empty')]));
   }
 
+  function showUpgrade(node) {
+    const panel = $('upgrade-details');
+    panel.replaceChildren();
+    const upgrade = node.upgrade;
+    panel.hidden = !upgrade;
+    if (!upgrade) return;
+    const add = (title, ...content) => {
+      const field = make('dd');
+      field.append(...content);
+      panel.append(make('dt', title), field);
+    };
+    const cite = (reference, label) => {
+      const anchor = relationshipSource(reference);
+      anchor.textContent = label;
+      return anchor;
+    };
+    const formula = ({ code, source }, label) => {
+      const block = make('pre', '', 'upgrade-formula');
+      block.append(make('code', code));
+      return [block, cite(source, label)];
+    };
+    const { effect, cost, currency, enchantment } = upgrade;
+    const regular = cost.mode === 'next';
+    const level = effect.params[0];
+    const outputs = upgrade.outputs.map(key => key.replace(/([a-z])([A-Z])/g, '$1 $2')).join(', ');
+    const inputs = [`${level} is the ${regular ? 'effective' : 'purchased'} level.`];
+    if (effect.params.includes('key')) inputs.push(`The key selects an output: ${upgrade.outputs.join(', ')}.`);
+    else inputs.push(`Output${upgrade.outputs.length === 1 ? '' : 's'}: ${outputs}.`);
+    add('Effect formula', make('p', inputs.join(' ')), ...formula(effect, 'Effect source'));
+    const price = regular
+      ? `Cost in ${currency} for the next bought level. ${cost.params[0]} = current bought level; ${cost.params[1]} = ${upgrade.baseCost}. For multiple levels, add the cost at each intervening level, starting at the current level.`
+      : `Total ${currency} spent to reach ${cost.params[0]} bought levels from zero. To buy one more level, subtract the current total from the total at the next level.`;
+    add('Purchase cost', make('p', `Maximum purchased level: ${upgrade.maxLevel}. ${price}`),
+      ...formula(cost, 'Cost formula source'), ' · ', cite(upgrade.costRuleSource, 'Purchase calculation'));
+    if (!regular) return;
+    const free = enchantment.type === 'freeLevels';
+    const effective = make('p', 'Effective level = purchased level + Red free levels + Purple free levels. ');
+    effective.append(upgrade.redId ? 'Red free levels come from ' : 'This upgrade has no Red free levels. ');
+    if (upgrade.redId) effective.append(link(graph.byId.get(upgrade.redId)), '. ');
+    effective.append(free ? 'Purple free levels apply only while the upgrade is active (at least one level bought and not suppressed). ' : 'This enchantment does not add levels. ');
+    effective.append(upgrade.ignoresExalt ? 'No Ambrosia Upgrades and Sadistic Prequel do not suppress this upgrade. ' : 'Effective level is zero during No Ambrosia Upgrades and Sadistic Prequel. ');
+    if (upgrade.taxmanGate) effective.append('Requires at least one Taxman’s Last Stand completion. ');
+    add('Effective levels', effective, cite(upgrade.levelSource, 'Level calculation'));
+    if (upgrade.prerequisites.length) {
+      const list = make('ul');
+      for (const { id, level: required } of upgrade.prerequisites) {
+        const item = make('li');
+        item.append(link(graph.byId.get(id)), ` — ${required} purchased levels`);
+        list.append(item);
+      }
+      add('Prerequisites', list);
+    }
+    add('Blueberries', make('p', free ? `First level costs ${upgrade.blueberries} Blueberries; no further Blueberry charge for additional levels.`
+      : `First level costs max(0, ${upgrade.blueberries} − enchantment level) Blueberries; no further Blueberry charge for additional levels.`),
+      cite(upgrade.blueberrySource, 'Blueberry cost source'));
+    const gate = make('p', 'Buying enchantment levels requires one Taxman’s Last Stand completion. ');
+    gate.append(cite(enchantment.purchaseGateSource, 'Unlock requirement source'));
+    const enchantmentParts = [gate, make('p', `${free ? 'Adds free levels' : 'Reduces the Blueberry charge'}. Maximum enchantment level: ${enchantment.maxLevel}. The formula below is total Purple Ambrosia investment at ${enchantment.cost.params[0]} enchantment levels; the next level costs the difference between totals.`),
+      ...formula(enchantment.cost, 'Enchantment cost source')];
+    if (free) enchantmentParts.push(make('p', `${enchantment.effect.params[0]} = enchantment level. Free levels:`), ...formula(enchantment.effect, 'Free-level definition'));
+    add('Purple enchantment', ...enchantmentParts);
+  }
+
   function showDetails(id) {
     const { description, effects, sourceMapped } = graph.describe(id);
-    $('summary').textContent = description;
-    const { registrySource, unusedSource } = graph.byId.get(id);
+    const node = graph.byId.get(id);
+    const { registrySource, unusedSource, upgradeOwner, upgrade } = node;
+    $('summary').textContent = upgrade?.description ?? description;
+    if (upgrade && description !== upgrade.description && !description.startsWith('Game definition for ')) $('summary').append(make('p', description));
+    showUpgrade(node);
     for (const [reference, label] of [[registrySource, 'Game definition'], [unusedSource, 'Audit evidence']]) {
       if (!reference) continue;
       const source = relationshipSource(reference);
@@ -182,11 +248,11 @@ async function start() {
     }
     const origin = $('effect-origin');
     origin.replaceChildren();
-    const parent = graph.byId.get(id).group === 'Source effect'
-      ? graph.incoming.get(id).find(edge => edge.kind === 'reads')
-      : undefined;
+    const parent = upgradeOwner ?? (node.group === 'Source effect'
+      ? graph.incoming.get(id).find(edge => edge.kind === 'reads')?.from
+      : undefined);
     origin.hidden = !parent;
-    if (parent) origin.append('Part of: ', link(graph.byId.get(parent.from)));
+    if (parent) origin.append('Part of: ', link(graph.byId.get(parent)));
     const label = sourceMapped ? 'Where the source uses it' : effects.some(edge => edge.kind === 'source') ? 'Effects and source references' : 'What it affects';
     $('effects-label').textContent = label;
     $('outgoing-title').textContent = label;
