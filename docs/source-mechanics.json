@@ -242,6 +242,62 @@
       "pisces": "src-mechanic-get-purple-ambrosia-upgrade-effects-pisces"
     }
   },
+  "singularityPerks": {
+    "welcometoSingularity": "singularity-perk-welcometo-singularity",
+    "unlimitedGrowth": "singularity-perk-unlimited-growth",
+    "goldenCoins": "singularity-perk-golden-coins",
+    "xyz": "singularity-perk-xyz",
+    "generousOrbs": "singularity-perk-generous-orbs",
+    "researchDummies": "singularity-perk-research-dummies",
+    "recycledContent": "singularity-perk-recycled-content",
+    "antGodsCornucopia": "singularity-perk-ant-gods-cornucopia",
+    "bringToLife": "singularity-perk-bring-to-life",
+    "tokenInheritance": "singularity-perk-token-inheritance",
+    "sweepomatic": "singularity-perk-sweepomatic",
+    "superStart": "singularity-perk-super-start",
+    "invigoratedSpirits": "singularity-perk-invigorated-spirits",
+    "eloBonus": "singularity-perk-elo-bonus",
+    "notSoChallenging": "singularity-perk-not-so-challenging",
+    "automationUpgrades": "singularity-perk-automation-upgrades",
+    "evenMoreQuarks": "singularity-perk-even-more-quarks",
+    "potionAutogenerator": "singularity-perk-potion-autogenerator",
+    "persistentGlobalResets": "singularity-perk-persistent-global-resets",
+    "forTheLoveOfTheAntGod": "singularity-perk-for-the-love-of-the-ant-god",
+    "itAllAddsUp": "src-add-code-singularity-perk-bonus",
+    "automagicalRunes": "singularity-perk-automagical-runes",
+    "firstClearTokens": "singularity-perk-first-clear-tokens",
+    "derpSmithsCornucopia": "singularity-perk-derp-smiths-cornucopia",
+    "eternalAscensions": "singularity-perk-eternal-ascensions",
+    "exaltedAchievements": "singularity-perk-exalted-achievements",
+    "coolQOLCubes": "singularity-perk-cool-qol-cubes",
+    "infiniteRecycling": "singularity-perk-infinite-recycling",
+    "irishAnt": "singularity-perk-irish-ant",
+    "bonusTokens": "singularity-perk-bonus-tokens",
+    "immaculateAlchemy": "singularity-perk-immaculate-alchemy",
+    "overclocked": "singularity-perk-overclocked",
+    "wowCubeAutomatedShipping": "singularity-perk-wow-cube-automated-shipping",
+    "platonicClones": "singularity-perk-platonic-clones",
+    "congealedblueberries": "singularity-perk-congealedblueberries",
+    "lastClearTokens": "singularity-perk-last-clear-tokens",
+    "recyclistsDesktop": "singularity-perk-recyclists-desktop",
+    "goldenRevolution": "singularity-perk-golden-revolution",
+    "goldenRevolution2": "singularity-perk-golden-revolution2",
+    "goldenRevolution3": "singularity-perk-golden-revolution3",
+    "irishAnt2": "singularity-perk-irish-ant2",
+    "platSigma": "singularity-perk-plat-sigma",
+    "primalPower": "singularity-perk-primal-power",
+    "midasMilleniumAgedGold": "singularity-perk-midas-millenium-aged-gold",
+    "goldenRevolution4": "singularity-perk-golden-revolution4",
+    "octeractMetagenesis": "singularity-perk-octeract-metagenesis",
+    "skrauQ": "singularity-perk-skrau-q",
+    "demeterHarvest": "singularity-perk-demeter-harvest",
+    "permanentBenefaction": "singularity-perk-permanent-benefaction",
+    "infiniteShopUpgrades": "singularity-perk-infinite-shop-upgrades",
+    "taxReduction": "singularity-perk-tax-reduction",
+    "irishAnt3": "singularity-perk-irish-ant3",
+    "efficientBlueberries": "singularity-perk-efficient-blueberries",
+    "reactorSpeedup": "singularity-perk-reactor-speedup"
+  },
   "catalog": {
     "Research": {
       "researches[1]": "research-1",
@@ -20292,6 +20348,600 @@
       "aliases": [
         "purpleHoneyLuck",
         "Purple Honey Luck"
+      ]
+    },
+    "singularity-perk-welcometo-singularity": {
+      "label": "Welcome to Singularity!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3062-L3069",
+      "aliases": [
+        "welcometoSingularity",
+        "Welcome to Singularity!",
+        "singularity.perks.welcometoSingularity.name"
+      ]
+    },
+    "singularity-perk-unlimited-growth": {
+      "label": "Unlimited Growth",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3070-L3079",
+      "aliases": [
+        "unlimitedGrowth",
+        "Unlimited Growth",
+        "singularity.perks.unlimitedGrowth.name"
+      ]
+    },
+    "singularity-perk-golden-coins": {
+      "label": "Golden Coins",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3080-L3093",
+      "aliases": [
+        "goldenCoins",
+        "Golden Coins",
+        "singularity.perks.goldenCoins.name"
+      ]
+    },
+    "singularity-perk-xyz": {
+      "label": "XYZ: Xtra dailY rewardZ",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 20, 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3094-L3107",
+      "aliases": [
+        "xyz",
+        "XYZ: Xtra dailY rewardZ",
+        "singularity.perks.xyz.name"
+      ]
+    },
+    "singularity-perk-generous-orbs": {
+      "label": "Generous Orbs",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 5, 10, 25, 50, 100, 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3108-L3117",
+      "aliases": [
+        "generousOrbs",
+        "Generous Orbs",
+        "singularity.perks.generousOrbs.name"
+      ]
+    },
+    "singularity-perk-research-dummies": {
+      "label": "Research for Dummies",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 11. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3118-L3129",
+      "aliases": [
+        "researchDummies",
+        "Research for Dummies",
+        "singularity.perks.researchDummies.name"
+      ]
+    },
+    "singularity-perk-recycled-content": {
+      "label": "... Recycled Content?",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 2, 3, 4, 5, 6, 7, 8, 9, 10. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3130-L3140",
+      "aliases": [
+        "recycledContent",
+        "... Recycled Content?",
+        "singularity.perks.recycledContent.name"
+      ]
+    },
+    "singularity-perk-ant-gods-cornucopia": {
+      "label": "Ant God's Cornucopia",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 30, 70, 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3141-L3156",
+      "aliases": [
+        "antGodsCornucopia",
+        "Ant God's Cornucopia",
+        "singularity.perks.antGodsCornucopia.name"
+      ]
+    },
+    "singularity-perk-bring-to-life": {
+      "label": "Bring to Life",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 9, 25, 49, 81, 121, 169, 196, 225, 256, 289. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3157-L3172",
+      "aliases": [
+        "bringToLife",
+        "Bring to Life",
+        "singularity.perks.bringToLife.name"
+      ]
+    },
+    "singularity-perk-token-inheritance": {
+      "label": "Token Inheritance",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 5, 10, 17, 26, 37, 50, 65, 82, 101, 220, 240, 260, 270, 277. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3173-L3187",
+      "aliases": [
+        "tokenInheritance",
+        "Token Inheritance",
+        "singularity.perks.tokenInheritance.name"
+      ]
+    },
+    "singularity-perk-sweepomatic": {
+      "label": "Automatic Sweep-o-matic Mk.2",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 101. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3188-L3199",
+      "aliases": [
+        "sweepomatic",
+        "Automatic Sweep-o-matic Mk.2",
+        "singularity.perks.sweepomatic.name"
+      ]
+    },
+    "singularity-perk-super-start": {
+      "label": "Super Start",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 3, 4, 7, 15. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3200-L3217",
+      "aliases": [
+        "superStart",
+        "Super Start",
+        "singularity.perks.superStart.name"
+      ]
+    },
+    "singularity-perk-invigorated-spirits": {
+      "label": "Invigorated Spirits!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 10, 26, 50, 82, 122, 170, 197, 226, 257, 290. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3218-L3237",
+      "aliases": [
+        "invigoratedSpirits",
+        "Invigorated Spirits!",
+        "singularity.perks.invigoratedSpirits.name"
+      ]
+    },
+    "singularity-perk-elo-bonus": {
+      "label": "Advanced... Cheating Tactics?",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 3. Higher tiers: 11, 27, 51, 83, 123, 171, 198, 227, 258, 291. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3238-L3253",
+      "aliases": [
+        "eloBonus",
+        "Advanced... Cheating Tactics?",
+        "singularity.perks.eloBonus.name"
+      ]
+    },
+    "singularity-perk-not-so-challenging": {
+      "label": "Not So Challenging",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 4. Higher tiers: 7, 10, 15, 20. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3254-L3271",
+      "aliases": [
+        "notSoChallenging",
+        "Not So Challenging",
+        "singularity.perks.notSoChallenging.name"
+      ]
+    },
+    "singularity-perk-automation-upgrades": {
+      "label": "Automation Upgrades",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 5. Higher tiers: 10, 15, 25, 30, 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3272-L3291",
+      "aliases": [
+        "automationUpgrades",
+        "Automation Upgrades",
+        "singularity.perks.automationUpgrades.name"
+      ]
+    },
+    "singularity-perk-even-more-quarks": {
+      "label": "Even More Quarks",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 5. Higher tiers: 7, 10, 20, 35, 50, 65, 80, 90, 100, 121, 144, 150, 160, 166, 169, 170, 175, 180, 190, 196, 200, 201, 202, 203, 204, 205, 210, 213, 216, 219, 225, 228, 231, 234, 237, 240, 244, 248, 252, 256, 260, 264, 268, 272, 276, 280, 284, 288, 290. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3292-L3314",
+      "aliases": [
+        "evenMoreQuarks",
+        "Even More Quarks",
+        "singularity.perks.evenMoreQuarks.name"
+      ]
+    },
+    "singularity-perk-potion-autogenerator": {
+      "label": "Potion Autogenerator",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 6. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3315-L3322",
+      "aliases": [
+        "potionAutogenerator",
+        "Potion Autogenerator",
+        "singularity.perks.potionAutogenerator.name"
+      ]
+    },
+    "singularity-perk-persistent-global-resets": {
+      "label": "Soulbound Global Resets",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 8. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3323-L3330",
+      "aliases": [
+        "persistentGlobalResets",
+        "Soulbound Global Resets",
+        "singularity.perks.persistentGlobalResets.name"
+      ]
+    },
+    "singularity-perk-for-the-love-of-the-ant-god": {
+      "label": "For the love of (the Ant) God!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 10. Higher tiers: 15, 20. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3331-L3344",
+      "aliases": [
+        "forTheLoveOfTheAntGod",
+        "For the love of (the Ant) God!",
+        "singularity.perks.forTheLoveOfTheAntGod.name"
+      ]
+    },
+    "src-add-code-singularity-perk-bonus": {
+      "label": "It all adds up",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 10. Higher tiers: 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 235, 240. Each tier makes the Add special action refill faster, reduces rewards per use, and increases the time it can bank. The tier is based on the highest Singularity reached, not the current run.",
+      "registrySource": "singularity.ts#L3345-L3377",
+      "aliases": [
+        "addCodeSingularityPerkBonus",
+        "Add Code Singularity Perk Bonus",
+        "itAllAddsUp",
+        "singularity.perks.itAllAddsUp.name"
+      ]
+    },
+    "singularity-perk-automagical-runes": {
+      "label": "Automagical Runes",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 15. Higher tiers: 30, 40, 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3378-L3393",
+      "aliases": [
+        "automagicalRunes",
+        "Automagical Runes",
+        "singularity.perks.automagicalRunes.name"
+      ]
+    },
+    "singularity-perk-first-clear-tokens": {
+      "label": "First to the Slaughter",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 16. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3394-L3401",
+      "aliases": [
+        "firstClearTokens",
+        "First to the Slaughter",
+        "singularity.perks.firstClearTokens.name"
+      ]
+    },
+    "singularity-perk-derp-smiths-cornucopia": {
+      "label": "Derpsmith's Cornucopia",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 18. Higher tiers: 38, 58, 78, 88, 98, 118, 148, 178, 188, 198, 208, 218, 228, 238, 248. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3402-L3434",
+      "aliases": [
+        "derpSmithsCornucopia",
+        "Derpsmith's Cornucopia",
+        "singularity.perks.derpSmithsCornucopia.name"
+      ]
+    },
+    "singularity-perk-eternal-ascensions": {
+      "label": "Eternal Ascensions",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 25. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3435-L3442",
+      "aliases": [
+        "eternalAscensions",
+        "Eternal Ascensions",
+        "singularity.perks.eternalAscensions.name"
+      ]
+    },
+    "singularity-perk-exalted-achievements": {
+      "label": "Exalt Vault",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 25. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3443-L3450",
+      "aliases": [
+        "exaltedAchievements",
+        "Exalt Vault",
+        "singularity.perks.exaltedAchievements.name"
+      ]
+    },
+    "singularity-perk-cool-qol-cubes": {
+      "label": "Cool QoL Cubes",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 10. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3451-L3458",
+      "aliases": [
+        "coolQOLCubes",
+        "Cool QoL Cubes",
+        "singularity.perks.coolQOLCubes.name"
+      ]
+    },
+    "singularity-perk-infinite-recycling": {
+      "label": "Infinite Recycling",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 30. Higher tiers: 40, 61, 81, 111, 131, 161, 191, 236, 260. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3459-L3474",
+      "aliases": [
+        "infiniteRecycling",
+        "Infinite Recycling",
+        "singularity.perks.infiniteRecycling.name"
+      ]
+    },
+    "singularity-perk-irish-ant": {
+      "label": "Irish Ants",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 35. Higher tiers: 42, 49, 56, 63, 70, 77, 135, 142, 149, 156, 163, 170, 177. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3475-L3492",
+      "aliases": [
+        "irishAnt",
+        "Irish Ants",
+        "singularity.perks.irishAnt.name"
+      ]
+    },
+    "singularity-perk-bonus-tokens": {
+      "label": "More Tokens!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 41. Higher tiers: 58, 113, 163, 229. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3493-L3507",
+      "aliases": [
+        "bonusTokens",
+        "More Tokens!",
+        "singularity.perks.bonusTokens.name"
+      ]
+    },
+    "singularity-perk-immaculate-alchemy": {
+      "label": "Immaculate Alchemy",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3508-L3518",
+      "aliases": [
+        "immaculateAlchemy",
+        "Immaculate Alchemy",
+        "singularity.perks.immaculateAlchemy.name"
+      ]
+    },
+    "singularity-perk-overclocked": {
+      "label": "Overclocked",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. Higher tiers: 60, 75, 100, 125, 150, 175, 200, 225, 250. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3519-L3532",
+      "aliases": [
+        "overclocked",
+        "Overclocked",
+        "singularity.perks.overclocked.name"
+      ]
+    },
+    "singularity-perk-wow-cube-automated-shipping": {
+      "label": "Wow! Cube Automated Shipping",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3533-L3542",
+      "aliases": [
+        "wowCubeAutomatedShipping",
+        "Wow! Cube Automated Shipping",
+        "singularity.perks.wowCubeAutomatedShipping.name"
+      ]
+    },
+    "singularity-perk-platonic-clones": {
+      "label": "Clones of Platonic Clicking at Your Desktop",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3543-L3550",
+      "aliases": [
+        "platonicClones",
+        "Clones of Platonic Clicking at Your Desktop",
+        "singularity.perks.platonicClones.name"
+      ]
+    },
+    "singularity-perk-congealedblueberries": {
+      "label": "Congealed Blueberries",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 64. Higher tiers: 128, 192, 256, 270. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3551-L3565",
+      "aliases": [
+        "congealedblueberries",
+        "Congealed Blueberries",
+        "singularity.perks.congealedblueberries.name"
+      ]
+    },
+    "singularity-perk-last-clear-tokens": {
+      "label": "The Blessing of Finality, Corruptions",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 69. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3566-L3573",
+      "aliases": [
+        "lastClearTokens",
+        "The Blessing of Finality, Corruptions",
+        "singularity.perks.lastClearTokens.name"
+      ]
+    },
+    "singularity-perk-recyclists-desktop": {
+      "label": "Recyclists Clicking at Your Desktop",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 75. Higher tiers: 85, 105, 125, 155, 185, 215, 245, 260, 275. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3574-L3589",
+      "aliases": [
+        "recyclistsDesktop",
+        "Recyclists Clicking at Your Desktop",
+        "singularity.perks.recyclistsDesktop.name"
+      ]
+    },
+    "singularity-perk-golden-revolution": {
+      "label": "Golden Revolution",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3590-L3599",
+      "aliases": [
+        "goldenRevolution",
+        "Golden Revolution",
+        "singularity.perks.goldenRevolution.name"
+      ]
+    },
+    "singularity-perk-golden-revolution2": {
+      "label": "Golden Revolution II",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3600-L3609",
+      "aliases": [
+        "goldenRevolution2",
+        "Golden Revolution II",
+        "singularity.perks.goldenRevolutionII.name"
+      ]
+    },
+    "singularity-perk-golden-revolution3": {
+      "label": "Golden Revolution III",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3610-L3619",
+      "aliases": [
+        "goldenRevolution3",
+        "Golden Revolution III",
+        "singularity.perks.goldenRevolutionIII.name"
+      ]
+    },
+    "singularity-perk-irish-ant2": {
+      "label": "Irish Ants II: Electric Boogaloo",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. Higher tiers: 150, 200, 225, 250, 255, 260, 265, 269, 272. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3620-L3635",
+      "aliases": [
+        "irishAnt2",
+        "Irish Ants II: Electric Boogaloo",
+        "singularity.perks.irishAnt2.name"
+      ]
+    },
+    "singularity-perk-plat-sigma": {
+      "label": "PL-AT Σ",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 125. Higher tiers: 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3636-L3653",
+      "aliases": [
+        "platSigma",
+        "PL-AT Σ",
+        "singularity.perks.platSigma.name"
+      ]
+    },
+    "singularity-perk-primal-power": {
+      "label": "Primal Power!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 131. Higher tiers: 269. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3654-L3665",
+      "aliases": [
+        "primalPower",
+        "Primal Power!",
+        "singularity.perks.primalPower.name"
+      ]
+    },
+    "singularity-perk-midas-millenium-aged-gold": {
+      "label": "Midas' Millennium-Aged Gold",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 150. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3666-L3673",
+      "aliases": [
+        "midasMilleniumAgedGold",
+        "Midas' Millennium-Aged Gold",
+        "singularity.perks.midasMilleniumAgedGold.name"
+      ]
+    },
+    "singularity-perk-golden-revolution4": {
+      "label": "Golden Revolution IV",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 160. Higher tiers: 173, 185, 194, 204, 210, 219, 229, 240, 249. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3674-L3691",
+      "aliases": [
+        "goldenRevolution4",
+        "Golden Revolution IV",
+        "singularity.perks.goldenRevolution4.name"
+      ]
+    },
+    "singularity-perk-octeract-metagenesis": {
+      "label": "Octeract Metagenesis",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 200. Higher tiers: 205. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3692-L3703",
+      "aliases": [
+        "octeractMetagenesis",
+        "Octeract Metagenesis",
+        "singularity.perks.octeractMetagenesis.name"
+      ]
+    },
+    "singularity-perk-skrau-q": {
+      "label": "skrauQ",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3704-L3714",
+      "aliases": [
+        "skrauQ",
+        "singularity.perks.skrauQ.name"
+      ]
+    },
+    "singularity-perk-demeter-harvest": {
+      "label": "Demeter's Harvest",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 230. Higher tiers: 245, 260, 275, 290. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3715-L3730",
+      "aliases": [
+        "demeterHarvest",
+        "Demeter's Harvest",
+        "singularity.perks.demeterHarvest.name"
+      ]
+    },
+    "singularity-perk-permanent-benefaction": {
+      "label": "Permanent Benefaction",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 244. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3731-L3738",
+      "aliases": [
+        "permanentBenefaction",
+        "Permanent Benefaction",
+        "singularity.perks.permanentBenefaction.name"
+      ]
+    },
+    "singularity-perk-infinite-shop-upgrades": {
+      "label": "Orange Infinity Shop Voucher",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 250. Higher tiers: 280. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3739-L3756",
+      "aliases": [
+        "infiniteShopUpgrades",
+        "Orange Infinity Shop Voucher",
+        "singularity.perks.infiniteShopUpgrades.name"
+      ]
+    },
+    "singularity-perk-tax-reduction": {
+      "label": "Accountants Clicking at Your Desktop",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 281. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3757-L3766",
+      "aliases": [
+        "taxReduction",
+        "Accountants Clicking at Your Desktop",
+        "singularity.perks.taxReduction.name"
+      ]
+    },
+    "singularity-perk-irish-ant3": {
+      "label": "Irish Ants III",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 285. Higher tiers: 293. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3767-L3782",
+      "aliases": [
+        "irishAnt3",
+        "Irish Ants III",
+        "singularity.perks.irishAnt3.name"
+      ]
+    },
+    "singularity-perk-efficient-blueberries": {
+      "label": "Efficient Blueberries",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 283. Higher tiers: 289. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3783-L3798",
+      "aliases": [
+        "efficientBlueberries",
+        "Efficient Blueberries",
+        "singularity.perks.efficientBlueberries.name"
+      ]
+    },
+    "singularity-perk-reactor-speedup": {
+      "label": "282+ Years of Work Experience",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 282. Higher tiers: 284, 286, 288, 290, 292, 294, 296, 298, 300. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "registrySource": "singularity.ts#L3799-L3814",
+      "aliases": [
+        "reactorSpeedup",
+        "282+ Years of Work Experience",
+        "singularity.perks.reactorSpeedup.name"
       ]
     }
   },
@@ -41354,6 +42004,483 @@
         "calculateSingularityDebuff",
         "singularity.ts"
       ]
+    },
+    {
+      "id": "singularity-perk-welcometo-singularity",
+      "label": "Welcome to Singularity!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "welcometoSingularity"
+      ]
+    },
+    {
+      "id": "singularity-perk-unlimited-growth",
+      "label": "Unlimited Growth",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "unlimitedGrowth"
+      ]
+    },
+    {
+      "id": "singularity-perk-golden-coins",
+      "label": "Golden Coins",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "goldenCoins"
+      ]
+    },
+    {
+      "id": "singularity-perk-xyz",
+      "label": "XYZ: Xtra dailY rewardZ",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 20, 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "xyz"
+      ]
+    },
+    {
+      "id": "singularity-perk-generous-orbs",
+      "label": "Generous Orbs",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 5, 10, 25, 50, 100, 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "generousOrbs"
+      ]
+    },
+    {
+      "id": "singularity-perk-research-dummies",
+      "label": "Research for Dummies",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 11. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "researchDummies"
+      ]
+    },
+    {
+      "id": "singularity-perk-recycled-content",
+      "label": "... Recycled Content?",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 2, 3, 4, 5, 6, 7, 8, 9, 10. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "recycledContent"
+      ]
+    },
+    {
+      "id": "singularity-perk-ant-gods-cornucopia",
+      "label": "Ant God's Cornucopia",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 30, 70, 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "antGodsCornucopia"
+      ]
+    },
+    {
+      "id": "singularity-perk-bring-to-life",
+      "label": "Bring to Life",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 1. Higher tiers: 9, 25, 49, 81, 121, 169, 196, 225, 256, 289. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "bringToLife"
+      ]
+    },
+    {
+      "id": "singularity-perk-token-inheritance",
+      "label": "Token Inheritance",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 5, 10, 17, 26, 37, 50, 65, 82, 101, 220, 240, 260, 270, 277. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "tokenInheritance"
+      ]
+    },
+    {
+      "id": "singularity-perk-sweepomatic",
+      "label": "Automatic Sweep-o-matic Mk.2",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 101. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "sweepomatic"
+      ]
+    },
+    {
+      "id": "singularity-perk-super-start",
+      "label": "Super Start",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 3, 4, 7, 15. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "superStart"
+      ]
+    },
+    {
+      "id": "singularity-perk-invigorated-spirits",
+      "label": "Invigorated Spirits!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 2. Higher tiers: 10, 26, 50, 82, 122, 170, 197, 226, 257, 290. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "invigoratedSpirits"
+      ]
+    },
+    {
+      "id": "singularity-perk-elo-bonus",
+      "label": "Advanced... Cheating Tactics?",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 3. Higher tiers: 11, 27, 51, 83, 123, 171, 198, 227, 258, 291. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "eloBonus"
+      ]
+    },
+    {
+      "id": "singularity-perk-not-so-challenging",
+      "label": "Not So Challenging",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 4. Higher tiers: 7, 10, 15, 20. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "notSoChallenging"
+      ]
+    },
+    {
+      "id": "singularity-perk-automation-upgrades",
+      "label": "Automation Upgrades",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 5. Higher tiers: 10, 15, 25, 30, 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "automationUpgrades"
+      ]
+    },
+    {
+      "id": "singularity-perk-even-more-quarks",
+      "label": "Even More Quarks",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 5. Higher tiers: 7, 10, 20, 35, 50, 65, 80, 90, 100, 121, 144, 150, 160, 166, 169, 170, 175, 180, 190, 196, 200, 201, 202, 203, 204, 205, 210, 213, 216, 219, 225, 228, 231, 234, 237, 240, 244, 248, 252, 256, 260, 264, 268, 272, 276, 280, 284, 288, 290. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "evenMoreQuarks"
+      ]
+    },
+    {
+      "id": "singularity-perk-potion-autogenerator",
+      "label": "Potion Autogenerator",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 6. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "potionAutogenerator"
+      ]
+    },
+    {
+      "id": "singularity-perk-persistent-global-resets",
+      "label": "Soulbound Global Resets",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 8. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "persistentGlobalResets"
+      ]
+    },
+    {
+      "id": "singularity-perk-for-the-love-of-the-ant-god",
+      "label": "For the love of (the Ant) God!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 10. Higher tiers: 15, 20. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "forTheLoveOfTheAntGod"
+      ]
+    },
+    {
+      "id": "singularity-perk-automagical-runes",
+      "label": "Automagical Runes",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 15. Higher tiers: 30, 40, 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "automagicalRunes"
+      ]
+    },
+    {
+      "id": "singularity-perk-first-clear-tokens",
+      "label": "First to the Slaughter",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 16. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "firstClearTokens"
+      ]
+    },
+    {
+      "id": "singularity-perk-derp-smiths-cornucopia",
+      "label": "Derpsmith's Cornucopia",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 18. Higher tiers: 38, 58, 78, 88, 98, 118, 148, 178, 188, 198, 208, 218, 228, 238, 248. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "derpSmithsCornucopia"
+      ]
+    },
+    {
+      "id": "singularity-perk-eternal-ascensions",
+      "label": "Eternal Ascensions",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 25. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "eternalAscensions"
+      ]
+    },
+    {
+      "id": "singularity-perk-exalted-achievements",
+      "label": "Exalt Vault",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 25. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "exaltedAchievements"
+      ]
+    },
+    {
+      "id": "singularity-perk-cool-qol-cubes",
+      "label": "Cool QoL Cubes",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 10. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "coolQOLCubes"
+      ]
+    },
+    {
+      "id": "singularity-perk-infinite-recycling",
+      "label": "Infinite Recycling",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 30. Higher tiers: 40, 61, 81, 111, 131, 161, 191, 236, 260. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "infiniteRecycling"
+      ]
+    },
+    {
+      "id": "singularity-perk-irish-ant",
+      "label": "Irish Ants",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 35. Higher tiers: 42, 49, 56, 63, 70, 77, 135, 142, 149, 156, 163, 170, 177. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "irishAnt"
+      ]
+    },
+    {
+      "id": "singularity-perk-bonus-tokens",
+      "label": "More Tokens!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 41. Higher tiers: 58, 113, 163, 229. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "bonusTokens"
+      ]
+    },
+    {
+      "id": "singularity-perk-immaculate-alchemy",
+      "label": "Immaculate Alchemy",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "immaculateAlchemy"
+      ]
+    },
+    {
+      "id": "singularity-perk-overclocked",
+      "label": "Overclocked",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. Higher tiers: 60, 75, 100, 125, 150, 175, 200, 225, 250. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "overclocked"
+      ]
+    },
+    {
+      "id": "singularity-perk-wow-cube-automated-shipping",
+      "label": "Wow! Cube Automated Shipping",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "wowCubeAutomatedShipping"
+      ]
+    },
+    {
+      "id": "singularity-perk-platonic-clones",
+      "label": "Clones of Platonic Clicking at Your Desktop",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 50. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "platonicClones"
+      ]
+    },
+    {
+      "id": "singularity-perk-congealedblueberries",
+      "label": "Congealed Blueberries",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 64. Higher tiers: 128, 192, 256, 270. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "congealedblueberries"
+      ]
+    },
+    {
+      "id": "singularity-perk-last-clear-tokens",
+      "label": "The Blessing of Finality, Corruptions",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 69. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "lastClearTokens"
+      ]
+    },
+    {
+      "id": "singularity-perk-recyclists-desktop",
+      "label": "Recyclists Clicking at Your Desktop",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 75. Higher tiers: 85, 105, 125, 155, 185, 215, 245, 260, 275. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "recyclistsDesktop"
+      ]
+    },
+    {
+      "id": "singularity-perk-golden-revolution",
+      "label": "Golden Revolution",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "goldenRevolution"
+      ]
+    },
+    {
+      "id": "singularity-perk-golden-revolution2",
+      "label": "Golden Revolution II",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "goldenRevolution2"
+      ]
+    },
+    {
+      "id": "singularity-perk-golden-revolution3",
+      "label": "Golden Revolution III",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "goldenRevolution3"
+      ]
+    },
+    {
+      "id": "singularity-perk-irish-ant2",
+      "label": "Irish Ants II: Electric Boogaloo",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 100. Higher tiers: 150, 200, 225, 250, 255, 260, 265, 269, 272. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "irishAnt2"
+      ]
+    },
+    {
+      "id": "singularity-perk-plat-sigma",
+      "label": "PL-AT Σ",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 125. Higher tiers: 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "platSigma"
+      ]
+    },
+    {
+      "id": "singularity-perk-primal-power",
+      "label": "Primal Power!",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 131. Higher tiers: 269. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "primalPower"
+      ]
+    },
+    {
+      "id": "singularity-perk-midas-millenium-aged-gold",
+      "label": "Midas' Millennium-Aged Gold",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 150. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "midasMilleniumAgedGold"
+      ]
+    },
+    {
+      "id": "singularity-perk-golden-revolution4",
+      "label": "Golden Revolution IV",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 160. Higher tiers: 173, 185, 194, 204, 210, 219, 229, 240, 249. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "goldenRevolution4"
+      ]
+    },
+    {
+      "id": "singularity-perk-octeract-metagenesis",
+      "label": "Octeract Metagenesis",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 200. Higher tiers: 205. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "octeractMetagenesis"
+      ]
+    },
+    {
+      "id": "singularity-perk-skrau-q",
+      "label": "skrauQ",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 200. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "skrauQ"
+      ]
+    },
+    {
+      "id": "singularity-perk-demeter-harvest",
+      "label": "Demeter's Harvest",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 230. Higher tiers: 245, 260, 275, 290. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "demeterHarvest"
+      ]
+    },
+    {
+      "id": "singularity-perk-permanent-benefaction",
+      "label": "Permanent Benefaction",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 244. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "permanentBenefaction"
+      ]
+    },
+    {
+      "id": "singularity-perk-infinite-shop-upgrades",
+      "label": "Orange Infinity Shop Voucher",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 250. Higher tiers: 280. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "infiniteShopUpgrades"
+      ]
+    },
+    {
+      "id": "singularity-perk-tax-reduction",
+      "label": "Accountants Clicking at Your Desktop",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 281. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "taxReduction"
+      ]
+    },
+    {
+      "id": "singularity-perk-irish-ant3",
+      "label": "Irish Ants III",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 285. Higher tiers: 293. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "irishAnt3"
+      ]
+    },
+    {
+      "id": "singularity-perk-efficient-blueberries",
+      "label": "Efficient Blueberries",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 283. Higher tiers: 289. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "efficientBlueberries"
+      ]
+    },
+    {
+      "id": "singularity-perk-reactor-speedup",
+      "label": "282+ Years of Work Experience",
+      "group": "Singularity perk",
+      "note": "Unlocks at highest Singularity 282. Higher tiers: 284, 286, 288, 290, 292, 294, 296, 298, 300. These are the in-game perk milestones; downstream effects are not mapped on this entry.",
+      "aliases": [
+        "reactorSpeedup"
+      ]
     }
   ],
   "edges": [
@@ -45142,8 +46269,10 @@
       "from": "src-add-code-singularity-perk-bonus",
       "to": "src-add-code-bonuses",
       "kind": "factor",
-      "note": "addCodeSingularityPerkBonus()",
-      "source": "ImportExport.ts#L952"
+      "note": "Divides the Quark reward and Calculator timer rewards per Add use.",
+      "source": "ImportExport.ts#L952",
+      "figures": "Divide by 1 + 0.2 × T, where T is the number of unlocked perk tiers. At Singularity 10 the divisor is 1.2; at Singularity 240 it is 4.",
+      "formulaSource": "ImportExport.ts#L872-L902"
     },
     {
       "from": "src-mechanic-get-shop-upgrade-effects-calculator",
@@ -45327,8 +46456,10 @@
       "from": "src-add-code-singularity-perk-bonus",
       "to": "src-all-add-code-timer-stats-product",
       "kind": "factor",
-      "note": "addCodeSingularityPerkBonus()",
-      "source": "Statistics.ts#L3695"
+      "note": "Shortens the refill interval for one Add use.",
+      "source": "Statistics.ts#L3695",
+      "figures": "Multiply the refill interval by 1 / (1 + 0.2 × T), where T is the number of unlocked perk tiers.",
+      "formulaSource": "ImportExport.ts#L872-L902"
     },
     {
       "from": "src-add-code-max-capacity-additive",
@@ -45437,8 +46568,10 @@
       "from": "src-add-code-singularity-perk-bonus",
       "to": "src-all-add-code-capacity-stats-sum",
       "kind": "factor",
-      "note": "addCodeSingularityPerkBonus()",
-      "source": "Statistics.ts#L3756"
+      "note": "Increases how much time Add can bank before it stops accumulating uses.",
+      "source": "Statistics.ts#L3756",
+      "figures": "Adds 1,440 seconds × T to base banked-time capacity before other capacity multipliers, where T is the number of unlocked perk tiers.",
+      "formulaSource": "ImportExport.ts#L872-L902"
     },
     {
       "from": "src-state-p-coin-upgrade-effects-add-code-cap-buff",
@@ -75248,6 +76381,438 @@
       "note": "References getShopUpgradeEffects('shopHorseShoe', 'singularityPenaltyMult') here.",
       "source": "singularity.ts#L4439",
       "formulaSource": "Shop.ts#L1828-L1835"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-welcometo-singularity",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3064"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-unlimited-growth",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3072"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-golden-coins",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3082"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-xyz",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3096"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-generous-orbs",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3059"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-research-dummies",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3120"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-recycled-content",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3132"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-ant-gods-cornucopia",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3143"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-bring-to-life",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3159"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-token-inheritance",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3175"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-sweepomatic",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3190"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-super-start",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3202"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-invigorated-spirits",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3220"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-elo-bonus",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3240"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-not-so-challenging",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3256"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-automation-upgrades",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3274"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-even-more-quarks",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3295-L3300"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-potion-autogenerator",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3317"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-persistent-global-resets",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3325"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-for-the-love-of-the-ant-god",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3333"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "src-add-code-singularity-perk-bonus",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3347-L3363"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-automagical-runes",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3380"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-first-clear-tokens",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3396"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-derp-smiths-cornucopia",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3404-L3421"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-eternal-ascensions",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3437"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-exalted-achievements",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3445"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-cool-qol-cubes",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3453"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-infinite-recycling",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3461"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-irish-ant",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3477"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-bonus-tokens",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3495"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-immaculate-alchemy",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3510"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-overclocked",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3521"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-wow-cube-automated-shipping",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3535"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-platonic-clones",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3545"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-congealedblueberries",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3553"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-last-clear-tokens",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3568"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-recyclists-desktop",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3576"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-golden-revolution",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3592"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-golden-revolution2",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3602"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-golden-revolution3",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3612"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-irish-ant2",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3622"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-plat-sigma",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3638"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-primal-power",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3656"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-midas-millenium-aged-gold",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3668"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-golden-revolution4",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3676"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-octeract-metagenesis",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3694"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-skrau-q",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3706"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-demeter-harvest",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3717"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-permanent-benefaction",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3733"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-infinite-shop-upgrades",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3741"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-tax-reduction",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3759"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-irish-ant3",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3769"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-efficient-blueberries",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3785"
+    },
+    {
+      "from": "highest-singularity-count",
+      "to": "singularity-perk-reactor-speedup",
+      "kind": "conditional",
+      "note": "Highest Singularity reached determines which perk tier has been unlocked.",
+      "source": "singularity.ts#L4098-L4113",
+      "formulaSource": "singularity.ts#L3801"
     }
   ],
   "excerpts": {
@@ -76470,6 +78035,60 @@
     "Levels.ts#L226": "    effect: (lv: number) => lv - 259,",
     "Levels.ts#L240": "    effect: (lv: number) => 1 + 0.01 * (lv - 279),",
     "Levels.ts#L254": "    effect: (lv: number) => (lv - 299),",
+    "singularity.ts#L3062-L3069": "  {\n    name: 'singularity.perks.welcometoSingularity.name',\n    levels: [1],\n    description: () => {\n      return i18next.t('singularity.perks.welcometoSingularity.default')\n    },\n    ID: 'welcometoSingularity'\n  },",
+    "singularity.ts#L3070-L3079": "  {\n    name: 'singularity.perks.unlimitedGrowth.name',\n    levels: [1],\n    description: () => {\n      return i18next.t('singularity.perks.unlimitedGrowth.default', {\n        amount: format(10 * player.singularityCount)\n      })\n    },\n    ID: 'unlimitedGrowth'\n  },",
+    "singularity.ts#L3080-L3093": "  {\n    name: 'singularity.perks.goldenCoins.name',\n    levels: [1],\n    description: () => {\n      return i18next.t('singularity.perks.goldenCoins.default', {\n        amount: format(\n          Math.pow(player.goldenQuarks + 1, 1.5)\n            * Math.pow(player.highestSingularityCount + 1, 2),\n          2\n        )\n      })\n    },\n    ID: 'goldenCoins'\n  },",
+    "singularity.ts#L3094-L3107": "  {\n    name: 'singularity.perks.xyz.name',\n    levels: [1, 20, 200],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[2]) {\n        return i18next.t('singularity.perks.xyz.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.xyz.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.xyz.default')\n      }\n    },\n    ID: 'xyz'\n  },",
+    "singularity.ts#L3108-L3117": "  {\n    name: 'singularity.perks.generousOrbs.name',\n    levels: generousOrbsLevels,\n    description: (n: number) => {\n      return i18next.t('singularity.perks.generousOrbs.default', {\n        amount: format(100 * (calculateMaxBaseCubeQuarkMultiplier(n) - 1))\n      })\n    },\n    ID: 'generousOrbs'\n  },",
+    "singularity.ts#L3118-L3129": "  {\n    name: 'singularity.perks.researchDummies.name',\n    levels: [1, 11],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[1]) {\n        return i18next.t('singularity.perks.researchDummies.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.researchDummies.default')\n      }\n    },\n    ID: 'researchDummies'\n  },",
+    "singularity.ts#L3130-L3140": "  {\n    name: 'singularity.perks.recycledContent.name',\n    levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n    description: (n: number, _levels: number[]) => {\n      const salvageBonus = Math.min(50, 5 * n)\n      return i18next.t('singularity.perks.recycledContent.default', {\n        amount: salvageBonus\n      })\n    },\n    ID: 'recycledContent'\n  },",
+    "singularity.ts#L3141-L3156": "  {\n    name: 'singularity.perks.antGodsCornucopia.name',\n    levels: [1, 30, 70, 100],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[3]) {\n        return i18next.t('singularity.perks.antGodsCornucopia.hasLevel3')\n      } else if (n >= levels[2]) {\n        return i18next.t('singularity.perks.antGodsCornucopia.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.antGodsCornucopia.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.antGodsCornucopia.default')\n      }\n    },\n    ID: 'antGodsCornucopia'\n  },",
+    "singularity.ts#L3157-L3172": "  {\n    name: 'singularity.perks.bringToLife.name',\n    levels: [1, 9, 25, 49, 81, 121, 169, 196, 225, 256, 289],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i > 0; i--) {\n        if (n >= levels[i]) {\n          const effectText = i18next.t('singularity.perks.bringToLife.default', {\n            amount: format(2 - 0.01 - i * 0.009, 3, true)\n          })\n          return `${effectText}<br><b>${currentSingularityText()}</b>`\n        }\n      }\n      return i18next.t('singularity.perks.bringToLife.default', { amount: 2 })\n    },\n    ID: 'bringToLife'\n  },",
+    "singularity.ts#L3173-L3187": "  {\n    name: 'singularity.perks.tokenInheritance.name',\n    levels: [2, 5, 10, 17, 26, 37, 50, 65, 82, 101, 220, 240, 260, 270, 277],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.tokenInheritance.default', {\n            amount: 10 * (i + 1)\n          })\n        }\n      }\n      return i18next.t('singularity.perks.tokenInheritance.default', { amount: 0 })\n    },\n    ID: 'tokenInheritance'\n  },",
+    "singularity.ts#L3188-L3199": "  {\n    name: 'singularity.perks.sweepomatic.name',\n    levels: [2, 101],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[1]) {\n        return i18next.t('singularity.perks.sweepomatic.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.sweepomatic.default')\n      }\n    },\n    ID: 'sweepomatic'\n  },",
+    "singularity.ts#L3200-L3217": "  {\n    name: 'singularity.perks.superStart.name',\n    levels: [2, 3, 4, 7, 15],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[4]) {\n        return i18next.t('singularity.perks.superStart.hasLevel4')\n      } else if (n >= levels[3]) {\n        return i18next.t('singularity.perks.superStart.hasLevel3')\n      } else if (n >= levels[2]) {\n        return i18next.t('singularity.perks.superStart.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.superStart.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.superStart.default')\n      }\n    },\n    ID: 'superStart'\n  },",
+    "singularity.ts#L3218-L3237": "  {\n    name: 'singularity.perks.invigoratedSpirits.name',\n    levels: [2, 10, 26, 50, 82, 122, 170, 197, 226, 257, 290],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          const intro = i18next.t('singularity.perks.invigoratedSpirits.default')\n          const line2 = i18next.t('singularity.perks.invigoratedSpirits.line2', {\n            x: format(2 + 1.8 * i, 1, true)\n          })\n          const line3 = i18next.t('singularity.perks.invigoratedSpirits.line3', {\n            x: format(0.1 + 0.09 * i, 2, true)\n          })\n          return `${intro}<br>${line2}<br>${line3}<br><b>${currentSingularityText()}</b>`\n        }\n      }\n      return i18next.t('singularity.perks.invigoratedSpirits.default', { amount: 0 })\n    },\n    ID: 'invigoratedSpirits'\n  },",
+    "singularity.ts#L3238-L3253": "  {\n    name: 'singularity.perks.eloBonus.name',\n    levels: [3, 11, 27, 51, 83, 123, 171, 198, 227, 258, 291],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          const effectText = i18next.t('singularity.perks.eloBonus.default', {\n            amount: format(0.1 + 0.09 * i, 2, true)\n          })\n          return `${effectText}<br><b>${currentSingularityText()}</b>`\n        }\n      }\n      return i18next.t('singularity.perks.eloBonus.default', { amount: 0 })\n    },\n    ID: 'eloBonus'\n  },",
+    "singularity.ts#L3254-L3271": "  {\n    name: 'singularity.perks.notSoChallenging.name',\n    levels: [4, 7, 10, 15, 20],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[4]) {\n        return i18next.t('singularity.perks.notSoChallenging.hasLevel4')\n      } else if (n >= levels[3]) {\n        return i18next.t('singularity.perks.notSoChallenging.hasLevel3')\n      } else if (n >= levels[2]) {\n        return i18next.t('singularity.perks.notSoChallenging.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.notSoChallenging.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.notSoChallenging.default')\n      }\n    },\n    ID: 'notSoChallenging'\n  },",
+    "singularity.ts#L3272-L3291": "  {\n    name: 'singularity.perks.automationUpgrades.name',\n    levels: [5, 10, 15, 25, 30, 100],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[5]) {\n        return i18next.t('singularity.perks.automationUpgrades.hasLevel5')\n      } else if (n >= levels[4]) {\n        return i18next.t('singularity.perks.automationUpgrades.hasLevel4')\n      } else if (n >= levels[3]) {\n        return i18next.t('singularity.perks.automationUpgrades.hasLevel3')\n      } else if (n >= levels[2]) {\n        return i18next.t('singularity.perks.automationUpgrades.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.automationUpgrades.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.automationUpgrades.default')\n      }\n    },\n    ID: 'automationUpgrades'\n  },",
+    "singularity.ts#L3292-L3314": "  {\n    name: 'singularity.perks.evenMoreQuarks.name',\n    // dprint-ignore\n    levels: [\n      5, 7, 10, 20, 35, 50, 65, 80, 90, 100, 121, 144, 150, 160, 166, 169, 170,\n      175, 180, 190, 196, 200, 201, 202, 203, 204, 205, 210, 213, 216, 219, 225,\n      228, 231, 234, 237, 240, 244, 248, 252, 256, 260, 264, 268, 272, 276, 280,\n      284, 288, 290\n    ],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.evenMoreQuarks.default', {\n            stack: i + 1,\n            inc: format(100 * (Math.pow(1.05, i + 1) - 1), 2)\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'evenMoreQuarks'\n  },",
+    "singularity.ts#L3315-L3322": "  {\n    name: 'singularity.perks.potionAutogenerator.name',\n    levels: [6],\n    description: () => {\n      return i18next.t('singularity.perks.potionAutogenerator.default')\n    },\n    ID: 'potionAutogenerator'\n  },",
+    "singularity.ts#L3323-L3330": "  {\n    name: 'singularity.perks.persistentGlobalResets.name',\n    levels: [8],\n    description: () => {\n      return i18next.t('singularity.perks.persistentGlobalResets.default')\n    },\n    ID: 'persistentGlobalResets'\n  },",
+    "singularity.ts#L3331-L3344": "  {\n    name: 'singularity.perks.forTheLoveOfTheAntGod.name',\n    levels: [10, 15, 20],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[2]) {\n        return i18next.t('singularity.perks.forTheLoveOfTheAntGod.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.forTheLoveOfTheAntGod.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.forTheLoveOfTheAntGod.default')\n      }\n    },\n    ID: 'forTheLoveOfTheAntGod'\n  },",
+    "singularity.ts#L3345-L3377": "  {\n    name: 'singularity.perks.itAllAddsUp.name',\n    levels: [\n      10,\n      16,\n      25,\n      36,\n      49,\n      64,\n      81,\n      100,\n      121,\n      144,\n      169,\n      196,\n      225,\n      235,\n      240\n    ],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.itAllAddsUp.default', {\n            div: format(1 + (i + 1) / 5, 2, true),\n            seconds: format(1440 * (i + 1), 0)\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'itAllAddsUp'\n  },",
+    "singularity.ts#L3378-L3393": "  {\n    name: 'singularity.perks.automagicalRunes.name',\n    levels: [15, 30, 40, 50],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[3]) {\n        return i18next.t('singularity.perks.automagicalRunes.hasLevel3')\n      } else if (n >= levels[2]) {\n        return i18next.t('singularity.perks.automagicalRunes.hasLevel2')\n      } else if (n >= levels[1]) {\n        return i18next.t('singularity.perks.automagicalRunes.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.automagicalRunes.default')\n      }\n    },\n    ID: 'automagicalRunes'\n  },",
+    "singularity.ts#L3394-L3401": "  {\n    name: 'singularity.perks.firstClearTokens.name',\n    levels: [16],\n    description: () => {\n      return i18next.t('singularity.perks.firstClearTokens.default')\n    },\n    ID: 'firstClearTokens'\n  },",
+    "singularity.ts#L3402-L3434": "  {\n    name: 'singularity.perks.derpSmithsCornucopia.name',\n    levels: [\n      18,\n      38,\n      58,\n      78,\n      88,\n      98,\n      118,\n      148,\n      178,\n      188,\n      198,\n      208,\n      218,\n      228,\n      238,\n      248\n    ],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.derpSmithsCornucopia.default', {\n            counter: i + 1\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'derpSmithsCornucopia'\n  },",
+    "singularity.ts#L3435-L3442": "  {\n    name: 'singularity.perks.eternalAscensions.name',\n    levels: [25],\n    description: () => {\n      return i18next.t('singularity.perks.eternalAscensions.default')\n    },\n    ID: 'eternalAscensions'\n  },",
+    "singularity.ts#L3443-L3450": "  {\n    name: 'singularity.perks.exaltedAchievements.name',\n    levels: [25],\n    description: () => {\n      return i18next.t('singularity.perks.exaltedAchievements.default')\n    },\n    ID: 'exaltedAchievements'\n  },",
+    "singularity.ts#L3451-L3458": "  {\n    name: 'singularity.perks.coolQOLCubes.name',\n    levels: [10],\n    description: () => {\n      return i18next.t('singularity.perks.coolQOLCubes.default')\n    },\n    ID: 'coolQOLCubes'\n  },",
+    "singularity.ts#L3459-L3474": "  {\n    name: 'singularity.perks.infiniteRecycling.name',\n    levels: [30, 40, 61, 81, 111, 131, 161, 191, 236, 260],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          const salvage = 0.025 * (i + 1) * getRuneTotalLevel(RuneType.InfiniteAscent)\n          return i18next.t('singularity.perks.infiniteRecycling.default', {\n            salvage: format(salvage, 3, true)\n          })\n        }\n      }\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'infiniteRecycling'\n  },",
+    "singularity.ts#L3475-L3492": "  {\n    name: 'singularity.perks.irishAnt.name',\n    levels: [35, 42, 49, 56, 63, 70, 77, 135, 142, 149, 156, 163, 170, 177],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          if (i >= 7) {\n            return i18next.t('singularity.perks.irishAnt.default', { i: (6 * (i - 6)) + 35 })\n          } else {\n            return i18next.t('singularity.perks.irishAnt.default', { i: 5 * (i + 1) })\n          }\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'irishAnt'\n  },",
+    "singularity.ts#L3493-L3507": "  {\n    name: 'singularity.perks.bonusTokens.name',\n    levels: [41, 58, 113, 163, 229],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.bonusTokens.default', {\n            amount: format(2 * (i + 1))\n          })\n        }\n      }\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'bonusTokens'\n  },",
+    "singularity.ts#L3508-L3518": "  {\n    name: 'singularity.perks.immaculateAlchemy.name',\n    levels: [50],\n    description: (_n: number, _levels: number[]) => {\n      const multiplier = calculateImmaculateAlchemyBonus()\n      return i18next.t('singularity.perks.immaculateAlchemy.default', {\n        multiplier: format(multiplier, 2, true)\n      })\n    },\n    ID: 'immaculateAlchemy'\n  },",
+    "singularity.ts#L3519-L3532": "  {\n    name: 'singularity.perks.overclocked.name',\n    levels: [50, 60, 75, 100, 125, 150, 175, 200, 225, 250],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.overclocked.default', { i: i + 1 })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'overclocked'\n  },",
+    "singularity.ts#L3533-L3542": "  {\n    name: 'singularity.perks.wowCubeAutomatedShipping.name',\n    levels: [50],\n    description: () => {\n      return i18next.t(\n        'singularity.perks.wowCubeAutomatedShipping.default'\n      )\n    },\n    ID: 'wowCubeAutomatedShipping'\n  },",
+    "singularity.ts#L3543-L3550": "  {\n    name: 'singularity.perks.platonicClones.name',\n    levels: [50],\n    description: () => {\n      return i18next.t('singularity.perks.platonicClones.default')\n    },\n    ID: 'platonicClones'\n  },",
+    "singularity.ts#L3551-L3565": "  {\n    name: 'singularity.perks.congealedblueberries.name',\n    levels: [64, 128, 192, 256, 270],\n    description (n, levels) {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.congealedblueberries.default', {\n            i: i + 1\n          })\n        }\n      }\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'congealedblueberries'\n  },",
+    "singularity.ts#L3566-L3573": "  {\n    name: 'singularity.perks.lastClearTokens.name',\n    levels: [69],\n    description: () => {\n      return i18next.t('singularity.perks.lastClearTokens.default')\n    },\n    ID: 'lastClearTokens'\n  },",
+    "singularity.ts#L3574-L3589": "  {\n    name: 'singularity.perks.recyclistsDesktop.name',\n    levels: [75, 85, 105, 125, 155, 185, 215, 245, 260, 275],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.recyclistsDesktop.default', {\n            i: i + 1\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'recyclistsDesktop'\n  },",
+    "singularity.ts#L3590-L3599": "  {\n    name: 'singularity.perks.goldenRevolution.name',\n    levels: [100],\n    description: () => {\n      return i18next.t('singularity.perks.goldenRevolution.default', {\n        current: format(Math.min(100, 0.4 * player.singularityCount), 1)\n      })\n    },\n    ID: 'goldenRevolution'\n  },",
+    "singularity.ts#L3600-L3609": "  {\n    name: 'singularity.perks.goldenRevolutionII.name',\n    levels: [100],\n    description: () => {\n      return i18next.t('singularity.perks.goldenRevolutionII.default', {\n        current: format(Math.min(50, 0.2 * player.singularityCount), 1)\n      })\n    },\n    ID: 'goldenRevolution2'\n  },",
+    "singularity.ts#L3610-L3619": "  {\n    name: 'singularity.perks.goldenRevolutionIII.name',\n    levels: [100],\n    description: () => {\n      return i18next.t('singularity.perks.goldenRevolutionIII.default', {\n        current: format(Math.min(500, 2 * player.singularityCount))\n      })\n    },\n    ID: 'goldenRevolution3'\n  },",
+    "singularity.ts#L3620-L3635": "  {\n    name: 'singularity.perks.irishAnt2.name',\n    levels: [100, 150, 200, 225, 250, 255, 260, 265, 269, 272],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.irishAnt2.default', {\n            percent: i + 1\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'irishAnt2'\n  },",
+    "singularity.ts#L3636-L3653": "  {\n    name: 'singularity.perks.platSigma.name',\n    levels: [125, 200],\n    description: (n: number, levels: number[]) => {\n      let counter = 0\n      for (const singCount of levels) {\n        if (n >= singCount) {\n          counter += 0.125\n        }\n      }\n\n      return i18next.t('singularity.perks.platSigma.default', {\n        counter,\n        current: format(Math.min(60, counter * player.singularityCount), 1)\n      })\n    },\n    ID: 'platSigma'\n  },",
+    "singularity.ts#L3654-L3665": "  {\n    name: 'singularity.perks.primalPower.name',\n    levels: [131, 269],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[1]) {\n        return i18next.t('singularity.perks.primalPower.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.primalPower.default')\n      }\n    },\n    ID: 'primalPower'\n  },",
+    "singularity.ts#L3666-L3673": "  {\n    name: 'singularity.perks.midasMilleniumAgedGold.name',\n    levels: [150],\n    description: () => {\n      return i18next.t('singularity.perks.midasMilleniumAgedGold.default')\n    },\n    ID: 'midasMilleniumAgedGold'\n  },",
+    "singularity.ts#L3674-L3691": "  {\n    name: 'singularity.perks.goldenRevolution4.name',\n    levels: [160, 173, 185, 194, 204, 210, 219, 229, 240, 249],\n    description: (n: number, levels: number[]) => {\n      const perSecond = 1000000\n      let divisor = 0\n      for (const singCount of levels) {\n        if (n >= singCount) {\n          divisor += 1\n        }\n      }\n\n      return i18next.t('singularity.perks.goldenRevolution4.default', {\n        gq: format(perSecond / divisor, 0, true)\n      })\n    },\n    ID: 'goldenRevolution4'\n  },",
+    "singularity.ts#L3692-L3703": "  {\n    name: 'singularity.perks.octeractMetagenesis.name',\n    levels: [200, 205],\n    description: (n: number, levels: number[]) => {\n      if (n >= levels[1]) {\n        return i18next.t('singularity.perks.octeractMetagenesis.hasLevel1')\n      } else {\n        return i18next.t('singularity.perks.octeractMetagenesis.default')\n      }\n    },\n    ID: 'octeractMetagenesis'\n  },",
+    "singularity.ts#L3704-L3714": "  {\n    name: 'singularity.perks.skrauQ.name',\n    levels: [200],\n    description: () => {\n      const amt = (player.singularityCount >= 200)\n        ? format(Math.pow(1 + (player.singularityCount - 199) / 20, 2), 4)\n        : format(1, 4)\n      return i18next.t('singularity.perks.skrauQ.default', { amt })\n    },\n    ID: 'skrauQ'\n  },",
+    "singularity.ts#L3715-L3730": "  {\n    name: 'singularity.perks.demeterHarvest.name',\n    levels: [230, 245, 260, 275, 290],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.demeterHarvest.default', {\n            i: i + 1\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'demeterHarvest'\n  },",
+    "singularity.ts#L3731-L3738": "  {\n    name: 'singularity.perks.permanentBenefaction.name',\n    levels: [244],\n    description: () => {\n      return i18next.t('singularity.perks.permanentBenefaction.default')\n    },\n    ID: 'permanentBenefaction'\n  },",
+    "singularity.ts#L3739-L3756": "  {\n    name: 'singularity.perks.infiniteShopUpgrades.name',\n    levels: [250, 280],\n    description: () => {\n      if (player.highestSingularityCount < 280) {\n        const effect = Math.floor(0.5 * (player.highestSingularityCount - 200))\n        return i18next.t('singularity.perks.infiniteShopUpgrades.default', {\n          amt: format(effect, 0, true)\n        })\n      } else {\n        const effect = Math.floor(0.8 * (player.highestSingularityCount - 200))\n        return i18next.t('singularity.perks.infiniteShopUpgrades.level2', {\n          amt: format(effect, 0, true)\n        })\n      }\n    },\n    ID: 'infiniteShopUpgrades'\n  },",
+    "singularity.ts#L3757-L3766": "  {\n    name: 'singularity.perks.taxReduction.name',\n    levels: [281],\n    description: () => {\n      return i18next.t('singularity.perks.taxReduction.default', {\n        amt: format(50, 0)\n      })\n    },\n    ID: 'taxReduction'\n  },",
+    "singularity.ts#L3767-L3782": "  {\n    name: 'singularity.perks.irishAnt3.name',\n    levels: [285, 293],\n    description: (n: number, levels: number[]) => {\n      let perSing = 2\n      if (n >= levels[1]) {\n        perSing++\n      }\n\n      return i18next.t('singularity.perks.irishAnt3.default', {\n        amt: format(calculateIrish3PurpleLuck(), 0, true),\n        amt2: format(perSing, 0, true)\n      })\n    },\n    ID: 'irishAnt3'\n  },",
+    "singularity.ts#L3783-L3798": "  {\n    name: 'singularity.perks.efficientBlueberries.name',\n    levels: [283, 289],\n    description: () => {\n      let perTwo = 2 / 100\n      if (player.highestSingularityCount >= 289) {\n        perTwo += 1 / 100\n      }\n      const effect = perTwo * Math.floor(calculateBlueberryInventory() / 2)\n      return i18next.t('singularity.perks.efficientBlueberries.default', {\n        amt: format(effect, 2, true),\n        amt2: format(perTwo, 2, true)\n      })\n    },\n    ID: 'efficientBlueberries'\n  },",
+    "singularity.ts#L3799-L3814": "  {\n    name: 'singularity.perks.reactorSpeedup.name',\n    levels: [282, 284, 286, 288, 290, 292, 294, 296, 298, 300],\n    description: (n: number, levels: number[]) => {\n      for (let i = levels.length - 1; i >= 0; i--) {\n        if (n >= levels[i]) {\n          return i18next.t('singularity.perks.reactorSpeedup.default', {\n            amt: formatAsPercentIncrease(1 - (i + 1) / 100, 0)\n          })\n        }\n      }\n\n      return i18next.t('singularity.perks.evenMoreQuarks.bug')\n    },\n    ID: 'reactorSpeedup'\n  }",
     "Statistics.ts#L2904": "    getAntUpgradeEffect(AntUpgrades.Mortuus2).ascensionSpeed",
     "Statistics.ts#L2905": "      * getTalismanEffects('polymath').ascensionSpeedBonus",
     "Statistics.ts#L2906": "      * getShopUpgradeEffects('chronometer', 'ascensionSpeedMult')",
@@ -77320,6 +78939,7 @@
     "Statistics.ts#L3593": "      * (1 / (1 + getPersonalBonus() / 100))",
     "Statistics.ts#L3594": "      * (1 / (1 + calculateEventBuff(BuffType.GoldenQuark)))",
     "ImportExport.ts#L952": "  const perkRewardDivisor = addCodeSingularityPerkBonus().intervalDivisor",
+    "ImportExport.ts#L872-L902": "export const addCodeSingularityPerkBonus = (): { intervalDivisor: number; addCodeCapacity: number } => {\n  const levels = [\n    10,\n    16,\n    25,\n    36,\n    49,\n    64,\n    81,\n    100,\n    121,\n    144,\n    169,\n    196,\n    225,\n    235,\n    240\n  ]\n  let count = 0\n  for (let i = 0; i < levels.length; i++) {\n    if (player.highestSingularityCount >= levels[i]) {\n      count += 1\n    } else {\n      break\n    }\n  }\n  return {\n    intervalDivisor: 1 + 0.2 * count,\n    addCodeCapacity: 1_440 * count\n  }\n}",
     "ImportExport.ts#L954": "  let commonQuarkMult = getShopUpgradeEffects('calculator', 'addQuarkMult') // Calculator Shop Upgrade (+14% / level)",
     "ImportExport.ts#L955": "  commonQuarkMult *= getShopUpgradeEffects('calculator2', 'addQuarkMult') // Calculator 2 Shop Upgrade (+25% if maxed)",
     "ImportExport.ts#L958": "  const varianceMult = getShopUpgradeEffects('calculator3', 'addRewardVarianceMultiplier')",
@@ -79356,6 +80976,61 @@
     "singularity.ts#L4246": "    maxLookahead += getOcteractUpgradeEffect('octeractFastForward', 'lookahead')",
     "singularity.ts#L4336-L4341": "  return (\n    getShopUpgradeEffects('shopSingularityPenaltyDebuff', 'singularityPenaltyReducers')\n    + (player.insideSingularityChallenge\n      ? getAmbrosiaUpgradeEffects('ambrosiaSingReduction2', 'singularityReduction')\n      : getAmbrosiaUpgradeEffects('ambrosiaSingReduction1', 'singularityReduction'))\n  )",
     "singularity.ts#L4439": "  baseDebuffMultiplier *= getShopUpgradeEffects('shopHorseShoe', 'singularityPenaltyMult')",
+    "singularity.ts#L4098-L4113": "export const getLastUpgradeInfo = (\n  perk: SingularityPerk,\n  singularityCount: number\n): { level: number; singularity: number; next: number | null } => {\n  for (let i = perk.levels.length - 1; i >= 0; i--) {\n    if (singularityCount >= perk.levels[i]) {\n      return {\n        level: i + 1,\n        singularity: perk.levels[i],\n        next: i < perk.levels.length - 1 ? perk.levels[i + 1] : null\n      }\n    }\n  }\n\n  return { level: 0, singularity: perk.levels[0], next: perk.levels[0] }\n}",
+    "singularity.ts#L3064": "    levels: [1],",
+    "singularity.ts#L3072": "    levels: [1],",
+    "singularity.ts#L3082": "    levels: [1],",
+    "singularity.ts#L3096": "    levels: [1, 20, 200],",
+    "singularity.ts#L3059": "export const generousOrbsLevels = [1, 5, 10, 25, 50, 100, 200]",
+    "singularity.ts#L3120": "    levels: [1, 11],",
+    "singularity.ts#L3132": "    levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],",
+    "singularity.ts#L3143": "    levels: [1, 30, 70, 100],",
+    "singularity.ts#L3159": "    levels: [1, 9, 25, 49, 81, 121, 169, 196, 225, 256, 289],",
+    "singularity.ts#L3175": "    levels: [2, 5, 10, 17, 26, 37, 50, 65, 82, 101, 220, 240, 260, 270, 277],",
+    "singularity.ts#L3190": "    levels: [2, 101],",
+    "singularity.ts#L3202": "    levels: [2, 3, 4, 7, 15],",
+    "singularity.ts#L3220": "    levels: [2, 10, 26, 50, 82, 122, 170, 197, 226, 257, 290],",
+    "singularity.ts#L3240": "    levels: [3, 11, 27, 51, 83, 123, 171, 198, 227, 258, 291],",
+    "singularity.ts#L3256": "    levels: [4, 7, 10, 15, 20],",
+    "singularity.ts#L3274": "    levels: [5, 10, 15, 25, 30, 100],",
+    "singularity.ts#L3295-L3300": "    levels: [\n      5, 7, 10, 20, 35, 50, 65, 80, 90, 100, 121, 144, 150, 160, 166, 169, 170,\n      175, 180, 190, 196, 200, 201, 202, 203, 204, 205, 210, 213, 216, 219, 225,\n      228, 231, 234, 237, 240, 244, 248, 252, 256, 260, 264, 268, 272, 276, 280,\n      284, 288, 290\n    ],",
+    "singularity.ts#L3317": "    levels: [6],",
+    "singularity.ts#L3325": "    levels: [8],",
+    "singularity.ts#L3333": "    levels: [10, 15, 20],",
+    "singularity.ts#L3347-L3363": "    levels: [\n      10,\n      16,\n      25,\n      36,\n      49,\n      64,\n      81,\n      100,\n      121,\n      144,\n      169,\n      196,\n      225,\n      235,\n      240\n    ],",
+    "singularity.ts#L3380": "    levels: [15, 30, 40, 50],",
+    "singularity.ts#L3396": "    levels: [16],",
+    "singularity.ts#L3404-L3421": "    levels: [\n      18,\n      38,\n      58,\n      78,\n      88,\n      98,\n      118,\n      148,\n      178,\n      188,\n      198,\n      208,\n      218,\n      228,\n      238,\n      248\n    ],",
+    "singularity.ts#L3437": "    levels: [25],",
+    "singularity.ts#L3445": "    levels: [25],",
+    "singularity.ts#L3453": "    levels: [10],",
+    "singularity.ts#L3461": "    levels: [30, 40, 61, 81, 111, 131, 161, 191, 236, 260],",
+    "singularity.ts#L3477": "    levels: [35, 42, 49, 56, 63, 70, 77, 135, 142, 149, 156, 163, 170, 177],",
+    "singularity.ts#L3495": "    levels: [41, 58, 113, 163, 229],",
+    "singularity.ts#L3510": "    levels: [50],",
+    "singularity.ts#L3521": "    levels: [50, 60, 75, 100, 125, 150, 175, 200, 225, 250],",
+    "singularity.ts#L3535": "    levels: [50],",
+    "singularity.ts#L3545": "    levels: [50],",
+    "singularity.ts#L3553": "    levels: [64, 128, 192, 256, 270],",
+    "singularity.ts#L3568": "    levels: [69],",
+    "singularity.ts#L3576": "    levels: [75, 85, 105, 125, 155, 185, 215, 245, 260, 275],",
+    "singularity.ts#L3592": "    levels: [100],",
+    "singularity.ts#L3602": "    levels: [100],",
+    "singularity.ts#L3612": "    levels: [100],",
+    "singularity.ts#L3622": "    levels: [100, 150, 200, 225, 250, 255, 260, 265, 269, 272],",
+    "singularity.ts#L3638": "    levels: [125, 200],",
+    "singularity.ts#L3656": "    levels: [131, 269],",
+    "singularity.ts#L3668": "    levels: [150],",
+    "singularity.ts#L3676": "    levels: [160, 173, 185, 194, 204, 210, 219, 229, 240, 249],",
+    "singularity.ts#L3694": "    levels: [200, 205],",
+    "singularity.ts#L3706": "    levels: [200],",
+    "singularity.ts#L3717": "    levels: [230, 245, 260, 275, 290],",
+    "singularity.ts#L3733": "    levels: [244],",
+    "singularity.ts#L3741": "    levels: [250, 280],",
+    "singularity.ts#L3759": "    levels: [281],",
+    "singularity.ts#L3769": "    levels: [285, 293],",
+    "singularity.ts#L3785": "    levels: [283, 289],",
+    "singularity.ts#L3801": "    levels: [282, 284, 286, 288, 290, 292, 294, 296, 298, 300],",
     "BlueberryUpgrades.ts#L130-L132": "    costFormula: (level: number, baseCost: number): number => {\n      return baseCost * (Math.pow(level + 1, 2) - Math.pow(level, 2))\n    },",
     "BlueberryUpgrades.ts#L2105-L2114": "const getAmbrosiaUpgradeCostBetween = (upgradeKey: AmbrosiaUpgradeNames, from: number, to: number) => {\n  const { costFormula, costPerLevel } = ambrosiaUpgrades[upgradeKey]\n  let cost = 0\n\n  for (let i = Math.min(from, to); i < Math.max(from, to); i++) {\n    cost += costFormula(i, costPerLevel)\n  }\n\n  return to < from ? -cost : cost\n}",
     "BlueberryUpgrades.ts#L1732-L1739": "const getAmbrosiaUpgradeEffectiveLevels = (upgradeKey: AmbrosiaUpgradeNames): number => {\n  const upgrade = ambrosiaUpgrades[upgradeKey]\n  if (isAmbrosiaUpgradeSuppressed(upgradeKey)) {\n    return 0\n  }\n\n  return upgrade.level + getRedAmbrosiaFreeLevels(upgradeKey) + getPurpleAmbrosiaFreeLevels(upgradeKey)\n}",

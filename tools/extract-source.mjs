@@ -747,6 +747,51 @@ for (const path of auditPaths) {
   }
   scan(file);
 }
+const singularityPerks = {};
+const addPerk = declarations.get('addCodeSingularityPerkBonus');
+const perkUnlock = declarations.get('getLastUpgradeInfo');
+const perkGroup = 'Singularity perk';
+for (const entry of declarations.get('singularityPerks').elements) {
+  const key = property(entry, 'ID').initializer.text;
+  const translationKey = property(entry, 'name').initializer.text;
+  const label = translationKey.split('.').reduce((value, part) => value?.[part], translation);
+  const rawLevels = property(entry, 'levels').initializer;
+  const array = ts.isIdentifier(rawLevels) ? declarations.get(rawLevels.text) : rawLevels;
+  const levels = array.elements.map(value => Number(textOf(value).replaceAll('_', '')));
+  if (Object.hasOwn(singularityPerks, key) || typeof label !== 'string' || !label || !levels.length
+    || levels.some((level, i) => !Number.isInteger(level) || level <= (levels[i - 1] ?? 0))) {
+    throw new Error(`Invalid Singularity perk definition: ${key}`);
+  }
+  const isAdd = key === 'itAllAddsUp';
+  const id = isAdd ? formulaId('addCodeSingularityPerkBonus') : `singularity-perk-${slug(key)}`;
+  const thresholds = `Unlocks at highest Singularity ${levels[0]}.${levels.length > 1 ? ` Higher tiers: ${levels.slice(1).join(', ')}.` : ''}`;
+  const note = isAdd
+    ? `${thresholds} Each tier makes the Add special action refill faster, reduces rewards per use, and increases the time it can bank. The tier is based on the highest Singularity reached, not the current run.`
+    : `${thresholds} These are the in-game perk milestones; downstream effects are not mapped on this entry.`;
+  node(id, label, perkGroup, note, [key]);
+  const original = known.get(id);
+  singularityPerks[key] = id;
+  catalogDetails[id] = { label, group: perkGroup, note, registrySource: anchor(entry),
+    aliases: [...new Set([...original.aliases, original.label, key, translationKey])] };
+  edge('highest-singularity-count', id, perkUnlock, 'Highest Singularity reached determines which perk tier has been unlocked.',
+    'conditional', array);
+  if (!isAdd) continue;
+  const runtimeLevels = addPerk.body.statements[0].declarationList.declarations[0].initializer;
+  if (textOf(runtimeLevels) !== textOf(array)) throw new Error('Add perk milestones differ between registry and runtime');
+  const outputs = new Map([
+    [formulaId('addCodeBonuses'), ['Divides the Quark reward and Calculator timer rewards per Add use.',
+      'Divide by 1 + 0.2 × T, where T is the number of unlocked perk tiers. At Singularity 10 the divisor is 1.2; at Singularity 240 it is 4.']],
+    [formulaId('allAddCodeTimerStatsProduct'), ['Shortens the refill interval for one Add use.',
+      'Multiply the refill interval by 1 / (1 + 0.2 × T), where T is the number of unlocked perk tiers.']],
+    [formulaId('allAddCodeCapacityStatsSum'), ['Increases how much time Add can bank before it stops accumulating uses.',
+      'Adds 1,440 seconds × T to base banked-time capacity before other capacity multipliers, where T is the number of unlocked perk tiers.']]
+  ]);
+  for (const [target, [note, figures]] of outputs) {
+    const use = edges.find(relationship => relationship.from === id && relationship.to === target);
+    if (!use) throw new Error(`Missing runtime Add perk consumer: ${target}`);
+    Object.assign(use, { note, figures, formulaSource: anchor(addPerk) });
+  }
+}
 const allEdges = [...base.edges, ...edges];
 const excerpts = {};
 const definitions = {};
@@ -813,7 +858,7 @@ for (const [id, owner] of inputLinks) {
 }
 const redirects = Object.fromEntries([...indexed, ['player.quarksThisSingularity', 'quarks-earned-this-singularity']]
   .map(([path, target]) => [`src-state-${slug(path)}`, target]).filter(([id]) => !known.has(id)));
-const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), ambrosiaCoverage, catalog, catalogDetails, redirects, directAudit, nodes, edges, excerpts, definitions, excerptLicense };
+const extra = { revision: base.revision, sections: Object.fromEntries(Object.entries(config).map(([section, names]) => [section, names.map(formulaId)])), ambrosiaCoverage, singularityPerks, catalog, catalogDetails, redirects, directAudit, nodes, edges, excerpts, definitions, excerptLicense };
 createGraph({ ...base, nodes: [...base.nodes, ...nodes], edges: allEdges, catalogDetails, redirects, excerpts, definitions });
 const target = new URL('../docs/source-mechanics.json', import.meta.url);
 const output = JSON.stringify(extra, null, 2) + '\n';
