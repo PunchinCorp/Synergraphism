@@ -99,12 +99,15 @@ export function createGraph(data) {
     },
     describe(id) {
       const node = byId.get(id);
-      const effects = outgoing.get(id);
+      const links = outgoing.get(id);
+      const isReference = edge => edge.kind === 'source' || (edge.kind === 'reads' && !edge.figures);
+      const references = node.group === 'Research' ? links.filter(isReference) : [];
+      const effects = node.group === 'Research' ? links.filter(edge => !isReference(edge)) : links;
       const first = effects[0];
       const description = first && genericNote.test(node.note)
         ? `${node.group}. In ${byId.get(first.to).label}: ${first.note}`
         : node.note;
-      return { description, effects, sourceMapped: sourceGroups.has(node.group) || Boolean(node.upgradeOwner) };
+      return { description, effects, references, sourceMapped: sourceGroups.has(node.group) || Boolean(node.upgradeOwner) };
     },
     neighborhood(id, depth) {
       return { upstream: walk(id, incoming, 'from', depth), downstream: walk(id, outgoing, 'to', depth) };

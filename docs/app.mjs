@@ -366,7 +366,12 @@ async function start() {
     }
     draw();
     edgeList($('incoming'), graph.incoming.get(selected), 'from');
-    edgeList($('outgoing'), graph.outgoing.get(selected), 'to');
+    const { effects, references } = graph.describe(selected);
+    edgeList($('outgoing'), effects, 'to');
+    const referencePanel = $('outgoing-references');
+    referencePanel.hidden = !references.length;
+    referencePanel.open = false;
+    edgeList($('reference-list'), references, 'to');
   }
 
   for (const { id, label } of [{ id: 'all', label: 'All' }, ...graph.browse('')]) {

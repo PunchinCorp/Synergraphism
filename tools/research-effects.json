@@ -1,0 +1,270 @@
+{
+  "src-first-five-rune-effectiveness-stats-product": {
+    "4": [
+      "Statistics.ts#L1771",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.1 × L × (1 + C14), where C14 is current Challenge 14 completions."
+    ],
+    "21": [
+      "Statistics.ts#L1772",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.01 × L."
+    ],
+    "90": [
+      "Statistics.ts#L1773",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.01 × L."
+    ],
+    "131": [
+      "Statistics.ts#L1774",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.005 × L."
+    ],
+    "146": [
+      "Statistics.ts#L1775",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.004 × L."
+    ],
+    "161": [
+      "Statistics.ts#L1776",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.003 × L."
+    ],
+    "176": [
+      "Statistics.ts#L1777",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.002 × L."
+    ],
+    "191": [
+      "Statistics.ts#L1778",
+      "Multiplies the effectiveness of the first five runes by 1 + 0.001 × L."
+    ]
+  },
+  "src-calculate-global-crystal-multiplier": {
+    "5": [
+      "Synergism.ts#L2606-L2612",
+      "Multiplies Crystal production by 10,000 ^ [L × (1 + C14 / 2)], where C14 is current Challenge 14 completions."
+    ],
+    "26": [
+      "Synergism.ts#L2614",
+      "Multiplies Crystal production by 2.5 ^ L."
+    ],
+    "27": [
+      "Synergism.ts#L2617",
+      "Multiplies Crystal production by 2.5 ^ L."
+    ]
+  },
+  "src-all-coin-exponent-stats-product": {
+    "17": [
+      "Statistics.ts#L6337",
+      "Multiplies the Coin production exponent by 1 + 0.001 × L, rather than multiplying Coin gain directly."
+    ]
+  },
+  "src-rune-exp-mult": {
+    "22": [
+      "Runes.ts#L307",
+      "Adds 0.6 × L to the additive Rune EXP per Offering multiplier before the independent multipliers are applied."
+    ],
+    "23": [
+      "Runes.ts#L309",
+      "Adds 0.3 × L to the additive Rune EXP per Offering multiplier before the independent multipliers are applied."
+    ],
+    "91": [
+      "Runes.ts#L317",
+      "Multiplies Rune EXP per Offering by 1 + L / 20."
+    ],
+    "92": [
+      "Runes.ts#L319",
+      "Multiplies Rune EXP per Offering by 1 + L / 20."
+    ]
+  },
+  "src-all-base-offering-stats-sum": {
+    "24": [
+      "Statistics.ts#L1394",
+      "Adds 0.4 × L to base Offerings before multipliers."
+    ],
+    "25": [
+      "Statistics.ts#L1395",
+      "Adds 0.6 × L to base Offerings before multipliers."
+    ]
+  },
+  "src-calculate-crystal-exponent": {
+    "28": [
+      "Synergism.ts#L2441",
+      "Adds 0.08 × L to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent."
+    ],
+    "29": [
+      "Synergism.ts#L2442",
+      "Adds 0.08 × L to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent."
+    ],
+    "30": [
+      "Synergism.ts#L2443",
+      "Adds 0.04 × L to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent."
+    ]
+  },
+  "src-all-tax-exponent-stats-product": {
+    "51": [
+      "Statistics.ts#L6118",
+      "Multiplies the tax exponent by 1 − 0.06 × L."
+    ],
+    "52": [
+      "Statistics.ts#L6119",
+      "Multiplies the tax exponent by 1 − 0.05 × L."
+    ],
+    "53": [
+      "Statistics.ts#L6120",
+      "Multiplies the tax exponent by 1 − 0.05 × L."
+    ],
+    "54": [
+      "Statistics.ts#L6121",
+      "Multiplies the tax exponent by 1 − 0.05 × L."
+    ],
+    "55": [
+      "Statistics.ts#L6122",
+      "Multiplies the tax exponent by 1 − 0.05 × L."
+    ],
+    "159": [
+      "Statistics.ts#L6123",
+      "Multiplies the tax exponent by 0.98 ^ [0.6 × log₁₀(rare fragments + 1) × L], using the current Rare Fragments balance."
+    ]
+  },
+  "src-all-obtainium-stats-product": {
+    "65": [
+      "Statistics.ts#L2435",
+      "Multiplies Obtainium gain by 1 + L / 5."
+    ],
+    "76": [
+      "Statistics.ts#L2436",
+      "Multiplies Obtainium gain by 1 + L / 10."
+    ],
+    "81": [
+      "Statistics.ts#L2437",
+      "Multiplies Obtainium gain by 1 + L / 10."
+    ],
+    "119": [
+      "Statistics.ts#L2438",
+      "Multiplies Obtainium gain by 1 + L / 200."
+    ],
+    "144": [
+      "Statistics.ts#L2448",
+      "Multiplies Obtainium gain by 1 + 0.03 × log₄(uncommon fragments + 1) × L, using the current Uncommon Fragments balance."
+    ]
+  },
+  "src-thrift-rune-oom-increase": {
+    "77": [
+      "Runes.ts#L241",
+      "Adds L to the Thrift Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ],
+    "114": [
+      "Runes.ts#L242",
+      "Adds L to the Thrift Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ]
+  },
+  "src-speed-rune-oom-increase": {
+    "78": [
+      "Runes.ts#L197",
+      "Adds L to the Speed Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ],
+    "111": [
+      "Runes.ts#L198",
+      "Adds L to the Speed Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ]
+  },
+  "src-prism-rune-oom-increase": {
+    "79": [
+      "Runes.ts#L226",
+      "Adds L to the Prism Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ],
+    "113": [
+      "Runes.ts#L227",
+      "Adds L to the Prism Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ]
+  },
+  "src-duplication-rune-oom-increase": {
+    "90": [
+      "Runes.ts#L212",
+      "Adds L to the Duplication Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ],
+    "112": [
+      "Runes.ts#L213",
+      "Adds L to the Duplication Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ]
+  },
+  "src-superior-intellect-oom-increase": {
+    "115": [
+      "Runes.ts#L256",
+      "Adds L to the Superior Intellect Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
+    ]
+  },
+  "src-compute-free-ant-upgrade-levels": {
+    "97": [
+      "Features/Ants/AntUpgrades/lib/free-levels.ts#L10",
+      "Adds 2 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
+    ],
+    "98": [
+      "Features/Ants/AntUpgrades/lib/free-levels.ts#L11",
+      "Adds 2 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
+    ],
+    "102": [
+      "Features/Ants/AntUpgrades/lib/free-levels.ts#L12",
+      "Adds 1 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
+    ],
+    "132": [
+      "Features/Ants/AntUpgrades/lib/free-levels.ts#L13",
+      "Adds 2 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
+    ]
+  },
+  "src-all-talisman-rune-bonus-stats-sum": {
+    "106": [
+      "Statistics.ts#L4160",
+      "Adds 0.001 × L to the multiplier for rune bonus levels supplied by Talismans."
+    ],
+    "107": [
+      "Statistics.ts#L4161",
+      "Adds 0.001 × L to the multiplier for rune bonus levels supplied by Talismans."
+    ],
+    "118": [
+      "Statistics.ts#L4162",
+      "Adds 0.002 × L to the multiplier for rune bonus levels supplied by Talismans."
+    ]
+  },
+  "src-all-offering-stats-product": {
+    "85": [
+      "Statistics.ts#L1662",
+      "Multiplies Offering gain by 1 + C × L / 10,000, where C is the sum of current challenge completions."
+    ],
+    "119": [
+      "Statistics.ts#L1659",
+      "Multiplies Offering gain by 1 + L / 200."
+    ],
+    "149": [
+      "Statistics.ts#L1667",
+      "Adds 0.0003 × M × L to the shared Midas Offering multiplier, where M is the Midas Talisman level."
+    ],
+    "179": [
+      "Statistics.ts#L1668",
+      "Adds 0.0004 × M × L to the shared Midas Offering multiplier, where M is the Midas Talisman level."
+    ]
+  },
+  "src-calculate-global-constant-multiplier": {
+    "139": [
+      "Synergism.ts#L2724",
+      "Multiplies Constant production by 1 + 0.02 × L."
+    ],
+    "154": [
+      "Synergism.ts#L2727",
+      "Multiplies Constant production by 1 + 0.03 × L."
+    ],
+    "184": [
+      "Synergism.ts#L2730",
+      "Multiplies Constant production by 1 + 0.05 × L."
+    ],
+    "199": [
+      "Synergism.ts#L2733",
+      "Multiplies Constant production by 1 + 0.10 × L."
+    ]
+  },
+  "src-calculate-research-automatic-obtainium": {
+    "61": [
+      "Calculate.ts#L303",
+      "Unlocks passive Obtainium. Adds 0.5 × L to the automatic Obtainium coefficient. Challenge 14 disables the payout."
+    ],
+    "62": [
+      "Calculate.ts#L304",
+      "Adds 0.1 × L to the automatic Obtainium coefficient; this research does not replace the Research 3×11 unlock for normal and offline ticks. Challenge 14 disables the payout."
+    ]
+  }
+}

@@ -12,7 +12,9 @@ test('every node has a description and exactly its direct mapped effects', () =>
   for (const node of graph.byId.values()) {
     const detail = graph.describe(node.id);
     assert.ok(detail.description.trim(), node.id);
-    assert.deepEqual(detail.effects, graph.outgoing.get(node.id), node.id);
+    const links = graph.outgoing.get(node.id);
+    assert.equal(detail.effects.length + detail.references.length, links.length, node.id);
+    assert.deepEqual(new Set([...detail.effects, ...detail.references]), new Set(links), node.id);
   }
 });
 

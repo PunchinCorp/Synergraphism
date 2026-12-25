@@ -2496,7 +2496,8 @@
         "researches[61]",
         "player.researches[61]",
         "Research 61"
-      ]
+      ],
+      "note": "Unlocks automatic Obtainium during normal play and offline progress. It supplies 0.5 to the payout coefficient at level 1. Challenge 14 disables this income."
     },
     "research-62": {
       "label": "Research 3×12",
@@ -20349,6 +20350,15 @@
         "purpleHoneyLuck",
         "Purple Honey Luck"
       ]
+    },
+    "src-calculate-research-automatic-obtainium": {
+      "label": "Automatic Obtainium",
+      "aliases": [
+        "calculateResearchAutomaticObtainium",
+        "Research Automatic Obtainium"
+      ],
+      "registrySource": "Calculate.ts#L298-L333",
+      "note": "Calculates passive Obtainium for an elapsed interval. Outside Challenge 14, take the larger of the ordinary and eligible Ant-adjusted values, then multiply by 0.5 × Research 3×11 level + 0.1 × Research 3×12 level + 0.8 × Cube Upgrade 1×3 level. Cube Upgrade 5×7 enables the Ant-adjusted candidate, which uses the Ant Sacrifice multiplier and the Reborn ELO stage modifier."
     },
     "singularity-perk-welcometo-singularity": {
       "label": "Welcome to Singularity!",
@@ -42665,37 +42675,42 @@
     {
       "from": "research-51",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[51]",
-      "source": "Statistics.ts#L6118"
+      "kind": "factor",
+      "note": "Multiplies the tax exponent by 1 − 0.06 × L.",
+      "source": "Statistics.ts#L6118",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-52",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[52]",
-      "source": "Statistics.ts#L6119"
+      "kind": "factor",
+      "note": "Multiplies the tax exponent by 1 − 0.05 × L.",
+      "source": "Statistics.ts#L6119",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-53",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[53]",
-      "source": "Statistics.ts#L6120"
+      "kind": "factor",
+      "note": "Multiplies the tax exponent by 1 − 0.05 × L.",
+      "source": "Statistics.ts#L6120",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-54",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[54]",
-      "source": "Statistics.ts#L6121"
+      "kind": "factor",
+      "note": "Multiplies the tax exponent by 1 − 0.05 × L.",
+      "source": "Statistics.ts#L6121",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-55",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[55]",
-      "source": "Statistics.ts#L6122"
+      "kind": "factor",
+      "note": "Multiplies the tax exponent by 1 − 0.05 × L.",
+      "source": "Statistics.ts#L6122",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-rare-fragments",
@@ -42707,9 +42722,10 @@
     {
       "from": "research-159",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[159]",
-      "source": "Statistics.ts#L6123"
+      "kind": "factor",
+      "note": "Multiplies the tax exponent by 0.98 ^ [0.6 × log₁₀(rare fragments + 1) × L], using the current Rare Fragments balance.",
+      "source": "Statistics.ts#L6123",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-200",
@@ -43018,9 +43034,10 @@
     {
       "from": "research-17",
       "to": "src-all-coin-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[17]",
-      "source": "Statistics.ts#L6337"
+      "kind": "factor",
+      "note": "Multiplies the Coin production exponent by 1 + 0.001 × L, rather than multiplying Coin gain directly.",
+      "source": "Statistics.ts#L6337",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "upgrade-123",
@@ -43208,16 +43225,18 @@
     {
       "from": "research-24",
       "to": "src-all-base-offering-stats-sum",
-      "kind": "reads",
-      "note": "player.researches[24]",
-      "source": "Statistics.ts#L1394"
+      "kind": "factor",
+      "note": "Adds 0.4 × L to base Offerings before multipliers.",
+      "source": "Statistics.ts#L1394",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-25",
       "to": "src-all-base-offering-stats-sum",
-      "kind": "reads",
-      "note": "player.researches[25]",
-      "source": "Statistics.ts#L1395"
+      "kind": "factor",
+      "note": "Adds 0.6 × L to base Offerings before multipliers.",
+      "source": "Statistics.ts#L1395",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-95",
@@ -43438,9 +43457,10 @@
     {
       "from": "research-119",
       "to": "src-all-offering-stats-product",
-      "kind": "reads",
-      "note": "player.researches[119]",
-      "source": "Statistics.ts#L1659"
+      "kind": "factor",
+      "note": "Multiplies Offering gain by 1 + L / 200.",
+      "source": "Statistics.ts#L1659",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-mechanic-get-shop-upgrade-effects-offering-ex",
@@ -43489,9 +43509,10 @@
     {
       "from": "research-85",
       "to": "src-all-offering-stats-product",
-      "kind": "reads",
-      "note": "player.researches[85]",
-      "source": "Statistics.ts#L1662"
+      "kind": "factor",
+      "note": "Multiplies Offering gain by 1 + C × L / 10,000, where C is the sum of current challenge completions.",
+      "source": "Statistics.ts#L1662",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-mechanic-get-ant-upgrade-effect-ant-upgrades-offerings",
@@ -43525,16 +43546,18 @@
     {
       "from": "research-149",
       "to": "src-all-offering-stats-product",
-      "kind": "reads",
-      "note": "player.researches[149]",
-      "source": "Statistics.ts#L1667"
+      "kind": "factor",
+      "note": "Adds 0.0003 × M × L to the shared Midas Offering multiplier, where M is the Midas Talisman level.",
+      "source": "Statistics.ts#L1667",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-179",
       "to": "src-all-offering-stats-product",
-      "kind": "reads",
-      "note": "player.researches[179]",
-      "source": "Statistics.ts#L1668"
+      "kind": "factor",
+      "note": "Adds 0.0004 × M × L to the shared Midas Offering multiplier, where M is the Midas Talisman level.",
+      "source": "Statistics.ts#L1668",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-12",
@@ -44834,30 +44857,34 @@
     {
       "from": "research-65",
       "to": "src-all-obtainium-stats-product",
-      "kind": "reads",
-      "note": "player.researches[65]",
-      "source": "Statistics.ts#L2435"
+      "kind": "factor",
+      "note": "Multiplies Obtainium gain by 1 + L / 5.",
+      "source": "Statistics.ts#L2435",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-76",
       "to": "src-all-obtainium-stats-product",
-      "kind": "reads",
-      "note": "player.researches[76]",
-      "source": "Statistics.ts#L2436"
+      "kind": "factor",
+      "note": "Multiplies Obtainium gain by 1 + L / 10.",
+      "source": "Statistics.ts#L2436",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-81",
       "to": "src-all-obtainium-stats-product",
-      "kind": "reads",
-      "note": "player.researches[81]",
-      "source": "Statistics.ts#L2437"
+      "kind": "factor",
+      "note": "Multiplies Obtainium gain by 1 + L / 10.",
+      "source": "Statistics.ts#L2437",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-119",
       "to": "src-all-obtainium-stats-product",
-      "kind": "reads",
-      "note": "player.researches[119]",
-      "source": "Statistics.ts#L2438"
+      "kind": "factor",
+      "note": "Multiplies Obtainium gain by 1 + L / 200.",
+      "source": "Statistics.ts#L2438",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-mechanic-get-shop-upgrade-effects-cash-grab",
@@ -44972,9 +44999,10 @@
     {
       "from": "research-144",
       "to": "src-all-obtainium-stats-product",
-      "kind": "reads",
-      "note": "player.researches[144]",
-      "source": "Statistics.ts#L2448"
+      "kind": "factor",
+      "note": "Multiplies Obtainium gain by 1 + 0.03 × log₄(uncommon fragments + 1) × L, using the current Uncommon Fragments balance.",
+      "source": "Statistics.ts#L2448",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "cube-upgrade-50",
@@ -45277,23 +45305,26 @@
     {
       "from": "research-106",
       "to": "src-all-talisman-rune-bonus-stats-sum",
-      "kind": "reads",
-      "note": "player.researches[106]",
-      "source": "Statistics.ts#L4160"
+      "kind": "factor",
+      "note": "Adds 0.001 × L to the multiplier for rune bonus levels supplied by Talismans.",
+      "source": "Statistics.ts#L4160",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-107",
       "to": "src-all-talisman-rune-bonus-stats-sum",
-      "kind": "reads",
-      "note": "player.researches[107]",
-      "source": "Statistics.ts#L4161"
+      "kind": "factor",
+      "note": "Adds 0.001 × L to the multiplier for rune bonus levels supplied by Talismans.",
+      "source": "Statistics.ts#L4161",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-118",
       "to": "src-all-talisman-rune-bonus-stats-sum",
-      "kind": "reads",
-      "note": "player.researches[118]",
-      "source": "Statistics.ts#L4162"
+      "kind": "factor",
+      "note": "Adds 0.002 × L to the multiplier for rune bonus levels supplied by Talismans.",
+      "source": "Statistics.ts#L4162",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-200",
@@ -49444,16 +49475,20 @@
     {
       "from": "research-61",
       "to": "src-calculate-research-automatic-obtainium",
-      "kind": "reads",
-      "note": "player.researches[61]",
-      "source": "Calculate.ts#L303"
+      "kind": "factor",
+      "note": "Unlocks passive Obtainium on normal and offline ticks.",
+      "source": "Calculate.ts#L303",
+      "figures": "Unlocks passive Obtainium. Adds 0.5 × L to the automatic Obtainium coefficient. Challenge 14 disables the payout. L is this research’s purchased level.",
+      "formulaSource": "Calculate.ts#L298-L333"
     },
     {
       "from": "research-62",
       "to": "src-calculate-research-automatic-obtainium",
-      "kind": "reads",
-      "note": "player.researches[62]",
-      "source": "Calculate.ts#L304"
+      "kind": "factor",
+      "note": "Increases passive Obtainium without unlocking the tick payout on its own.",
+      "source": "Calculate.ts#L304",
+      "figures": "Adds 0.1 × L to the automatic Obtainium coefficient; this research does not replace the Research 3×11 unlock for normal and offline ticks. Challenge 14 disables the payout. L is this research’s purchased level.",
+      "formulaSource": "Calculate.ts#L298-L333"
     },
     {
       "from": "cube-upgrade-3",
@@ -50297,16 +50332,18 @@
     {
       "from": "research-78",
       "to": "src-speed-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[78]",
-      "source": "Runes.ts#L197"
+      "kind": "factor",
+      "note": "Adds L to the Speed Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L197",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-111",
       "to": "src-speed-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[111]",
-      "source": "Runes.ts#L198"
+      "kind": "factor",
+      "note": "Adds L to the Speed Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L198",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-11",
@@ -50383,16 +50420,18 @@
     {
       "from": "research-90",
       "to": "src-duplication-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[90]",
-      "source": "Runes.ts#L212"
+      "kind": "factor",
+      "note": "Adds L to the Duplication Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L212",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-112",
       "to": "src-duplication-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[112]",
-      "source": "Runes.ts#L213"
+      "kind": "factor",
+      "note": "Adds L to the Duplication Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L213",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-11",
@@ -50448,16 +50487,18 @@
     {
       "from": "research-79",
       "to": "src-prism-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[79]",
-      "source": "Runes.ts#L226"
+      "kind": "factor",
+      "note": "Adds L to the Prism Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L226",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-113",
       "to": "src-prism-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[113]",
-      "source": "Runes.ts#L227"
+      "kind": "factor",
+      "note": "Adds L to the Prism Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L227",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-11",
@@ -50527,16 +50568,18 @@
     {
       "from": "research-77",
       "to": "src-thrift-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[77]",
-      "source": "Runes.ts#L241"
+      "kind": "factor",
+      "note": "Adds L to the Thrift Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L241",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-114",
       "to": "src-thrift-rune-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[114]",
-      "source": "Runes.ts#L242"
+      "kind": "factor",
+      "note": "Adds L to the Thrift Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L242",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-11",
@@ -50606,9 +50649,10 @@
     {
       "from": "research-115",
       "to": "src-superior-intellect-oom-increase",
-      "kind": "reads",
-      "note": "player.researches[115]",
-      "source": "Runes.ts#L256"
+      "kind": "factor",
+      "note": "Adds L to the Superior Intellect Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels.",
+      "source": "Runes.ts#L256",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-11",
@@ -50991,9 +51035,10 @@
     {
       "from": "research-5",
       "to": "src-calculate-global-crystal-multiplier",
-      "kind": "reads",
-      "note": "player.researches[5]",
-      "source": "Synergism.ts#L2609"
+      "kind": "factor",
+      "note": "Multiplies Crystal production by 10,000 ^ [L × (1 + C14 / 2)], where C14 is current Challenge 14 completions.",
+      "source": "Synergism.ts#L2606-L2612",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-14",
@@ -51005,16 +51050,18 @@
     {
       "from": "research-26",
       "to": "src-calculate-global-crystal-multiplier",
-      "kind": "reads",
-      "note": "player.researches[26]",
-      "source": "Synergism.ts#L2614"
+      "kind": "factor",
+      "note": "Multiplies Crystal production by 2.5 ^ L.",
+      "source": "Synergism.ts#L2614",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-27",
       "to": "src-calculate-global-crystal-multiplier",
-      "kind": "reads",
-      "note": "player.researches[27]",
-      "source": "Synergism.ts#L2617"
+      "kind": "factor",
+      "note": "Multiplies Crystal production by 2.5 ^ L.",
+      "source": "Synergism.ts#L2617",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-crystal-upgrade4-max-exponent",
@@ -51040,23 +51087,26 @@
     {
       "from": "research-28",
       "to": "src-calculate-crystal-exponent",
-      "kind": "reads",
-      "note": "player.researches[28]",
-      "source": "Synergism.ts#L2441"
+      "kind": "factor",
+      "note": "Adds 0.08 × L to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent.",
+      "source": "Synergism.ts#L2441",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-29",
       "to": "src-calculate-crystal-exponent",
-      "kind": "reads",
-      "note": "player.researches[29]",
-      "source": "Synergism.ts#L2442"
+      "kind": "factor",
+      "note": "Adds 0.08 × L to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent.",
+      "source": "Synergism.ts#L2442",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-30",
       "to": "src-calculate-crystal-exponent",
-      "kind": "reads",
-      "note": "player.researches[30]",
-      "source": "Synergism.ts#L2443"
+      "kind": "factor",
+      "note": "Adds 0.04 × L to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent.",
+      "source": "Synergism.ts#L2443",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "cube-upgrade-17",
@@ -51162,30 +51212,34 @@
     {
       "from": "research-139",
       "to": "src-calculate-global-constant-multiplier",
-      "kind": "reads",
-      "note": "player.researches[139]",
-      "source": "Synergism.ts#L2724"
+      "kind": "factor",
+      "note": "Multiplies Constant production by 1 + 0.02 × L.",
+      "source": "Synergism.ts#L2724",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-154",
       "to": "src-calculate-global-constant-multiplier",
-      "kind": "reads",
-      "note": "player.researches[154]",
-      "source": "Synergism.ts#L2727"
+      "kind": "factor",
+      "note": "Multiplies Constant production by 1 + 0.03 × L.",
+      "source": "Synergism.ts#L2727",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-184",
       "to": "src-calculate-global-constant-multiplier",
-      "kind": "reads",
-      "note": "player.researches[184]",
-      "source": "Synergism.ts#L2730"
+      "kind": "factor",
+      "note": "Multiplies Constant production by 1 + 0.05 × L.",
+      "source": "Synergism.ts#L2730",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-199",
       "to": "src-calculate-global-constant-multiplier",
-      "kind": "reads",
-      "note": "player.researches[199]",
-      "source": "Synergism.ts#L2733"
+      "kind": "factor",
+      "note": "Multiplies Constant production by 1 + 0.10 × L.",
+      "source": "Synergism.ts#L2733",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-g-challenge15-rewards-constant-bonus-value",
@@ -51253,30 +51307,34 @@
     {
       "from": "research-97",
       "to": "src-compute-free-ant-upgrade-levels",
-      "kind": "reads",
-      "note": "player.researches[97]",
-      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L10"
+      "kind": "factor",
+      "note": "Adds 2 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier.",
+      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L10",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-98",
       "to": "src-compute-free-ant-upgrade-levels",
-      "kind": "reads",
-      "note": "player.researches[98]",
-      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L11"
+      "kind": "factor",
+      "note": "Adds 2 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier.",
+      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L11",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-102",
       "to": "src-compute-free-ant-upgrade-levels",
-      "kind": "reads",
-      "note": "player.researches[102]",
-      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L12"
+      "kind": "factor",
+      "note": "Adds 1 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier.",
+      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L12",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-132",
       "to": "src-compute-free-ant-upgrade-levels",
-      "kind": "reads",
-      "note": "player.researches[132]",
-      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L13"
+      "kind": "factor",
+      "note": "Adds 2 × L to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier.",
+      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L13",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-200",
@@ -51353,16 +51411,18 @@
     {
       "from": "research-22",
       "to": "src-rune-exp-mult",
-      "kind": "reads",
-      "note": "player.researches[22]",
-      "source": "Runes.ts#L307"
+      "kind": "factor",
+      "note": "Adds 0.6 × L to the additive Rune EXP per Offering multiplier before the independent multipliers are applied.",
+      "source": "Runes.ts#L307",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-23",
       "to": "src-rune-exp-mult",
-      "kind": "reads",
-      "note": "player.researches[23]",
-      "source": "Runes.ts#L309"
+      "kind": "factor",
+      "note": "Adds 0.3 × L to the additive Rune EXP per Offering multiplier before the independent multipliers are applied.",
+      "source": "Runes.ts#L309",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "upgrade-71",
@@ -51374,16 +51434,18 @@
     {
       "from": "research-91",
       "to": "src-rune-exp-mult",
-      "kind": "reads",
-      "note": "player.researches[91]",
-      "source": "Runes.ts#L317"
+      "kind": "factor",
+      "note": "Multiplies Rune EXP per Offering by 1 + L / 20.",
+      "source": "Runes.ts#L317",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-92",
       "to": "src-rune-exp-mult",
-      "kind": "reads",
-      "note": "player.researches[92]",
-      "source": "Runes.ts#L319"
+      "kind": "factor",
+      "note": "Multiplies Rune EXP per Offering by 1 + L / 20.",
+      "source": "Runes.ts#L319",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-ascension-counter",
@@ -51610,9 +51672,10 @@
     {
       "from": "research-4",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[4]",
-      "source": "Statistics.ts#L1771"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.1 × L × (1 + C14), where C14 is current Challenge 14 completions.",
+      "source": "Statistics.ts#L1771",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-challengecompletions-14",
@@ -51624,51 +51687,58 @@
     {
       "from": "research-21",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[21]",
-      "source": "Statistics.ts#L1772"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.01 × L.",
+      "source": "Statistics.ts#L1772",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-90",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[90]",
-      "source": "Statistics.ts#L1773"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.01 × L.",
+      "source": "Statistics.ts#L1773",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-131",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[131]",
-      "source": "Statistics.ts#L1774"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.005 × L.",
+      "source": "Statistics.ts#L1774",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-146",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[146]",
-      "source": "Statistics.ts#L1775"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.004 × L.",
+      "source": "Statistics.ts#L1775",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-161",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[161]",
-      "source": "Statistics.ts#L1776"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.003 × L.",
+      "source": "Statistics.ts#L1776",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-176",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[176]",
-      "source": "Statistics.ts#L1777"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.002 × L.",
+      "source": "Statistics.ts#L1777",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "research-191",
       "to": "src-first-five-rune-effectiveness-stats-product",
-      "kind": "reads",
-      "note": "player.researches[191]",
-      "source": "Statistics.ts#L1778"
+      "kind": "factor",
+      "note": "Multiplies the effectiveness of the first five runes by 1 + 0.001 × L.",
+      "source": "Statistics.ts#L1778",
+      "figures": "L is this research’s purchased level."
     },
     {
       "from": "src-state-player-stats-talisman-shards-this-ascension",
@@ -76383,6 +76453,15 @@
       "formulaSource": "Shop.ts#L1828-L1835"
     },
     {
+      "from": "src-calculate-research-automatic-obtainium",
+      "to": "obtainium-balance",
+      "kind": "factor",
+      "note": "Adds the passive payout to your Obtainium balance on eligible ticks.",
+      "source": "Helper.ts#L548-L568",
+      "formulaSource": "Calculate.ts#L298-L333",
+      "figures": "No payout during Challenge 14. While Taxman’s Last Stand is active with at least two completions, the credit per tick cannot exceed 100 × the current Obtainium balance + 1."
+    },
+    {
       "from": "highest-singularity-count",
       "to": "singularity-perk-welcometo-singularity",
       "kind": "conditional",
@@ -78035,6 +78114,7 @@
     "Levels.ts#L226": "    effect: (lv: number) => lv - 259,",
     "Levels.ts#L240": "    effect: (lv: number) => 1 + 0.01 * (lv - 279),",
     "Levels.ts#L254": "    effect: (lv: number) => (lv - 299),",
+    "Calculate.ts#L298-L333": "export const calculateResearchAutomaticObtainium = (deltaTime: number, speedMult?: number) => {\n  if (player.currentChallenge.ascension === 14) {\n    return new Decimal()\n  }\n\n  const multiplier = 0.5 * player.researches[61]\n    + 0.1 * player.researches[62]\n    + 0.8 * player.cubeUpgrades[3]\n\n  if (multiplier === 0) {\n    return new Decimal()\n  }\n\n  const useTimer = false\n  const baseObtainium = calculateBaseObtainium()\n  const resourceMult = calculateObtainium(useTimer, baseObtainium)\n  const globalSpeedMult = speedMult ?? calculateGlobalSpeedMult()\n\n  const researchVal = calculateFastForwardResourcesGlobal(deltaTime, resourceMult, baseObtainium, globalSpeedMult)\n\n  let antVal: Decimal\n  if (player.cubeUpgrades[47] > 0) {\n    const stageMod = thresholdModifiers().antSacrificeObtainiumMult\n    const antSacMult = calculateAntSacrificeMultiplier().times(stageMod)\n    antVal = calculateFastForwardResourcesGlobal(\n      deltaTime,\n      resourceMult.times(antSacMult),\n      baseObtainium,\n      globalSpeedMult\n    )\n  } else {\n    antVal = new Decimal()\n  }\n\n  return Decimal.max(researchVal, antVal).times(multiplier)\n}",
     "singularity.ts#L3062-L3069": "  {\n    name: 'singularity.perks.welcometoSingularity.name',\n    levels: [1],\n    description: () => {\n      return i18next.t('singularity.perks.welcometoSingularity.default')\n    },\n    ID: 'welcometoSingularity'\n  },",
     "singularity.ts#L3070-L3079": "  {\n    name: 'singularity.perks.unlimitedGrowth.name',\n    levels: [1],\n    description: () => {\n      return i18next.t('singularity.perks.unlimitedGrowth.default', {\n        amount: format(10 * player.singularityCount)\n      })\n    },\n    ID: 'unlimitedGrowth'\n  },",
     "singularity.ts#L3080-L3093": "  {\n    name: 'singularity.perks.goldenCoins.name',\n    levels: [1],\n    description: () => {\n      return i18next.t('singularity.perks.goldenCoins.default', {\n        amount: format(\n          Math.pow(player.goldenQuarks + 1, 1.5)\n            * Math.pow(player.highestSingularityCount + 1, 2),\n          2\n        )\n      })\n    },\n    ID: 'goldenCoins'\n  },",
@@ -79392,7 +79472,7 @@
     "Synergism.ts#L2601": "        + player.challengecompletions[3]",
     "Synergism.ts#L2602": "        + player.challengecompletions[4]",
     "Synergism.ts#L2603": "        + player.challengecompletions[5]",
-    "Synergism.ts#L2609": "      player.researches[5]",
+    "Synergism.ts#L2606-L2612": "  multiplier = multiplier.times(\n    Decimal.pow(\n      1e4,\n      player.researches[5]\n        * (1 + (1 / 2) * player.challengecompletions[14])\n    )\n  )",
     "Synergism.ts#L2610": "        * (1 + (1 / 2) * player.challengecompletions[14])",
     "Synergism.ts#L2614": "    Decimal.pow(2.5, player.researches[26])",
     "Synergism.ts#L2617": "    Decimal.pow(2.5, player.researches[27])",
@@ -80976,6 +81056,7 @@
     "singularity.ts#L4246": "    maxLookahead += getOcteractUpgradeEffect('octeractFastForward', 'lookahead')",
     "singularity.ts#L4336-L4341": "  return (\n    getShopUpgradeEffects('shopSingularityPenaltyDebuff', 'singularityPenaltyReducers')\n    + (player.insideSingularityChallenge\n      ? getAmbrosiaUpgradeEffects('ambrosiaSingReduction2', 'singularityReduction')\n      : getAmbrosiaUpgradeEffects('ambrosiaSingReduction1', 'singularityReduction'))\n  )",
     "singularity.ts#L4439": "  baseDebuffMultiplier *= getShopUpgradeEffects('shopHorseShoe', 'singularityPenaltyMult')",
+    "Helper.ts#L548-L568": "    case 'addObtainium': {\n      // If in challenge 14, abort and do not award obtainium\n      if (player.currentChallenge.ascension === 14) {\n        break\n      }\n\n      let obtainiumGain = calculateResearchAutomaticObtainium(time, globalSpeedMult)\n      if (\n        player.singularityChallenges.taxmanLastStand.enabled\n        && player.singularityChallenges.taxmanLastStand.completions >= 2\n      ) {\n        obtainiumGain = Decimal.min(\n          obtainiumGain,\n          player.obtainium.times(100).plus(1)\n        )\n      }\n\n      // Add Obtainium\n      player.obtainium = player.obtainium.add(obtainiumGain)\n      break\n    }",
     "singularity.ts#L4098-L4113": "export const getLastUpgradeInfo = (\n  perk: SingularityPerk,\n  singularityCount: number\n): { level: number; singularity: number; next: number | null } => {\n  for (let i = perk.levels.length - 1; i >= 0; i--) {\n    if (singularityCount >= perk.levels[i]) {\n      return {\n        level: i + 1,\n        singularity: perk.levels[i],\n        next: i < perk.levels.length - 1 ? perk.levels[i + 1] : null\n      }\n    }\n  }\n\n  return { level: 0, singularity: perk.levels[0], next: perk.levels[0] }\n}",
     "singularity.ts#L3064": "    levels: [1],",
     "singularity.ts#L3072": "    levels: [1],",

@@ -747,6 +747,37 @@ for (const path of auditPaths) {
   }
   scan(file);
 }
+const automaticObtainium = 'src-calculate-research-automatic-obtainium';
+const automaticObtainiumFormula = declarations.get('calculateResearchAutomaticObtainium');
+const generatedLinks = new Map(edges.map(edge => [`${edge.from}:${edge.to}`, edge]));
+for (const [target, entries] of Object.entries(read('./research-effects.json'))) {
+  for (const [number, [source, note]] of Object.entries(entries)) {
+    const from = catalog.Research[`researches[${number}]`];
+    const link = generatedLinks.get(`${from}:${target}`);
+    if (link?.kind !== 'reads' || !source.startsWith(link.source.split('#')[0] + '#')) {
+      throw new Error(`Research effect no longer matches generated read: ${from} → ${target}`);
+    }
+    Object.assign(link, { kind: 'factor', note, figures: 'L is this research’s purchased level.', source });
+    if (target === automaticObtainium) {
+      link.note = number === '61' ? 'Unlocks passive Obtainium on normal and offline ticks.' : 'Increases passive Obtainium without unlocking the tick payout on its own.';
+      link.figures = `${note} L is this research’s purchased level.`;
+      link.formulaSource = anchor(automaticObtainiumFormula);
+    }
+  }
+}
+catalogDetails['research-61'].note = 'Unlocks automatic Obtainium during normal play and offline progress. It supplies 0.5 to the payout coefficient at level 1. Challenge 14 disables this income.';
+catalogDetails[automaticObtainium] = {
+  label: 'Automatic Obtainium',
+  aliases: [...known.get(automaticObtainium).aliases, known.get(automaticObtainium).label],
+  registrySource: anchor(automaticObtainiumFormula),
+  note: 'Calculates passive Obtainium for an elapsed interval. Outside Challenge 14, take the larger of the ordinary and eligible Ant-adjusted values, then multiply by 0.5 × Research 3×11 level + 0.1 × Research 3×12 level + 0.8 × Cube Upgrade 1×3 level. Cube Upgrade 5×7 enables the Ant-adjusted candidate, which uses the Ant Sacrifice multiplier and the Reborn ELO stage modifier.'
+};
+const automaticTools = declarations.get('automaticTools');
+const addObtainium = automaticTools.body.statements.find(ts.isSwitchStatement).caseBlock.clauses
+  .find(clause => ts.isCaseClause(clause) && clause.expression.text === 'addObtainium');
+edge(automaticObtainium, 'obtainium-balance', addObtainium,
+  'Adds the passive payout to your Obtainium balance on eligible ticks.', 'factor', automaticObtainiumFormula,
+  'No payout during Challenge 14. While Taxman’s Last Stand is active with at least two completions, the credit per tick cannot exceed 100 × the current Obtainium balance + 1.');
 const singularityPerks = {};
 const addPerk = declarations.get('addCodeSingularityPerkBonus');
 const perkUnlock = declarations.get('getLastUpgradeInfo');
