@@ -1836,7 +1836,8 @@
         "researches[1]",
         "player.researches[1]",
         "Research 1"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Multiplies the free Accelerator count through its multiplicative pool. Factor = 1 + (purchased level / 5) × (1 + current Challenge 14 completions / 2)."
     },
     "research-2": {
       "label": "Research 1×2",
@@ -1847,7 +1848,8 @@
         "researches[2]",
         "player.researches[2]",
         "Research 2"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Multiplies the free Multiplier count through its multiplicative pool. Factor = 1 + (purchased level / 5) × (1 + current Challenge 14 completions / 2)."
     },
     "research-3": {
       "label": "Research 1×3",
@@ -1858,7 +1860,8 @@
         "researches[3]",
         "player.researches[3]",
         "Research 3"
-      ]
+      ],
+      "note": "Free Accelerator Boost multiplicative pool: Multiplies the free Accelerator Boost count through its multiplicative pool. Factor = 1 + (purchased level / 5) × (1 + current Challenge 14 completions / 2)."
     },
     "research-4": {
       "label": "Research 1×4",
@@ -1869,7 +1872,8 @@
         "researches[4]",
         "player.researches[4]",
         "Research 4"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.1 × purchased level × (1 + C14), where C14 is current Challenge 14 completions."
     },
     "research-5": {
       "label": "Research 1×5",
@@ -1880,7 +1884,8 @@
         "researches[5]",
         "player.researches[5]",
         "Research 5"
-      ]
+      ],
+      "note": "Global Crystal Multiplier: Multiplies Crystal production by 10,000 ^ [purchased level × (1 + C14 / 2)], where C14 is current Challenge 14 completions."
     },
     "research-6": {
       "label": "Research 1×6",
@@ -1891,7 +1896,8 @@
         "researches[6]",
         "player.researches[6]",
         "Research 6"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 20 (5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10."
     },
     "research-7": {
       "label": "Research 1×7",
@@ -1902,7 +1908,8 @@
         "researches[7]",
         "player.researches[7]",
         "Research 7"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 25 (4 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10."
     },
     "research-8": {
       "label": "Research 1×8",
@@ -1913,7 +1920,8 @@
         "researches[8]",
         "player.researches[8]",
         "Research 8"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 40 (2.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10."
     },
     "research-9": {
       "label": "Research 1×9",
@@ -1924,7 +1932,8 @@
         "researches[9]",
         "player.researches[9]",
         "Research 9"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds 3 × purchased level / 200 (1.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10."
     },
     "research-10": {
       "label": "Research 1×10",
@@ -1935,7 +1944,8 @@
         "researches[10]",
         "player.researches[10]",
         "Research 10"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 200 (0.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×6–1×10."
     },
     "research-11": {
       "label": "Research 1×11",
@@ -1946,7 +1956,8 @@
         "researches[11]",
         "player.researches[11]",
         "Research 11"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 20 (5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15."
     },
     "research-12": {
       "label": "Research 1×12",
@@ -1957,7 +1968,8 @@
         "researches[12]",
         "player.researches[12]",
         "Research 12"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 25 (4 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15."
     },
     "research-13": {
       "label": "Research 1×13",
@@ -1968,7 +1980,8 @@
         "researches[13]",
         "player.researches[13]",
         "Research 13"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 40 (2.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15."
     },
     "research-14": {
       "label": "Research 1×14",
@@ -1979,7 +1992,8 @@
         "researches[14]",
         "player.researches[14]",
         "Research 14"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds 3 × purchased level / 200 (1.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15."
     },
     "research-15": {
       "label": "Research 1×15",
@@ -1990,7 +2004,8 @@
         "researches[15]",
         "player.researches[15]",
         "Research 15"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Adds to the shared Research multiplier applied to the free-count additive pool. Adds purchased level / 200 (0.5 percentage points per level) to a shared factor starting at 1, summed with the other four Researches 1×11–1×15."
     },
     "research-16": {
       "label": "Research 1×16",
@@ -2001,7 +2016,8 @@
         "researches[16]",
         "player.researches[16]",
         "Research 16"
-      ]
+      ],
+      "note": "Free Accelerator Boost multiplicative pool: Adds to the shared Research factor for free Accelerator Boosts. Shared factor = 1 + (purchased level + R) / 20, where purchased level is this Research level and R is Research 1×17 level. The factor applies to the additive pool before the final cap and floor."
     },
     "research-17": {
       "label": "Research 1×17",
@@ -2012,7 +2028,8 @@
         "researches[17]",
         "player.researches[17]",
         "Research 17"
-      ]
+      ],
+      "note": "Coin Exponent Stats Product: Multiplies the Coin production exponent by 1 + 0.001 × purchased level, rather than multiplying Coin gain directly. Researches 1×16–1×17: Increases the shared multiplier for free Accelerator Boosts."
     },
     "research-18": {
       "label": "Research 1×18",
@@ -2023,7 +2040,8 @@
         "researches[18]",
         "player.researches[18]",
         "Research 18"
-      ]
+      ],
+      "note": "Accelerators per Boost: Adds two per level."
     },
     "research-19": {
       "label": "Research 1×19",
@@ -2034,7 +2052,8 @@
         "researches[19]",
         "player.researches[19]",
         "Research 19"
-      ]
+      ],
+      "note": "Accelerators per Boost: Adds two per level."
     },
     "research-20": {
       "label": "Research 1×20",
@@ -2045,7 +2064,8 @@
         "researches[20]",
         "player.researches[20]",
         "Research 20"
-      ]
+      ],
+      "note": "Accelerators per Boost: Adds three per level."
     },
     "research-21": {
       "label": "Research 1×21",
@@ -2056,7 +2076,8 @@
         "researches[21]",
         "player.researches[21]",
         "Research 21"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.01 × purchased level."
     },
     "research-22": {
       "label": "Research 1×22",
@@ -2067,7 +2088,8 @@
         "researches[22]",
         "player.researches[22]",
         "Research 22"
-      ]
+      ],
+      "note": "Rune EXP Mult: Adds 0.6 × purchased level to the additive Rune EXP per Offering multiplier before the independent multipliers are applied."
     },
     "research-23": {
       "label": "Research 1×23",
@@ -2078,7 +2100,8 @@
         "researches[23]",
         "player.researches[23]",
         "Research 23"
-      ]
+      ],
+      "note": "Rune EXP Mult: Adds 0.3 × purchased level to the additive Rune EXP per Offering multiplier before the independent multipliers are applied."
     },
     "research-24": {
       "label": "Research 1×24",
@@ -2089,7 +2112,8 @@
         "researches[24]",
         "player.researches[24]",
         "Research 24"
-      ]
+      ],
+      "note": "Base Offering Stats Sum: Adds 0.4 × purchased level to base Offerings before multipliers."
     },
     "research-25": {
       "label": "Research 1×25",
@@ -2100,7 +2124,8 @@
         "researches[25]",
         "player.researches[25]",
         "Research 25"
-      ]
+      ],
+      "note": "Base Offering Stats Sum: Adds 0.6 × purchased level to base Offerings before multipliers."
     },
     "research-26": {
       "label": "Research 2×1",
@@ -2111,7 +2136,8 @@
         "researches[26]",
         "player.researches[26]",
         "Research 26"
-      ]
+      ],
+      "note": "Global Crystal Multiplier: Multiplies Crystal production by 2.5 ^ purchased level."
     },
     "research-27": {
       "label": "Research 2×2",
@@ -2122,7 +2148,8 @@
         "researches[27]",
         "player.researches[27]",
         "Research 27"
-      ]
+      ],
+      "note": "Global Crystal Multiplier: Multiplies Crystal production by 2.5 ^ purchased level."
     },
     "research-28": {
       "label": "Research 2×3",
@@ -2133,7 +2160,8 @@
         "researches[28]",
         "player.researches[28]",
         "Research 28"
-      ]
+      ],
+      "note": "Crystal Exponent: Adds 0.08 × purchased level to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent."
     },
     "research-29": {
       "label": "Research 2×4",
@@ -2144,7 +2172,8 @@
         "researches[29]",
         "player.researches[29]",
         "Research 29"
-      ]
+      ],
+      "note": "Crystal Exponent: Adds 0.08 × purchased level to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent."
     },
     "research-30": {
       "label": "Research 2×5",
@@ -2155,7 +2184,8 @@
         "researches[30]",
         "player.researches[30]",
         "Research 30"
-      ]
+      ],
+      "note": "Crystal Exponent: Adds 0.04 × purchased level to the Crystal Coin multiplier exponent. That multiplier is (Prestige Shards + 1) raised to the resulting exponent."
     },
     "research-31": {
       "label": "Research 2×6",
@@ -2166,7 +2196,8 @@
         "researches[31]",
         "player.researches[31]",
         "Research 31"
-      ]
+      ],
+      "note": "Adds 4 hours per level to the ordinary offline time cap. The cap is 3 days plus both Research 2×6 and 2×7 bonuses, then multiplied by the Pseudo Coin offline cap factor. This extends the cap, not the speed of offline production. The Tips path uses a separate cap."
     },
     "research-32": {
       "label": "Research 2×7",
@@ -2177,7 +2208,8 @@
         "researches[32]",
         "player.researches[32]",
         "Research 32"
-      ]
+      ],
+      "note": "Adds 4 hours per level to the ordinary offline time cap. The cap is 3 days plus both Research 2×6 and 2×7 bonuses, then multiplied by the Pseudo Coin offline cap factor. This extends the cap, not the speed of offline production. The Tips path uses a separate cap."
     },
     "research-33": {
       "label": "Research 2×8",
@@ -2188,7 +2220,8 @@
         "researches[33]",
         "player.researches[33]",
         "Research 33"
-      ]
+      ],
+      "note": "Raw Multiplier Boosts: Multiplies raw Multiplier Boosts before their floor and C7-completion scaling. Factor = 1 + 0.11 × purchased level, where purchased level is this Research level. The separate Research factors multiply one another."
     },
     "research-34": {
       "label": "Research 2×9",
@@ -2199,7 +2232,8 @@
         "researches[34]",
         "player.researches[34]",
         "Research 34"
-      ]
+      ],
+      "note": "Raw Multiplier Boosts: Multiplies raw Multiplier Boosts before their floor and C7-completion scaling. Factor = 1 + 0.11 × purchased level, where purchased level is this Research level. The separate Research factors multiply one another."
     },
     "research-35": {
       "label": "Research 2×10",
@@ -2210,7 +2244,8 @@
         "researches[35]",
         "player.researches[35]",
         "Research 35"
-      ]
+      ],
+      "note": "Raw Multiplier Boosts: Multiplies raw Multiplier Boosts before their floor and C7-completion scaling. Factor = 1 + 0.11 × purchased level, where purchased level is this Research level. The separate Research factors multiply one another."
     },
     "research-36": {
       "label": "Research 2×11",
@@ -2221,7 +2256,8 @@
         "researches[36]",
         "player.researches[36]",
         "Research 36"
-      ]
+      ],
+      "note": "Building Power: Multiplies Building Power before the Ant upgrade factor, Cube upgrade powers and C7 override. Factor = 1 + 0.05 × purchased level, with purchased level the level of this Research. The resulting Building Power is the base raised to the total owned Coin buildings for the Building Power Coin multiplier."
     },
     "research-37": {
       "label": "Research 2×12",
@@ -2232,7 +2268,8 @@
         "researches[37]",
         "player.researches[37]",
         "Research 37"
-      ]
+      ],
+      "note": "Building Power: Multiplies Building Power before the Ant upgrade factor, Cube upgrade powers and C7 override. Factor = 1 + 0.025 × purchased level, with purchased level the level of this Research. The resulting Building Power is the base raised to the total owned Coin buildings for the Building Power Coin multiplier."
     },
     "research-38": {
       "label": "Research 2×13",
@@ -2243,7 +2280,8 @@
         "researches[38]",
         "player.researches[38]",
         "Research 38"
-      ]
+      ],
+      "note": "Building Power: Multiplies Building Power before the Ant upgrade factor, Cube upgrade powers and C7 override. Factor = 1 + 0.025 × purchased level, with purchased level the level of this Research. The resulting Building Power is the base raised to the total owned Coin buildings for the Building Power Coin multiplier."
     },
     "research-39": {
       "label": "Research 2×14",
@@ -2254,7 +2292,8 @@
         "researches[39]",
         "player.researches[39]",
         "Research 39"
-      ]
+      ],
+      "note": "Global Crystal Multiplier: Lets Building Power boost Crystal production. When bought, multiplies Crystal production by the Building Power Coin multiplier raised to 1/50. Otherwise this factor is 1."
     },
     "research-40": {
       "label": "Research 2×15",
@@ -2265,7 +2304,8 @@
         "researches[40]",
         "player.researches[40]",
         "Research 40"
-      ]
+      ],
+      "note": "Global Mythos Multiplier: Lets the Building Power Coin multiplier also boost Mythos production at reduced strength. If Research level > 0.5, multiply by (Building Power Coin multiplier)^(1/250), equivalent to Building Power^(owned Coin buildings / 250). Otherwise ×1."
     },
     "research-41": {
       "label": "Research 2×16",
@@ -2276,7 +2316,8 @@
         "researches[41]",
         "player.researches[41]",
         "Research 41"
-      ]
+      ],
+      "note": "Autobuyer Upgrade 2×3: Reapplies this automation upgrade on Reincarnation-tier resets that call resetUpgrades(3). Sets the automation upgrade flag to the corresponding research level."
     },
     "research-42": {
       "label": "Research 2×17",
@@ -2287,7 +2328,8 @@
         "researches[42]",
         "player.researches[42]",
         "Research 42"
-      ]
+      ],
+      "note": "Autobuyer Upgrade 2×5: Reapplies this automation upgrade on Reincarnation-tier resets that call resetUpgrades(3). Sets the automation upgrade flag to the corresponding research level."
     },
     "research-43": {
       "label": "Research 2×18",
@@ -2298,7 +2340,8 @@
         "researches[43]",
         "player.researches[43]",
         "Research 43"
-      ]
+      ],
+      "note": "Autobuyer Upgrade 3×1: Reapplies this automation upgrade on Reincarnation-tier resets that call resetUpgrades(3). Sets the automation upgrade flag to the corresponding research level."
     },
     "research-44": {
       "label": "Research 2×19",
@@ -2309,7 +2352,8 @@
         "researches[44]",
         "player.researches[44]",
         "Research 44"
-      ]
+      ],
+      "note": "Autobuyer Upgrade 3×2: Reapplies this automation upgrade on Reincarnation-tier resets that call resetUpgrades(3). Sets the automation upgrade flag to the corresponding research level."
     },
     "research-45": {
       "label": "Research 2×20",
@@ -2320,7 +2364,8 @@
         "researches[45]",
         "player.researches[45]",
         "Research 45"
-      ]
+      ],
+      "note": "Autobuyer Upgrade 3×3: Reapplies this automation upgrade on Reincarnation-tier resets that call resetUpgrades(3). Sets the automation upgrade flag to the corresponding research level."
     },
     "research-46": {
       "label": "Research 2×21",
@@ -2331,7 +2376,8 @@
         "researches[46]",
         "player.researches[46]",
         "Research 46"
-      ]
+      ],
+      "note": "Auto Reincarnate: Unlocks the time and amount branches of Auto Reincarnate. The automation toggle must also be on. Both branches require this Research, no active Transcension or Reincarnation Challenge, at least 1e300 Transcend Shards, and not being in C12. Time mode waits for max(0.01 s, configured delay); amount mode requires projected Reincarnation Point gain ≥ (current Reincarnation Points + 1) × 10^configured amount."
     },
     "research-47": {
       "label": "Research 2×22",
@@ -2342,7 +2388,8 @@
         "researches[47]",
         "player.researches[47]",
         "Research 47"
-      ]
+      ],
+      "note": "Particle Upgrades 1–5 purchase eligibility: Unlocks purchases of Particle Upgrades 1–5 (Reincarnation upgrades). Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost."
     },
     "research-48": {
       "label": "Research 2×23",
@@ -2353,7 +2400,8 @@
         "researches[48]",
         "player.researches[48]",
         "Research 48"
-      ]
+      ],
+      "note": "Particle Upgrades 6–10 purchase eligibility: Unlocks purchases of Particle Upgrades 6–10 (Reincarnation upgrades). Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost."
     },
     "research-49": {
       "label": "Research 2×24",
@@ -2364,7 +2412,8 @@
         "researches[49]",
         "player.researches[49]",
         "Research 49"
-      ]
+      ],
+      "note": "Particle Upgrades 11–15 purchase eligibility: Unlocks purchases of Particle Upgrades 11–15 (Reincarnation upgrades). Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost."
     },
     "research-50": {
       "label": "Research 2×25",
@@ -2375,7 +2424,8 @@
         "researches[50]",
         "player.researches[50]",
         "Research 50"
-      ]
+      ],
+      "note": "Particle Upgrades 16–20 purchase eligibility: Unlocks purchases of Particle Upgrades 16–20 (Reincarnation upgrades). Research level > 0 satisfies the purchase gate for those five upgrades. The upgrade is not granted automatically; purchase still requires its normal Particle cost."
     },
     "research-51": {
       "label": "Research 3×1",
@@ -2386,7 +2436,8 @@
         "researches[51]",
         "player.researches[51]",
         "Research 51"
-      ]
+      ],
+      "note": "Tax Exponent Stats Product: Multiplies the tax exponent by 1 − 0.06 × purchased level."
     },
     "research-52": {
       "label": "Research 3×2",
@@ -2397,7 +2448,8 @@
         "researches[52]",
         "player.researches[52]",
         "Research 52"
-      ]
+      ],
+      "note": "Tax Exponent Stats Product: Multiplies the tax exponent by 1 − 0.05 × purchased level."
     },
     "research-53": {
       "label": "Research 3×3",
@@ -2408,7 +2460,8 @@
         "researches[53]",
         "player.researches[53]",
         "Research 53"
-      ]
+      ],
+      "note": "Tax Exponent Stats Product: Multiplies the tax exponent by 1 − 0.05 × purchased level."
     },
     "research-54": {
       "label": "Research 3×4",
@@ -2419,7 +2472,8 @@
         "researches[54]",
         "player.researches[54]",
         "Research 54"
-      ]
+      ],
+      "note": "Tax Exponent Stats Product: Multiplies the tax exponent by 1 − 0.05 × purchased level."
     },
     "research-55": {
       "label": "Research 3×5",
@@ -2430,7 +2484,8 @@
         "researches[55]",
         "player.researches[55]",
         "Research 55"
-      ]
+      ],
+      "note": "Tax Exponent Stats Product: Multiplies the tax exponent by 1 − 0.05 × purchased level."
     },
     "research-56": {
       "label": "Research 3×6",
@@ -2441,7 +2496,8 @@
         "Research 3×6",
         "player.researches[56]",
         "Research 56"
-      ]
+      ],
+      "note": "Raw Construction: Adds 0.05 per level."
     },
     "research-57": {
       "label": "Research 3×7",
@@ -2452,7 +2508,8 @@
         "Research 3×7",
         "player.researches[57]",
         "Research 57"
-      ]
+      ],
+      "note": "Raw Construction: Adds 0.05 per level."
     },
     "research-58": {
       "label": "Research 3×8",
@@ -2463,7 +2520,8 @@
         "Research 3×8",
         "player.researches[58]",
         "Research 58"
-      ]
+      ],
+      "note": "Raw Construction: Adds 0.05 per level."
     },
     "research-59": {
       "label": "Research 3×9",
@@ -2474,7 +2532,8 @@
         "Research 3×9",
         "player.researches[59]",
         "Research 59"
-      ]
+      ],
+      "note": "Raw Construction: Adds 0.05 per level."
     },
     "research-60": {
       "label": "Research 3×10",
@@ -2485,7 +2544,8 @@
         "Research 3×10",
         "player.researches[60]",
         "Research 60"
-      ]
+      ],
+      "note": "Raw Construction: Adds 0.05 per level."
     },
     "research-61": {
       "label": "Research 3×11",
@@ -2508,7 +2568,8 @@
         "researches[62]",
         "player.researches[62]",
         "Research 62"
-      ]
+      ],
+      "note": "Automatic Obtainium: Increases passive Obtainium without unlocking the tick payout on its own. Adds 0.1 × purchased level to the automatic Obtainium coefficient; this research does not replace the Research 3×11 unlock for normal and offline ticks. Challenge 14 disables the payout."
     },
     "research-63": {
       "label": "Research 3×13",
@@ -2519,7 +2580,8 @@
         "researches[63]",
         "player.researches[63]",
         "Research 63"
-      ]
+      ],
+      "note": "Base Obtainium Stats Sum: Adds 1 base Obtainium per level once the Reincarnation timer reaches 2 seconds. Adds the purchased level at a timer of at least 2 seconds; otherwise adds zero."
     },
     "research-64": {
       "label": "Research 3×14",
@@ -2530,7 +2592,8 @@
         "researches[64]",
         "player.researches[64]",
         "Research 64"
-      ]
+      ],
+      "note": "Base Obtainium Stats Sum: Adds 2 base Obtainium per level once the Reincarnation timer reaches 5 seconds. Adds twice the purchased level at a timer of at least 5 seconds; otherwise adds zero."
     },
     "research-65": {
       "label": "Research 3×15",
@@ -2541,7 +2604,8 @@
         "researches[65]",
         "player.researches[65]",
         "Research 65"
-      ]
+      ],
+      "note": "Obtainium Stats Product: Multiplies Obtainium gain by 1 + purchased level / 5."
     },
     "research-66": {
       "label": "Research 3×16",
@@ -2552,7 +2616,8 @@
         "researches[66]",
         "player.researches[66]",
         "Research 66"
-      ]
+      ],
+      "note": "Challenge 1 completion cap: Increases the normal completion cap. Normal cap = 25 + 5 × purchased level, where  With One Challenge Cap the limit is 1; otherwise Research 5×5, if owned, replaces this formula with the configured Transcension challenge cap."
     },
     "research-67": {
       "label": "Research 3×17",
@@ -2563,7 +2628,8 @@
         "researches[67]",
         "player.researches[67]",
         "Research 67"
-      ]
+      ],
+      "note": "Challenge 2 completion cap: Increases the normal completion cap. Normal cap = 25 + 5 × purchased level, where  With One Challenge Cap the limit is 1; otherwise Research 5×5, if owned, replaces this formula with the configured Transcension challenge cap."
     },
     "research-68": {
       "label": "Research 3×18",
@@ -2574,7 +2640,8 @@
         "researches[68]",
         "player.researches[68]",
         "Research 68"
-      ]
+      ],
+      "note": "Challenge 3 completion cap: Increases the normal completion cap. Normal cap = 25 + 5 × purchased level, where  With One Challenge Cap the limit is 1; otherwise Research 5×5, if owned, replaces this formula with the configured Transcension challenge cap."
     },
     "research-69": {
       "label": "Research 3×19",
@@ -2585,7 +2652,8 @@
         "researches[69]",
         "player.researches[69]",
         "Research 69"
-      ]
+      ],
+      "note": "Challenge 4 completion cap: Increases the normal completion cap. Normal cap = 25 + 5 × purchased level, where  With One Challenge Cap the limit is 1; otherwise Research 5×5, if owned, replaces this formula with the configured Transcension challenge cap."
     },
     "research-70": {
       "label": "Research 3×20",
@@ -2596,7 +2664,8 @@
         "researches[70]",
         "player.researches[70]",
         "Research 70"
-      ]
+      ],
+      "note": "Challenge 5 completion cap: Increases the normal completion cap. Normal cap = 25 + 5 × purchased level, where  With One Challenge Cap the limit is 1; otherwise Research 5×5, if owned, replaces this formula with the configured Transcension challenge cap."
     },
     "research-71": {
       "label": "Research 3×21",
@@ -2607,7 +2676,8 @@
         "researches[71]",
         "player.researches[71]",
         "Research 71"
-      ]
+      ],
+      "note": "Automatic Challenge 1 completions: Enables this automatic completion check during a Reincarnation Challenge. Checks affordability against the normal requirement ^ 1.25. The count is limited by affordability, the challenge cap, the highest completions previously earned, and the per-tick completion allowance."
     },
     "research-72": {
       "label": "Research 3×22",
@@ -2618,7 +2688,8 @@
         "researches[72]",
         "player.researches[72]",
         "Research 72"
-      ]
+      ],
+      "note": "Automatic Challenge 2 completions: Enables this automatic completion check during a Reincarnation Challenge. Checks affordability against the normal requirement ^ 1.6. The count is limited by affordability, the challenge cap, the highest completions previously earned, and the per-tick completion allowance."
     },
     "research-73": {
       "label": "Research 3×23",
@@ -2629,7 +2700,8 @@
         "researches[73]",
         "player.researches[73]",
         "Research 73"
-      ]
+      ],
+      "note": "Automatic Challenge 3 completions: Enables this automatic completion check during a Reincarnation Challenge. Checks affordability against the normal requirement ^ 1.7. The count is limited by affordability, the challenge cap, the highest completions previously earned, and the per-tick completion allowance."
     },
     "research-74": {
       "label": "Research 3×24",
@@ -2640,7 +2712,8 @@
         "researches[74]",
         "player.researches[74]",
         "Research 74"
-      ]
+      ],
+      "note": "Automatic Challenge 4 completions: Enables this automatic completion check during a Reincarnation Challenge. Checks affordability against the normal requirement ^ 1.45. The count is limited by affordability, the challenge cap, the highest completions previously earned, and the per-tick completion allowance."
     },
     "research-75": {
       "label": "Research 3×25",
@@ -2651,7 +2724,8 @@
         "researches[75]",
         "player.researches[75]",
         "Research 75"
-      ]
+      ],
+      "note": "Automatic Challenge 5 completions: Enables this automatic completion check during a Reincarnation Challenge. Checks affordability against the normal requirement ^ 2. The count is limited by affordability, the challenge cap, the highest completions previously earned, and the per-tick completion allowance."
     },
     "research-76": {
       "label": "Research 4×1",
@@ -2662,7 +2736,8 @@
         "researches[76]",
         "player.researches[76]",
         "Research 76"
-      ]
+      ],
+      "note": "Obtainium Stats Product: Multiplies Obtainium gain by 1 + purchased level / 10."
     },
     "research-77": {
       "label": "Research 4×2",
@@ -2673,7 +2748,8 @@
         "researches[77]",
         "player.researches[77]",
         "Research 77"
-      ]
+      ],
+      "note": "Thrift Rune OOM Increase: Adds purchased level to the Thrift Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-78": {
       "label": "Research 4×3",
@@ -2684,7 +2760,8 @@
         "researches[78]",
         "player.researches[78]",
         "Research 78"
-      ]
+      ],
+      "note": "Speed Rune OOM Increase: Adds purchased level to the Speed Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-79": {
       "label": "Research 4×4",
@@ -2695,7 +2772,8 @@
         "researches[79]",
         "player.researches[79]",
         "Research 79"
-      ]
+      ],
+      "note": "Prism Rune OOM Increase: Adds purchased level to the Prism Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-80": {
       "label": "Research 4×5",
@@ -2719,7 +2797,8 @@
         "researches[81]",
         "player.researches[81]",
         "Research 81"
-      ]
+      ],
+      "note": "Obtainium Stats Product: Multiplies Obtainium gain by 1 + purchased level / 10."
     },
     "research-82": {
       "label": "Research 4×7",
@@ -2730,7 +2809,8 @@
         "researches[82]",
         "player.researches[82]",
         "Research 82"
-      ]
+      ],
+      "note": "Superior Intellect Rune: Unlocks the Rune of Superior Intellect, making it eligible for purchase and its effects. Its unlock test is Research level > 0. A locked Rune has effective level 0. Once unlocked, its effective level feeds the Offering, Obtainium and Ant Speed formulas."
     },
     "research-83": {
       "label": "Research 4×8",
@@ -2754,7 +2834,8 @@
         "researches[84]",
         "player.researches[84]",
         "Research 84"
-      ]
+      ],
+      "note": "Superior Intellect effective Rune level: Multiplies Superior Intellect’s effective level, not purchased levels or EXP. The SI-only factor is 1 + purchased level / 200 (0.5% per Research level purchased level). It multiplies purchased plus free Rune levels alongside the shared Rune effectiveness factor. A locked Rune stays at 0, and C9 overrides its effective level to 1 when unlocked."
     },
     "research-85": {
       "label": "Research 4×10",
@@ -2765,7 +2846,8 @@
         "researches[85]",
         "player.researches[85]",
         "Research 85"
-      ]
+      ],
+      "note": "Offering Stats Product: Multiplies Offering gain by 1 + C × purchased level / 10,000, where C is the sum of current challenge completions."
     },
     "research-86": {
       "label": "Research 4×11",
@@ -2776,7 +2858,8 @@
         "researches[86]",
         "player.researches[86]",
         "Research 86"
-      ]
+      ],
+      "note": "Free Accelerator multiplicative pool: Multiplies by 1 + level / 20."
     },
     "research-87": {
       "label": "Research 4×12",
@@ -2787,7 +2870,8 @@
         "researches[87]",
         "player.researches[87]",
         "Research 87"
-      ]
+      ],
+      "note": "Free Multiplier multiplicative pool: Multiplies by 1 + level / 20."
     },
     "research-88": {
       "label": "Research 4×13",
@@ -2798,7 +2882,8 @@
         "researches[88]",
         "player.researches[88]",
         "Research 88"
-      ]
+      ],
+      "note": "Free Accelerator Boost multiplicative pool: Multiplies by 1 + level / 20."
     },
     "research-89": {
       "label": "Research 4×14",
@@ -2809,7 +2894,8 @@
         "researches[89]",
         "player.researches[89]",
         "Research 89"
-      ]
+      ],
+      "note": "Raw Multiplier Boosts: Multiplies raw Multiplier Boosts before their floor and C7-completion scaling. Factor = 1 + 0.20 × purchased level, where purchased level is this Research level. The separate Research factors multiply one another."
     },
     "research-90": {
       "label": "Research 4×15",
@@ -2820,7 +2906,8 @@
         "researches[90]",
         "player.researches[90]",
         "Research 90"
-      ]
+      ],
+      "note": "Duplication Rune OOM Increase: Adds purchased level to the Duplication Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels. First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.01 × purchased level."
     },
     "research-91": {
       "label": "Research 4×16",
@@ -2831,7 +2918,8 @@
         "researches[91]",
         "player.researches[91]",
         "Research 91"
-      ]
+      ],
+      "note": "Rune EXP Mult: Multiplies Rune EXP per Offering by 1 + purchased level / 20."
     },
     "research-92": {
       "label": "Research 4×17",
@@ -2842,7 +2930,8 @@
         "researches[92]",
         "player.researches[92]",
         "Research 92"
-      ]
+      ],
+      "note": "Rune EXP Mult: Multiplies Rune EXP per Offering by 1 + purchased level / 20."
     },
     "research-93": {
       "label": "Research 4×18",
@@ -2853,7 +2942,8 @@
         "researches[93]",
         "player.researches[93]",
         "Research 93"
-      ]
+      ],
+      "note": "Free Accelerator Boost additive pool: Adds research level times floor(sum of rune levels / 20)."
     },
     "research-94": {
       "label": "Research 4×19",
@@ -2864,7 +2954,8 @@
         "researches[94]",
         "player.researches[94]",
         "Research 94"
-      ]
+      ],
+      "note": "Free Multiplier additive pool: Adds 20 × research level × floor(sum of rune levels / 8)."
     },
     "research-95": {
       "label": "Research 4×20",
@@ -2875,7 +2966,8 @@
         "researches[95]",
         "player.researches[95]",
         "Research 95"
-      ]
+      ],
+      "note": "Base Offering Stats Sum: Adds 15 base Offerings when purchased. Adds 15 before other Offering multipliers, or zero if unpurchased."
     },
     "research-96": {
       "label": "Research 4×21",
@@ -2885,7 +2977,8 @@
         "researches[96]",
         "Research 96",
         "player.researches[96]"
-      ]
+      ],
+      "note": "Raw Ant Speed: Raises 1 + level / 5000 to purchased workers."
     },
     "research-97": {
       "label": "Research 4×22",
@@ -2896,7 +2989,8 @@
         "researches[97]",
         "player.researches[97]",
         "Research 97"
-      ]
+      ],
+      "note": "Compute Free Ant Upgrade Levels: Adds 2 × purchased level to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
     },
     "research-98": {
       "label": "Research 4×23",
@@ -2907,7 +3001,8 @@
         "researches[98]",
         "player.researches[98]",
         "Research 98"
-      ]
+      ],
+      "note": "Compute Free Ant Upgrade Levels: Adds 2 × purchased level to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
     },
     "research-99": {
       "label": "Research 4×24",
@@ -2918,7 +3013,8 @@
         "researches[99]",
         "player.researches[99]",
         "Research 99"
-      ]
+      ],
+      "note": "Quark export rate: Adds to the base export rate before the Octeract export multiplier. Adds 1 Quark per hour per research level to the base rate of 5, before the Octeract export multiplier."
     },
     "research-100": {
       "label": "Research 4×25",
@@ -2929,7 +3025,8 @@
         "researches[100]",
         "player.researches[100]",
         "Research 100"
-      ]
+      ],
+      "note": "Quark export rate: Adds to the base export rate before the Octeract export multiplier. Adds 1 Quark per hour per research level to the base rate of 5, before the Octeract export multiplier."
     },
     "research-101": {
       "label": "Research 5×1",
@@ -2940,7 +3037,8 @@
         "researches[101]",
         "player.researches[101]",
         "Research 101"
-      ]
+      ],
+      "note": "Ant Speed ant upgrade: Raises the base of the Inceptus Ant Speed upgrade’s exponential effect. Inceptus factor = (1.1 + (purchased level + R) / 1,000)^N, where purchased level is this Research level, R is Research 7×12 level, and N is the effective Inceptus level. At N = 0 the effect remains ×1."
     },
     "research-102": {
       "label": "Research 5×2",
@@ -2951,7 +3049,8 @@
         "researches[102]",
         "player.researches[102]",
         "Research 102"
-      ]
+      ],
+      "note": "Compute Free Ant Upgrade Levels: Adds 1 × purchased level to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
     },
     "research-103": {
       "label": "Research 5×3",
@@ -2961,7 +3060,8 @@
         "researches[103]",
         "Research 103",
         "player.researches[103]"
-      ]
+      ],
+      "note": "Ant Sacrifice Reward Multiplier: Multiplies by 1 + 0.05 × level."
     },
     "research-104": {
       "label": "Research 5×4",
@@ -2971,7 +3071,8 @@
         "researches[104]",
         "Research 104",
         "player.researches[104]"
-      ]
+      ],
+      "note": "Ant Sacrifice Reward Multiplier: Multiplies by 1 + 0.05 × level."
     },
     "research-105": {
       "label": "Research 5×5",
@@ -2982,7 +3083,8 @@
         "researches[105]",
         "player.researches[105]",
         "Research 105"
-      ]
+      ],
+      "note": "Transcension Challenge completion caps: Raises the maximum completions of each of C1–C5; does not grant completions. With this Research the cap is 400. The One Challenge Cap Exalt overrides it to 1; without the Research or Exalt, each cap is 25 + 5 × that challenge’s cap Research level."
     },
     "research-106": {
       "label": "Research 5×6",
@@ -2993,7 +3095,8 @@
         "researches[106]",
         "player.researches[106]",
         "Research 106"
-      ]
+      ],
+      "note": "Talisman Rune Bonus Stats Sum: Adds 0.001 × purchased level to the multiplier for rune bonus levels supplied by Talismans."
     },
     "research-107": {
       "label": "Research 5×7",
@@ -3004,7 +3107,8 @@
         "researches[107]",
         "player.researches[107]",
         "Research 107"
-      ]
+      ],
+      "note": "Talisman Rune Bonus Stats Sum: Adds 0.001 × purchased level to the multiplier for rune bonus levels supplied by Talismans."
     },
     "research-108": {
       "label": "Research 5×8",
@@ -3014,7 +3118,8 @@
         "researches[108]",
         "Research 108",
         "player.researches[108]"
-      ]
+      ],
+      "note": "Base Ant ELO: Adds 25 ELO per level."
     },
     "research-109": {
       "label": "Research 5×9",
@@ -3024,7 +3129,8 @@
         "researches[109]",
         "Research 109",
         "player.researches[109]"
-      ]
+      ],
+      "note": "Base Ant ELO: Adds 25 ELO per level."
     },
     "research-110": {
       "label": "Research 5×10",
@@ -3034,7 +3140,8 @@
         "researches[110]",
         "Research 110",
         "player.researches[110]"
-      ]
+      ],
+      "note": "Reborn ELO Creation Speed: Multiplies by 1 + level / 50."
     },
     "research-111": {
       "label": "Research 5×11",
@@ -3045,7 +3152,8 @@
         "researches[111]",
         "player.researches[111]",
         "Research 111"
-      ]
+      ],
+      "note": "Speed Rune OOM Increase: Adds purchased level to the Speed Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-112": {
       "label": "Research 5×12",
@@ -3056,7 +3164,8 @@
         "researches[112]",
         "player.researches[112]",
         "Research 112"
-      ]
+      ],
+      "note": "Duplication Rune OOM Increase: Adds purchased level to the Duplication Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-113": {
       "label": "Research 5×13",
@@ -3067,7 +3176,8 @@
         "researches[113]",
         "player.researches[113]",
         "Research 113"
-      ]
+      ],
+      "note": "Prism Rune OOM Increase: Adds purchased level to the Prism Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-114": {
       "label": "Research 5×14",
@@ -3078,7 +3188,8 @@
         "researches[114]",
         "player.researches[114]",
         "Research 114"
-      ]
+      ],
+      "note": "Thrift Rune OOM Increase: Adds purchased level to the Thrift Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-115": {
       "label": "Research 5×15",
@@ -3089,7 +3200,8 @@
         "researches[115]",
         "player.researches[115]",
         "Research 115"
-      ]
+      ],
+      "note": "Superior Intellect OOM Increase: Adds purchased level to the Superior Intellect Rune’s bonus-level coefficient per order of magnitude of invested Rune EXP; it does not directly add purchased Rune levels."
     },
     "research-116": {
       "label": "Research 5×16",
@@ -3100,7 +3212,8 @@
         "researches[116]",
         "player.researches[116]",
         "Research 116"
-      ]
+      ],
+      "note": "Ant Sacrifice count: Adds to the Anthill counter increment per Ant Sacrifice, not the count of sacrifice events. Count increment = (1 + purchased level) × the Ant Sacrifice Count achievement multiplier, with purchased level this Research level. If the Ant Sacrifice to Reincarnation reward is active, the same increment also feeds the Reincarnation count."
     },
     "research-117": {
       "label": "Research 5×17",
@@ -3110,7 +3223,8 @@
         "researches[117]",
         "Research 117",
         "player.researches[117]"
-      ]
+      ],
+      "note": "Raw Ant Speed: Multiplies by 1 + level × sacrifice count / 10,000."
     },
     "research-118": {
       "label": "Research 5×18",
@@ -3121,7 +3235,8 @@
         "researches[118]",
         "player.researches[118]",
         "Research 118"
-      ]
+      ],
+      "note": "Talisman Rune Bonus Stats Sum: Adds 0.002 × purchased level to the multiplier for rune bonus levels supplied by Talismans."
     },
     "research-119": {
       "label": "Research 5×19",
@@ -3132,7 +3247,8 @@
         "researches[119]",
         "player.researches[119]",
         "Research 119"
-      ]
+      ],
+      "note": "Offering Stats Product: Multiplies Offering gain by 1 + purchased level / 200. Obtainium Stats Product: Multiplies Obtainium gain by 1 + purchased level / 200. Wow Cubes projected gain: Increases projected Wow Cube gain."
     },
     "research-120": {
       "label": "Research 5×20",
@@ -3142,7 +3258,8 @@
         "researches[120]",
         "Research 120",
         "player.researches[120]"
-      ]
+      ],
+      "note": "Base Ant ELO: Adds 2 ELO per level. Reborn ELO Creation Speed: Multiplies by 1 + level / 250. Wow Cubes projected gain: Increases projected Wow Cube gain."
     },
     "research-121": {
       "label": "Research 5×21",
@@ -3153,7 +3270,8 @@
         "Research 5×21",
         "player.researches[121]",
         "Research 121"
-      ]
+      ],
+      "note": "Ordinary Global Speed: Multiplies by 1 + level / 50."
     },
     "research-122": {
       "label": "Research 5×22",
@@ -3163,7 +3281,8 @@
         "researches[122]",
         "Research 122",
         "player.researches[122]"
-      ]
+      ],
+      "note": "Ant Sacrifice Reward Multiplier: Multiplies by 1 + 0.02 × level."
     },
     "research-123": {
       "label": "Research 5×23",
@@ -3173,7 +3292,8 @@
         "researches[123]",
         "Research 123",
         "player.researches[123]"
-      ]
+      ],
+      "note": "Base Ant ELO: Adds 50 ELO per level."
     },
     "research-124": {
       "label": "Research 5×24",
@@ -3197,7 +3317,8 @@
         "researches[125]",
         "player.researches[125]",
         "Research 125"
-      ]
+      ],
+      "note": "Quark export rate: Adds to the base export rate before the Octeract export multiplier. Adds 1 Quark per hour per research level to the base rate of 5, before the Octeract export multiplier."
     },
     "research-126": {
       "label": "Research 6×1",
@@ -3208,7 +3329,8 @@
         "researches[126]",
         "player.researches[126]",
         "Research 126"
-      ]
+      ],
+      "note": "Late Accelerator researches: Multiplies one term of the late-research pool. Term = 1 + 1 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-127": {
       "label": "Research 6×2",
@@ -3219,7 +3341,8 @@
         "researches[127]",
         "player.researches[127]",
         "Research 127"
-      ]
+      ],
+      "note": "Late Accelerator Boost researches: Multiplies one term of the late-research pool. Term = 1 + 1 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-128": {
       "label": "Research 6×3",
@@ -3230,7 +3353,8 @@
         "researches[128]",
         "player.researches[128]",
         "Research 128"
-      ]
+      ],
+      "note": "Late Multiplier researches: Multiplies one term of the late-research pool. Term = 1 + 1 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-129": {
       "label": "Research 6×4",
@@ -3241,7 +3365,8 @@
         "researches[129]",
         "player.researches[129]",
         "Research 129"
-      ]
+      ],
+      "note": "Crystal Upgrade 3: Raises Crystal Upgrade 3’s maximum base using held Common Fragments. Crystal Upgrade 4: Raises Crystal Upgrade 4’s maximum exponent contribution using held Common Fragments."
     },
     "research-130": {
       "label": "Research 6×5",
@@ -3252,7 +3377,8 @@
         "researches[130]",
         "player.researches[130]",
         "Research 130"
-      ]
+      ],
+      "note": "Talisman level autobuyer: Enables automatic buying toward each unlocked Talisman’s next rarity when Auto Fortify is on. Either Research 6×5 or 6×10 satisfies the same gate (level > 0); owning both does not double purchases. Each pass attempts at most the smaller of levels to next rarity and levels to the cap, stopping when the next level is unaffordable."
     },
     "research-131": {
       "label": "Research 6×6",
@@ -3263,7 +3389,8 @@
         "researches[131]",
         "player.researches[131]",
         "Research 131"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.005 × purchased level."
     },
     "research-132": {
       "label": "Research 6×7",
@@ -3274,7 +3401,8 @@
         "researches[132]",
         "player.researches[132]",
         "Research 132"
-      ]
+      ],
+      "note": "Compute Free Ant Upgrade Levels: Adds 2 × purchased level to the shared free Ant Upgrade level pool before the Challenge 15 bonus Ant level multiplier."
     },
     "research-133": {
       "label": "Research 6×8",
@@ -3284,7 +3412,8 @@
         "researches[133]",
         "Research 133",
         "player.researches[133]"
-      ]
+      ],
+      "note": "Ant Sacrifice Reward Multiplier: Multiplies by 1 + 0.03 × level."
     },
     "research-134": {
       "label": "Research 6×9",
@@ -3295,7 +3424,8 @@
         "researches[134]",
         "player.researches[134]",
         "Research 134"
-      ]
+      ],
+      "note": "Rune Blessing effective levels: Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels. Factor = 1 + 0.069 × purchased level. purchased level is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level."
     },
     "research-135": {
       "label": "Research 6×10",
@@ -3306,7 +3436,8 @@
         "researches[135]",
         "player.researches[135]",
         "Research 135"
-      ]
+      ],
+      "note": "Talisman level autobuyer: Enables automatic buying toward each unlocked Talisman’s next rarity when Auto Fortify is on. Either Research 6×5 or 6×10 satisfies the same gate (level > 0); owning both does not double purchases. Each pass attempts at most the smaller of levels to next rarity and levels to the cap, stopping when the next level is unaffordable."
     },
     "research-136": {
       "label": "Research 6×11",
@@ -3317,7 +3448,8 @@
         "Research 6×11",
         "player.researches[136]",
         "Research 136"
-      ]
+      ],
+      "note": "Ordinary Global Speed: Multiplies by 1 + 0.015 × level."
     },
     "research-137": {
       "label": "Research 6×12",
@@ -3328,7 +3460,8 @@
         "researches[137]",
         "player.researches[137]",
         "Research 137"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts. Factor = 1 + 1% × purchased level, where purchased level is this Research level. Applies before the raw reward cap and later payout processing."
     },
     "research-138": {
       "label": "Research 6×13",
@@ -3339,7 +3472,8 @@
         "researches[138]",
         "player.researches[138]",
         "Research 138"
-      ]
+      ],
+      "note": "Wow Cube Tributes from opening: Multiplies the Tribute count from opening Wow Cubes, not the number spent or counted for opening Quarks. Factor = 1 + 0.1% × purchased level, where purchased level is this Research level. The three Research factors multiply before flooring the count and capping it to the remaining room below 1e300 total Tributes."
     },
     "research-139": {
       "label": "Research 6×14",
@@ -3350,7 +3484,8 @@
         "researches[139]",
         "player.researches[139]",
         "Research 139"
-      ]
+      ],
+      "note": "Global Constant Multiplier: Multiplies Constant production by 1 + 0.02 × purchased level."
     },
     "research-140": {
       "label": "Research 6×15",
@@ -3361,7 +3496,8 @@
         "researches[140]",
         "player.researches[140]",
         "Research 140"
-      ]
+      ],
+      "note": "Challenge 10 completion requirement: Reduces C10’s base requirement exponent before difficulty scaling. Subtracts 1e8 × purchased level from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where purchased level is this Research level. The four tome Researches add their reductions; other challenges do not use them."
     },
     "research-141": {
       "label": "Research 6×16",
@@ -3372,7 +3508,8 @@
         "researches[141]",
         "player.researches[141]",
         "Research 141"
-      ]
+      ],
+      "note": "Late Accelerator researches: Multiplies one term of the late-research pool. Term = 1 + 0.8 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-142": {
       "label": "Research 6×17",
@@ -3383,7 +3520,8 @@
         "researches[142]",
         "player.researches[142]",
         "Research 142"
-      ]
+      ],
+      "note": "Late Accelerator Boost researches: Multiplies one term of the late-research pool. Term = 1 + 0.8 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-143": {
       "label": "Research 6×18",
@@ -3394,7 +3532,8 @@
         "researches[143]",
         "player.researches[143]",
         "Research 143"
-      ]
+      ],
+      "note": "Late Multiplier researches: Multiplies one term of the late-research pool. Term = 1 + 0.8 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-144": {
       "label": "Research 6×19",
@@ -3405,7 +3544,8 @@
         "researches[144]",
         "player.researches[144]",
         "Research 144"
-      ]
+      ],
+      "note": "Obtainium Stats Product: Multiplies Obtainium gain by 1 + 0.03 × log₄(uncommon fragments + 1) × purchased level, using the current Uncommon Fragments balance."
     },
     "research-145": {
       "label": "Research 6×20",
@@ -3416,7 +3556,8 @@
         "researches[145]",
         "player.researches[145]",
         "Research 145"
-      ]
+      ],
+      "note": "Mortuus Est Ant upgrade autobuyer: Makes Mortuus Est eligible for the Ant upgrade autobuyer. Research level > 0 unlocks the entry. The master Ant upgrade autobuy toggle must also be on; the ordinary purchase path and affordability still apply."
     },
     "research-146": {
       "label": "Research 6×21",
@@ -3427,7 +3568,8 @@
         "researches[146]",
         "player.researches[146]",
         "Research 146"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.004 × purchased level."
     },
     "research-147": {
       "label": "Research 6×22",
@@ -3437,7 +3579,8 @@
         "researches[147]",
         "Research 147",
         "player.researches[147]"
-      ]
+      ],
+      "note": "Raw Ant Speed: Uses 1 + level × log10(crumbs + 10)."
     },
     "research-148": {
       "label": "Research 6×23",
@@ -3447,7 +3590,8 @@
         "researches[148]",
         "Research 148",
         "player.researches[148]"
-      ]
+      ],
+      "note": "Reborn ELO Creation Speed: Multiplies by 1 + level / 50."
     },
     "research-149": {
       "label": "Research 6×24",
@@ -3458,7 +3602,8 @@
         "researches[149]",
         "player.researches[149]",
         "Research 149"
-      ]
+      ],
+      "note": "Offering Stats Product: Adds 0.0003 × M × purchased level to the shared Midas Offering multiplier, where M is the Midas Talisman level."
     },
     "research-150": {
       "label": "Research 6×25",
@@ -3469,7 +3614,8 @@
         "researches[150]",
         "player.researches[150]",
         "Research 150"
-      ]
+      ],
+      "note": "Automatic Challenge Sweep: Unlocks the automatic C1–C10 challenge sweep. Auto-Ascend rule challenge sweep modifier: Unlocks the Auto-Ascend rule’s challenge sweep toggle command."
     },
     "research-151": {
       "label": "Research 7×1",
@@ -3480,7 +3626,8 @@
         "Research 7×1",
         "player.researches[151]",
         "Research 151"
-      ]
+      ],
+      "note": "Ordinary Global Speed: Multiplies by 1 + 0.012 × level."
     },
     "research-152": {
       "label": "Research 7×2",
@@ -3491,7 +3638,8 @@
         "researches[152]",
         "player.researches[152]",
         "Research 152"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts. Factor = 1 + 0.9% × purchased level, where purchased level is this Research level. Applies before the raw reward cap and later payout processing."
     },
     "research-153": {
       "label": "Research 7×3",
@@ -3502,7 +3650,8 @@
         "researches[153]",
         "player.researches[153]",
         "Research 153"
-      ]
+      ],
+      "note": "Free Wow Cube openings from Tesseracts: Each Tesseract opening also runs a free Wow Cube opening. Opens floor(12 × T × purchased level) Wow Cubes for free, where T is the number of Tesseracts opened and purchased level is this Research level. The free Wow Cube call can award Tributes and opening Quarks without consuming the Wow Cube balance."
     },
     "research-154": {
       "label": "Research 7×4",
@@ -3513,7 +3662,8 @@
         "researches[154]",
         "player.researches[154]",
         "Research 154"
-      ]
+      ],
+      "note": "Global Constant Multiplier: Multiplies Constant production by 1 + 0.03 × purchased level."
     },
     "research-155": {
       "label": "Research 7×5",
@@ -3524,7 +3674,8 @@
         "researches[155]",
         "player.researches[155]",
         "Research 155"
-      ]
+      ],
+      "note": "Challenge 10 completion requirement: Reduces C10’s base requirement exponent before difficulty scaling. Subtracts 1e8 × purchased level from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where purchased level is this Research level. The four tome Researches add their reductions; other challenges do not use them."
     },
     "research-156": {
       "label": "Research 7×6",
@@ -3535,7 +3686,8 @@
         "researches[156]",
         "player.researches[156]",
         "Research 156"
-      ]
+      ],
+      "note": "Late Accelerator researches: Multiplies one term of the late-research pool. Term = 1 + 0.6 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-157": {
       "label": "Research 7×7",
@@ -3546,7 +3698,8 @@
         "researches[157]",
         "player.researches[157]",
         "Research 157"
-      ]
+      ],
+      "note": "Late Accelerator Boost researches: Multiplies one term of the late-research pool. Term = 1 + 0.6 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-158": {
       "label": "Research 7×8",
@@ -3557,7 +3710,8 @@
         "researches[158]",
         "player.researches[158]",
         "Research 158"
-      ]
+      ],
+      "note": "Late Multiplier researches: Multiplies one term of the late-research pool. Term = 1 + 0.6 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-159": {
       "label": "Research 7×9",
@@ -3568,7 +3722,8 @@
         "researches[159]",
         "player.researches[159]",
         "Research 159"
-      ]
+      ],
+      "note": "Tax Exponent Stats Product: Multiplies the tax exponent by 0.98 ^ [0.6 × log₁₀(rare fragments + 1) × purchased level], using the current Rare Fragments balance."
     },
     "research-160": {
       "label": "Research 7×10",
@@ -3579,7 +3734,8 @@
         "researches[160]",
         "player.researches[160]",
         "Research 160"
-      ]
+      ],
+      "note": "Rune Blessing effective levels: Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels. Factor = 1 + 0.25 × purchased level. purchased level is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level."
     },
     "research-161": {
       "label": "Research 7×11",
@@ -3590,7 +3746,8 @@
         "researches[161]",
         "player.researches[161]",
         "Research 161"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.003 × purchased level."
     },
     "research-162": {
       "label": "Research 7×12",
@@ -3601,7 +3758,8 @@
         "researches[162]",
         "player.researches[162]",
         "Research 162"
-      ]
+      ],
+      "note": "Ant Speed ant upgrade: Raises the base of the Inceptus Ant Speed upgrade’s exponential effect. Inceptus factor = (1.1 + (purchased level + R) / 1,000)^N, where purchased level is this Research level, R is Research 5×1 level, and N is the effective Inceptus level. At N = 0 the effect remains ×1."
     },
     "research-163": {
       "label": "Research 7×13",
@@ -3611,7 +3769,8 @@
         "researches[163]",
         "Research 163",
         "player.researches[163]"
-      ]
+      ],
+      "note": "Ant Sacrifice Reward Multiplier: Multiplies by 1 + 0.02 × level."
     },
     "research-164": {
       "label": "Research 7×14",
@@ -3622,7 +3781,8 @@
         "researches[164]",
         "player.researches[164]",
         "Research 164"
-      ]
+      ],
+      "note": "Rune Spirit effective levels: Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels. Uses 1 + 0.08 × purchased level, with purchased level this Research level. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level."
     },
     "research-165": {
       "label": "Research 7×15",
@@ -3633,7 +3793,8 @@
         "researches[165]",
         "player.researches[165]",
         "Research 165"
-      ]
+      ],
+      "note": "Rune Spirit effective levels: Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels. Uses ×2 if this Research is owned and any Ascension Challenge is active, otherwise ×1. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level."
     },
     "research-166": {
       "label": "Research 7×16",
@@ -3644,7 +3805,8 @@
         "Research 7×16",
         "player.researches[166]",
         "Research 166"
-      ]
+      ],
+      "note": "Ordinary Global Speed: Multiplies by 1 + 0.009 × level."
     },
     "research-167": {
       "label": "Research 7×17",
@@ -3655,7 +3817,8 @@
         "researches[167]",
         "player.researches[167]",
         "Research 167"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts. Factor = 1 + 0.8% × purchased level, where purchased level is this Research level. Applies before the raw reward cap and later payout processing."
     },
     "research-168": {
       "label": "Research 7×18",
@@ -3666,7 +3829,8 @@
         "researches[168]",
         "player.researches[168]",
         "Research 168"
-      ]
+      ],
+      "note": "Wow Cube Tributes from opening: Multiplies the Tribute count from opening Wow Cubes, not the number spent or counted for opening Quarks. Factor = 1 + 0.08% × purchased level, where purchased level is this Research level. The three Research factors multiply before flooring the count and capping it to the remaining room below 1e300 total Tributes."
     },
     "research-169": {
       "label": "Research 7×19",
@@ -3676,7 +3840,8 @@
         "researches[169]",
         "Research 169",
         "player.researches[169]"
-      ]
+      ],
+      "note": "Base Ant ELO: Adds 0.02 ELO per level."
     },
     "research-170": {
       "label": "Research 7×20",
@@ -3687,7 +3852,8 @@
         "researches[170]",
         "player.researches[170]",
         "Research 170"
-      ]
+      ],
+      "note": "Challenge 10 completion requirement: Reduces C10’s base requirement exponent before difficulty scaling. Subtracts 1e8 × purchased level from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where purchased level is this Research level. The four tome Researches add their reductions; other challenges do not use them."
     },
     "research-171": {
       "label": "Research 7×21",
@@ -3698,7 +3864,8 @@
         "researches[171]",
         "player.researches[171]",
         "Research 171"
-      ]
+      ],
+      "note": "Late Accelerator researches: Multiplies one term of the late-research pool. Term = 1 + 0.4 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-172": {
       "label": "Research 7×22",
@@ -3709,7 +3876,8 @@
         "researches[172]",
         "player.researches[172]",
         "Research 172"
-      ]
+      ],
+      "note": "Late Accelerator Boost researches: Multiplies one term of the late-research pool. Term = 1 + 0.4 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-173": {
       "label": "Research 7×23",
@@ -3720,7 +3888,8 @@
         "researches[173]",
         "player.researches[173]",
         "Research 173"
-      ]
+      ],
+      "note": "Late Multiplier researches: Multiplies one term of the late-research pool. Term = 1 + 0.4 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-174": {
       "label": "Research 7×24",
@@ -3731,7 +3900,8 @@
         "researches[174]",
         "player.researches[174]",
         "Research 174"
-      ]
+      ],
+      "note": "Rune Blessing effective levels: Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels. Factor = 1 + 0.1 × log₁₀(E + 1) × purchased level, with E the Epic Fragment balance. purchased level is this Research level. This factor multiplies total rune level and the other effective-level modifiers, then applies to the purchased Blessing level."
     },
     "research-175": {
       "label": "Research 7×25",
@@ -3742,7 +3912,8 @@
         "researches[175]",
         "player.researches[175]",
         "Research 175"
-      ]
+      ],
+      "note": "Constant Upgrade autobuyer: Automatically attempts to buy each affordable Constant Upgrade. Constant Upgrade spending: Removes the Constant deduction from manual and automatic purchases."
     },
     "research-176": {
       "label": "Research 8×1",
@@ -3753,7 +3924,8 @@
         "researches[176]",
         "player.researches[176]",
         "Research 176"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.002 × purchased level."
     },
     "research-177": {
       "label": "Research 8×2",
@@ -3763,7 +3935,8 @@
         "researches[177]",
         "Research 177",
         "player.researches[177]"
-      ]
+      ],
+      "note": "Raw Ant Speed: Uses 1 + level × log10(crumbs + 10)."
     },
     "research-178": {
       "label": "Research 8×3",
@@ -3773,7 +3946,8 @@
         "researches[178]",
         "Research 178",
         "player.researches[178]"
-      ]
+      ],
+      "note": "Base Ant ELO: Adds 666 ELO per level."
     },
     "research-179": {
       "label": "Research 8×4",
@@ -3784,7 +3958,8 @@
         "researches[179]",
         "player.researches[179]",
         "Research 179"
-      ]
+      ],
+      "note": "Offering Stats Product: Adds 0.0004 × M × purchased level to the shared Midas Offering multiplier, where M is the Midas Talisman level."
     },
     "research-180": {
       "label": "Research 8×5",
@@ -3795,7 +3970,8 @@
         "researches[180]",
         "player.researches[180]",
         "Research 180"
-      ]
+      ],
+      "note": "Quark export rate: Adds to the base export rate before the Octeract export multiplier. Adds 1 Quark per hour per research level to the base rate of 5, before the Octeract export multiplier."
     },
     "research-181": {
       "label": "Research 8×6",
@@ -3806,7 +3982,8 @@
         "Research 8×6",
         "player.researches[181]",
         "Research 181"
-      ]
+      ],
+      "note": "Ordinary Global Speed: Multiplies by 1 + 0.006 × level."
     },
     "research-182": {
       "label": "Research 8×7",
@@ -3817,7 +3994,8 @@
         "researches[182]",
         "player.researches[182]",
         "Research 182"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts. Factor = 1 + 0.7% × purchased level, where purchased level is this Research level. Applies before the raw reward cap and later payout processing."
     },
     "research-183": {
       "label": "Research 8×8",
@@ -3828,7 +4006,8 @@
         "researches[183]",
         "player.researches[183]",
         "Research 183"
-      ]
+      ],
+      "note": "Free Tesseract openings from Hypercubes: Each Hypercube opening also runs a free Tesseract opening, which can trigger Research 7×3’s free Wow Cube openings. Opens floor(100 × H × purchased level) Tesseracts for free, where H is the number of Hypercubes opened and purchased level is this Research level. The Tesseract balance is not consumed."
     },
     "research-184": {
       "label": "Research 8×9",
@@ -3839,7 +4018,8 @@
         "researches[184]",
         "player.researches[184]",
         "Research 184"
-      ]
+      ],
+      "note": "Global Constant Multiplier: Multiplies Constant production by 1 + 0.05 × purchased level."
     },
     "research-185": {
       "label": "Research 8×10",
@@ -3850,7 +4030,8 @@
         "researches[185]",
         "player.researches[185]",
         "Research 185"
-      ]
+      ],
+      "note": "Challenge 10 completion requirement: Reduces C10’s base requirement exponent before difficulty scaling. Subtracts 1e8 × purchased level from the base-10 exponent before multiplying by the Hyperchallenge and completion-scaling factors, where purchased level is this Research level. The four tome Researches add their reductions; other challenges do not use them."
     },
     "research-186": {
       "label": "Research 8×11",
@@ -3861,7 +4042,8 @@
         "researches[186]",
         "player.researches[186]",
         "Research 186"
-      ]
+      ],
+      "note": "Late Accelerator researches: Multiplies one term of the late-research pool. Term = 1 + 0.2 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-187": {
       "label": "Research 8×12",
@@ -3872,7 +4054,8 @@
         "researches[187]",
         "player.researches[187]",
         "Research 187"
-      ]
+      ],
+      "note": "Late Accelerator Boost researches: Multiplies one term of the late-research pool. Term = 1 + 0.2 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-188": {
       "label": "Research 8×13",
@@ -3883,7 +4066,8 @@
         "researches[188]",
         "player.researches[188]",
         "Research 188"
-      ]
+      ],
+      "note": "Late Multiplier researches: Multiplies one term of the late-research pool. Term = 1 + 0.2 × purchased level / 100, where  The game multiplies the six terms."
     },
     "research-189": {
       "label": "Research 8×14",
@@ -3894,7 +4078,8 @@
         "researches[189]",
         "player.researches[189]",
         "Research 189"
-      ]
+      ],
+      "note": "Rune Spirit effective levels: Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels. Uses 1 + 0.15 × log₁₀(F + 1) × purchased level, with F the Legendary Fragment balance and purchased level this Research level. That factor multiplies total Rune level, purchased Blessing level, and the other Spirit level modifiers, then applies to the purchased Spirit level."
     },
     "research-190": {
       "label": "Research 8×15",
@@ -3905,7 +4090,8 @@
         "researches[190]",
         "player.researches[190]",
         "Research 190"
-      ]
+      ],
+      "note": "Tesseract building autobuyer: Unlocks automatic purchases of enabled Tesseract buildings when their master toggle is on. Auto-Ascend rule Tesseract building modifier: Unlocks the Auto-Ascend rule’s Tesseract building autobuyer toggle command."
     },
     "research-191": {
       "label": "Research 8×16",
@@ -3916,7 +4102,8 @@
         "researches[191]",
         "player.researches[191]",
         "Research 191"
-      ]
+      ],
+      "note": "First Five Rune Effectiveness Stats Product: Multiplies the effectiveness of the first five runes by 1 + 0.001 × purchased level."
     },
     "research-192": {
       "label": "Research 8×17",
@@ -3927,7 +4114,8 @@
         "researches[192]",
         "player.researches[192]",
         "Research 192"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts. Factor = 1 + purchased level × M / 500, with purchased level this Research level and M the effective Mortuus Est Ant level. Mortuus ignores the extinction divisor; outside C11, M is purchased levels plus free levels capped at purchased levels. In C11 only that capped free portion counts. Applies before the raw reward cap and later payout processing."
     },
     "research-193": {
       "label": "Research 8×18",
@@ -3937,7 +4125,8 @@
         "researches[193]",
         "Research 193",
         "player.researches[193]"
-      ]
+      ],
+      "note": "Ant Sacrifice Reward Multiplier: Multiplies by 1 + 0.01 × level."
     },
     "research-194": {
       "label": "Research 8×19",
@@ -3948,7 +4137,8 @@
         "researches[194]",
         "player.researches[194]",
         "Research 194"
-      ]
+      ],
+      "note": "Rune Blessing effective levels: Multiplies the effective level used to compute Rune Blessing effects, without adding purchased levels. Rune Spirit effective levels: Multiplies the effective level used to compute Rune Spirit effects, without adding purchased levels."
     },
     "research-195": {
       "label": "Research 8×20",
@@ -3959,7 +4149,8 @@
         "researches[195]",
         "player.researches[195]",
         "Research 195"
-      ]
+      ],
+      "note": "Quark export rate: Adds to the base export rate before the Octeract export multiplier. Quark Handler: Extends how long Quark export rewards can accumulate."
     },
     "research-196": {
       "label": "Research 8×21",
@@ -3970,7 +4161,8 @@
         "Research 8×21",
         "player.researches[196]",
         "Research 196"
-      ]
+      ],
+      "note": "Ordinary Global Speed: Multiplies by 1 + 0.003 × level."
     },
     "research-197": {
       "label": "Research 8×22",
@@ -3981,7 +4173,8 @@
         "researches[197]",
         "player.researches[197]",
         "Research 197"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Adds a multiplier to the raw Wow Cube reward, not to the other cube-family payouts. Factor = 1 + 0.6% × purchased level, where purchased level is this Research level. Applies before the raw reward cap and later payout processing."
     },
     "research-198": {
       "label": "Research 8×23",
@@ -3992,7 +4185,8 @@
         "researches[198]",
         "player.researches[198]",
         "Research 198"
-      ]
+      ],
+      "note": "Wow Cube Tributes from opening: Multiplies the Tribute count from opening Wow Cubes, not the number spent or counted for opening Quarks. Factor = 1 + 0.06% × purchased level, where purchased level is this Research level. The three Research factors multiply before flooring the count and capping it to the remaining room below 1e300 total Tributes."
     },
     "research-199": {
       "label": "Research 8×24",
@@ -4003,7 +4197,8 @@
         "researches[199]",
         "player.researches[199]",
         "Research 199"
-      ]
+      ],
+      "note": "Global Constant Multiplier: Multiplies Constant production by 1 + 0.10 × purchased level."
     },
     "research-200": {
       "label": "Research 8×25",
@@ -4015,7 +4210,8 @@
         "researches[200]",
         "player.researches[200]",
         "Research 200"
-      ]
+      ],
+      "note": "Wow Cubes projected gain: Multiplies by 1 + 0.00004 × Research 200 level. Tax Exponent Stats Product: Lowers the tax exponent. Offering Stats Product: Increases Offering gain. Talisman Rune Bonus Stats Sum: Increases the multiplier on Talisman-granted Rune levels. Compute Free Ant Upgrade Levels: Grants free Ant Upgrade levels. Late Accelerator researches: Multiplies one term of the late-research pool. Late Multiplier researches: Multiplies one term of the late-research pool. Late Accelerator Boost researches: Multiplies one term of the late-research pool. Talisman level cap: Raises the level cap of Talismans that use the shared cap bonus. The Thousand Moons: Meets the Thousand Suns achievement’s research requirement at exactly 100,000 purchased levels."
     },
     "cube-upgrade-1": {
       "label": "Cube Upgrade 1×1",
@@ -42016,6 +42212,15 @@
       ]
     },
     {
+      "id": "offline-simulated-time",
+      "label": "Offline time simulated",
+      "group": "Gameplay consumer",
+      "note": "Elapsed time processed by the offline simulation, after applying the applicable limit.",
+      "aliases": [
+        "timeAdd"
+      ]
+    },
+    {
       "id": "singularity-perk-welcometo-singularity",
       "label": "Welcome to Singularity!",
       "group": "Singularity perk",
@@ -42730,9 +42935,10 @@
     {
       "from": "research-200",
       "to": "src-all-tax-exponent-stats-product",
-      "kind": "reads",
-      "note": "player.researches[200]",
-      "source": "Statistics.ts#L6124"
+      "kind": "factor",
+      "note": "Lowers the tax exponent.",
+      "source": "Statistics.ts#L6124",
+      "figures": "Multiplies the tax exponent by 1 − 0.666 × purchased level / 100,000."
     },
     {
       "from": "src-mechanic-get-ant-upgrade-effect-ant-upgrades-taxes",
@@ -43242,8 +43448,9 @@
       "from": "research-95",
       "to": "src-all-base-offering-stats-sum",
       "kind": "conditional",
-      "note": "(player.researches[95] > 0) ? 15 : 0",
-      "source": "Statistics.ts#L1396"
+      "note": "Adds 15 base Offerings when purchased.",
+      "source": "Statistics.ts#L1396",
+      "figures": "Adds 15 before other Offering multipliers, or zero if unpurchased."
     },
     {
       "from": "src-mechanic-get-ambrosia-upgrade-effects-ambrosia-base-offering1",
@@ -43584,9 +43791,10 @@
     {
       "from": "research-200",
       "to": "src-all-offering-stats-product",
-      "kind": "reads",
-      "note": "player.researches[200]",
-      "source": "Statistics.ts#L1673"
+      "kind": "factor",
+      "note": "Increases Offering gain.",
+      "source": "Statistics.ts#L1673",
+      "figures": "Multiplies Offering gain by 1 + 0.0001 × purchased level."
     },
     {
       "from": "cube-upgrade-46",
@@ -44429,15 +44637,17 @@
       "from": "research-63",
       "to": "src-all-base-obtainium-stats-sum",
       "kind": "conditional",
-      "note": "(player.reincarnationcounter >= 2) ? player.researches[63] : 0",
-      "source": "Statistics.ts#L2115"
+      "note": "Adds 1 base Obtainium per level once the Reincarnation timer reaches 2 seconds.",
+      "source": "Statistics.ts#L2115",
+      "figures": "Adds the purchased level at a timer of at least 2 seconds; otherwise adds zero."
     },
     {
       "from": "research-64",
       "to": "src-all-base-obtainium-stats-sum",
       "kind": "conditional",
-      "note": "(player.reincarnationcounter >= 5) ? 2 * player.researches[64] : 0",
-      "source": "Statistics.ts#L2116"
+      "note": "Adds 2 base Obtainium per level once the Reincarnation timer reaches 5 seconds.",
+      "source": "Statistics.ts#L2116",
+      "figures": "Adds twice the purchased level at a timer of at least 5 seconds; otherwise adds zero."
     },
     {
       "from": "src-state-player-highest-singularity-count",
@@ -45329,9 +45539,10 @@
     {
       "from": "research-200",
       "to": "src-all-talisman-rune-bonus-stats-sum",
-      "kind": "reads",
-      "note": "player.researches[200]",
-      "source": "Statistics.ts#L4163"
+      "kind": "factor",
+      "note": "Increases the multiplier on Talisman-granted Rune levels.",
+      "source": "Statistics.ts#L4163",
+      "figures": "Adds 0.004 per full 10,000 purchased levels."
     },
     {
       "from": "cube-upgrade-50",
@@ -48878,7 +49089,7 @@
     {
       "from": "research-195",
       "to": "src-misc-quark-timer-max",
-      "kind": "reads",
+      "kind": "source",
       "note": "player.researches[195]",
       "source": "Statistics.ts#L5966"
     },
@@ -50959,8 +51170,9 @@
       "from": "research-39",
       "to": "src-calculate-global-crystal-multiplier",
       "kind": "conditional",
-      "note": "if (player.researches[39] > 0.5) { multiplier = multiplier.times( Decimal.pow(buildingPowerMult, 1 / 50) ) }",
-      "source": "Synergism.ts#L2578-L2582"
+      "note": "Lets Building Power boost Crystal production.",
+      "source": "Synergism.ts#L2578-L2582",
+      "figures": "When bought, multiplies Crystal production by the Building Power Coin multiplier raised to 1/50. Otherwise this factor is 1."
     },
     {
       "from": "crystal-upgrade-1",
@@ -51339,9 +51551,10 @@
     {
       "from": "research-200",
       "to": "src-compute-free-ant-upgrade-levels",
-      "kind": "reads",
-      "note": "player.researches[200]",
-      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L14"
+      "kind": "factor",
+      "note": "Grants free Ant Upgrade levels.",
+      "source": "Features/Ants/AntUpgrades/lib/free-levels.ts#L14",
+      "figures": "Adds one free level per full 200 purchased levels, before the Challenge 15 free-level multiplier."
     },
     {
       "from": "src-mechanic-get-achievement-reward-free-ant-upgrades",
@@ -76462,6 +76675,63 @@
       "figures": "No payout during Challenge 14. While Taxman’s Last Stand is active with at least two completions, the credit per tick cannot exceed 100 × the current Obtainium balance + 1."
     },
     {
+      "from": "verified-offline-progress-time-cap",
+      "to": "offline-simulated-time",
+      "kind": "factor",
+      "note": "Limits the elapsed time the offline simulation actually processes.",
+      "source": "Calculate.ts#L867-L870",
+      "formulaSource": "Calculate.ts#L859-L864",
+      "figures": "The game takes the smaller of the time cap and the larger of forced time and wall-clock time since the last offline timestamp. Tips use a separate cap of 10^100 seconds."
+    },
+    {
+      "from": "research-195",
+      "to": "src-quark-handler",
+      "kind": "factor",
+      "note": "Extends how long Quark export rewards can accumulate.",
+      "source": "Quark.ts#L12-L14",
+      "figures": "Banked time cap = 90,000 seconds + 18,000 seconds (5 hours) per purchased level. This is separate from the export rate bonus."
+    },
+    {
+      "from": "research-200",
+      "to": "verified-talisman-level-cap",
+      "kind": "factor",
+      "note": "Raises the level cap of Talismans that use the shared cap bonus.",
+      "source": "Talismans.ts#L266-L276",
+      "figures": "Adds one to the cap per full 400 purchased Research levels. Does not grant Talisman levels."
+    },
+    {
+      "from": "research-200",
+      "to": "achievement-250",
+      "kind": "conditional",
+      "note": "Meets the Thousand Suns achievement’s research requirement at exactly 100,000 purchased levels.",
+      "figures": "The achievement checks Research 8×25 level = 100,000. Its visibility condition is tracked separately.",
+      "source": "Achievements.ts#L2935-L2942"
+    },
+    {
+      "from": "research-17",
+      "to": "researches-16-17",
+      "kind": "factor",
+      "note": "Increases the shared multiplier for free Accelerator Boosts.",
+      "figures": "Adds the purchased level / 20 to the factor shared with Research 1×16.",
+      "source": "Statistics.ts#L4830"
+    },
+    {
+      "from": "research-119",
+      "to": "wow-cubes-gain",
+      "kind": "factor",
+      "note": "Increases projected Wow Cube gain.",
+      "figures": "Multiplies projected Wow Cube gain by 1 + purchased level / 1,000.",
+      "source": "Statistics.ts#L739"
+    },
+    {
+      "from": "research-120",
+      "to": "wow-cubes-gain",
+      "kind": "factor",
+      "note": "Increases projected Wow Cube gain.",
+      "figures": "Multiplies projected Wow Cube gain by 1 + purchased level / 200.",
+      "source": "Statistics.ts#L740"
+    },
+    {
       "from": "highest-singularity-count",
       "to": "singularity-perk-welcometo-singularity",
       "kind": "conditional",
@@ -78517,6 +78787,7 @@
     "Statistics.ts#L4497": "      + (5 * player.challengecompletions[2])",
     "Statistics.ts#L4549": "    (player.unlocks.prestige ? getRuneEffects(RuneType.Speed, 'multiplicativeAccelerators') : 1)",
     "Statistics.ts#L4550": "      * challenge14ResearchMultiplier(1)",
+    "Statistics.ts#L4424-L4425": "const challenge14ResearchMultiplier = (index: 1 | 2 | 3) =>\n  1 + player.researches[index] / 5 * (1 + player.challengecompletions[14] / 2)",
     "Statistics.ts#L4551-L4556": "      * (1\n        + player.researches[6] / 20\n        + player.researches[7] / 25\n        + player.researches[8] / 40\n        + 3 * player.researches[9] / 200\n        + player.researches[10] / 200)",
     "Statistics.ts#L4557": "      * (1 + player.researches[86] / 20)",
     "Statistics.ts#L4558": "      * lateResearchMultiplier([126, 141, 156, 171, 186])",
@@ -81057,6 +81328,9 @@
     "singularity.ts#L4336-L4341": "  return (\n    getShopUpgradeEffects('shopSingularityPenaltyDebuff', 'singularityPenaltyReducers')\n    + (player.insideSingularityChallenge\n      ? getAmbrosiaUpgradeEffects('ambrosiaSingReduction2', 'singularityReduction')\n      : getAmbrosiaUpgradeEffects('ambrosiaSingReduction1', 'singularityReduction'))\n  )",
     "singularity.ts#L4439": "  baseDebuffMultiplier *= getShopUpgradeEffects('shopHorseShoe', 'singularityPenaltyMult')",
     "Helper.ts#L548-L568": "    case 'addObtainium': {\n      // If in challenge 14, abort and do not award obtainium\n      if (player.currentChallenge.ascension === 14) {\n        break\n      }\n\n      let obtainiumGain = calculateResearchAutomaticObtainium(time, globalSpeedMult)\n      if (\n        player.singularityChallenges.taxmanLastStand.enabled\n        && player.singularityChallenges.taxmanLastStand.completions >= 2\n      ) {\n        obtainiumGain = Decimal.min(\n          obtainiumGain,\n          player.obtainium.times(100).plus(1)\n        )\n      }\n\n      // Add Obtainium\n      player.obtainium = player.obtainium.add(obtainiumGain)\n      break\n    }",
+    "Calculate.ts#L867-L870": "  const timeAdd = Math.min(\n    maximumTimer,\n    Math.max(forceTime, (updatedTime - player.offlinetick) / 1000)\n  )",
+    "Statistics.ts#L739": "      * ((1 + player.researches[119] / 1000)",
+    "Statistics.ts#L740": "        * (1 + player.researches[120] / 200)",
     "singularity.ts#L4098-L4113": "export const getLastUpgradeInfo = (\n  perk: SingularityPerk,\n  singularityCount: number\n): { level: number; singularity: number; next: number | null } => {\n  for (let i = perk.levels.length - 1; i >= 0; i--) {\n    if (singularityCount >= perk.levels[i]) {\n      return {\n        level: i + 1,\n        singularity: perk.levels[i],\n        next: i < perk.levels.length - 1 ? perk.levels[i + 1] : null\n      }\n    }\n  }\n\n  return { level: 0, singularity: perk.levels[0], next: perk.levels[0] }\n}",
     "singularity.ts#L3064": "    levels: [1],",
     "singularity.ts#L3072": "    levels: [1],",

@@ -24,3 +24,25 @@ test('Research entries have a described effect or cited disposition, not only ba
     && !graph.describe(id).effects.length);
   assert.deepEqual(missing, []);
 });
+
+test('all 200 Research pages lead with a gameplay description, not catalog boilerplate', () => {
+  const ids = Object.values(source.catalog.Research);
+  assert.equal(ids.length, 200);
+  for (const id of ids) {
+    const { description, effects } = graph.describe(id);
+    assert.doesNotMatch(description, /An entry in|player\.researches|Uses its C14-aware/, id);
+    assert.ok(description.length > 25, id);
+    assert.ok(effects.every(edge => (edge.figures || /\d|two|three/.test(edge.note)) && !/^(if\s*\(|player\.)/.test(edge.note)), id);
+  }
+});
+
+test('Research 2×6 and 2×7 explain the four-hour increment and link the applied offline cap', () => {
+  for (const index of [31, 32]) {
+    const detail = graph.describe(`research-${index}`);
+    assert.match(detail.description, /4 hours per level/i);
+    assert.match(detail.description, /3 days/);
+    const cap = detail.effects.find(edge => edge.to === 'verified-offline-progress-time-cap');
+    assert.match(graph.calculation(cap).excerpt, /OFFLINE_TIMER_CAP_BUFF/);
+    assert.ok(graph.neighborhood(`research-${index}`, 2).downstream.some(node => node.id === 'offline-simulated-time'));
+  }
+});

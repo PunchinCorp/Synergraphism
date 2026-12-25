@@ -778,6 +778,77 @@ const addObtainium = automaticTools.body.statements.find(ts.isSwitchStatement).c
 edge(automaticObtainium, 'obtainium-balance', addObtainium,
   'Adds the passive payout to your Obtainium balance on eligible ticks.', 'factor', automaticObtainiumFormula,
   'No payout during Challenge 14. While Taxman’s Last Stand is active with at least two completions, the credit per tick cannot exceed 100 × the current Obtainium balance + 1.');
+const offlineCap = 'verified-offline-progress-time-cap';
+const offlineProgress = declarations.get('runOfflineProgress');
+const offlineTime = offlineProgress.body.statements.find(stmt => stmt.declarationList?.declarations[0].name.getText() === 'timeAdd');
+const offlineCapDefinition = offlineProgress.body.statements.find(stmt => stmt.declarationList?.declarations[0].name.getText() === 'maximumTimer');
+node('offline-simulated-time', 'Offline time simulated', 'Gameplay consumer',
+  'Elapsed time processed by the offline simulation, after applying the applicable limit.', ['timeAdd']);
+edge(offlineCap, 'offline-simulated-time', offlineTime, 'Limits the elapsed time the offline simulation actually processes.', 'factor', offlineCapDefinition,
+  'The game takes the smaller of the time cap and the larger of forced time and wall-clock time since the last offline timestamp. Tips use a separate cap of 10^100 seconds.');
+const offlineDescription = 'Adds 4 hours per level to the ordinary offline time cap. The cap is 3 days plus both Research 2×6 and 2×7 bonuses, then multiplied by the Pseudo Coin offline cap factor. This extends the cap, not the speed of offline production. The Tips path uses a separate cap.';
+for (const id of ['research-31', 'research-32']) catalogDetails[id].note = offlineDescription;
+
+for (const [number, target, note, figures] of [
+  [39, 'src-calculate-global-crystal-multiplier', 'Lets Building Power boost Crystal production.', 'When bought, multiplies Crystal production by the Building Power Coin multiplier raised to 1/50. Otherwise this factor is 1.'],
+  [63, 'src-all-base-obtainium-stats-sum', 'Adds 1 base Obtainium per level once the Reincarnation timer reaches 2 seconds.', 'Adds the purchased level at a timer of at least 2 seconds; otherwise adds zero.'],
+  [64, 'src-all-base-obtainium-stats-sum', 'Adds 2 base Obtainium per level once the Reincarnation timer reaches 5 seconds.', 'Adds twice the purchased level at a timer of at least 5 seconds; otherwise adds zero.'],
+  [95, 'src-all-base-offering-stats-sum', 'Adds 15 base Offerings when purchased.', 'Adds 15 before other Offering multipliers, or zero if unpurchased.'],
+  [200, 'src-all-offering-stats-product', 'Increases Offering gain.', 'Multiplies Offering gain by 1 + 0.0001 × purchased level.'],
+  [200, 'src-all-tax-exponent-stats-product', 'Lowers the tax exponent.', 'Multiplies the tax exponent by 1 − 0.666 × purchased level / 100,000.'],
+  [200, 'src-all-talisman-rune-bonus-stats-sum', 'Increases the multiplier on Talisman-granted Rune levels.', 'Adds 0.004 per full 10,000 purchased levels.'],
+  [200, 'src-compute-free-ant-upgrade-levels', 'Grants free Ant Upgrade levels.', 'Adds one free level per full 200 purchased levels, before the Challenge 15 free-level multiplier.']
+]) {
+  const link = generatedLinks.get(`research-${number}:${target}`);
+  if (!link) throw new Error(`Missing Research ${number} effect: ${target}`);
+  Object.assign(link, { kind: link.kind === 'reads' ? 'factor' : link.kind, note, figures });
+}
+const exportCapacity = declarations.get('quarkHandler').body.statements.find(ts.isIfStatement);
+edge('research-195', 'src-quark-handler', exportCapacity, 'Extends how long Quark export rewards can accumulate.', 'factor', undefined,
+  'Banked time cap = 90,000 seconds + 18,000 seconds (5 hours) per purchased level. This is separate from the export rate bonus.');
+generatedLinks.get('research-195:src-misc-quark-timer-max').kind = 'source';
+const talismanCap = declarations.get('universalTalismanMaxLevelIncreasers');
+edge('research-200', 'verified-talisman-level-cap', talismanCap, 'Raises the level cap of Talismans that use the shared cap bonus.', 'factor', undefined,
+  'Adds one to the cap per full 400 purchased Research levels. Does not grant Talisman levels.');
+const thousandSuns = catalog.Achievement['AchievementId.ThousandSuns'];
+const thousandSunsDefinition = catalogDetails[thousandSuns].registrySource;
+edges.push({ from: 'research-200', to: thousandSuns, kind: 'conditional', note: 'Meets the Thousand Suns achievement’s research requirement at exactly 100,000 purchased levels.',
+  figures: 'The achievement checks Research 8×25 level = 100,000. Its visibility condition is tracked separately.', source: thousandSunsDefinition });
+const researchStats = source('Statistics.ts');
+function researchStatLine(line) {
+  const pos = researchStats.getPositionOfLineAndCharacter(line - 1, 0);
+  const end = researchStats.getPositionOfLineAndCharacter(line, 0);
+  return researchStats.text.slice(pos, end);
+}
+for (const [number, target, line, note, figures] of [
+  [17, 'researches-16-17', 4830, 'Increases the shared multiplier for free Accelerator Boosts.', 'Adds the purchased level / 20 to the factor shared with Research 1×16.'],
+  [119, 'wow-cubes-gain', 739, 'Increases projected Wow Cube gain.', 'Multiplies projected Wow Cube gain by 1 + purchased level / 1,000.'],
+  [120, 'wow-cubes-gain', 740, 'Increases projected Wow Cube gain.', 'Multiplies projected Wow Cube gain by 1 + purchased level / 200.']
+]) {
+  if (!known.has(target) || !researchStatLine(line).includes(`player.researches[${number}]`)) {
+    throw new Error(`Missing Research ${number} formula for ${target}`);
+  }
+  edges.push({ from: `research-${number}`, to: target, kind: 'factor', note, figures, source: `Statistics.ts#L${line}` });
+}
+const researchIds = new Set(Object.values(catalog.Research));
+const researchGameplay = new Map([...researchIds].map(id => [id, []]));
+for (const link of [...base.edges, ...edges]) {
+  if (!researchIds.has(link.from) || link.kind === 'source' || (link.kind === 'reads' && !link.figures)) continue;
+  researchGameplay.get(link.from).push(link);
+}
+for (const id of researchIds) {
+  const detail = catalogDetails[id];
+  if (detail.note || detail.unusedSource) continue;
+  const links = researchGameplay.get(id);
+  if (!links.length) throw new Error(`No gameplay description for ${id}`);
+  detail.note = links.map(link => {
+    const label = catalogDetails[link.to]?.label ?? known.get(link.to).label;
+    const text = link.note.replace(/\bL\b/g, 'purchased level');
+    const figures = link.figures?.replace(/\bL is (?:the level of this Research|this research’s (?:purchased )?level)\./gi, '').trim()
+      .replace(/\bL\b/g, 'purchased level');
+    return `${label}: ${text}${figures && links.length === 1 ? ` ${figures}` : ''}`;
+  }).join(' ');
+}
 const singularityPerks = {};
 const addPerk = declarations.get('addCodeSingularityPerkBonus');
 const perkUnlock = declarations.get('getLastUpgradeInfo');
